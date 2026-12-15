@@ -51,7 +51,7 @@ function renderMathProtectedMarkdown(md: string): string {
 
   // Normalize internal module links [MXX...](file:///...M05-...) -> #module-M05
   text = text.replace(
-    /\[([^\]]+)\]\((?:file:\/\/\/[^)]*?(M\d{2})[^)]*\.md)\)/gi,
+    /\[([^\]]+)\]\((?:file:\/\/\/[^)]*?([A-Z]\d{2})[^)]*\.md)\)/gi,
     '[$1](#module-$2)'
   );
 
@@ -74,7 +74,7 @@ export const RichMarkdown: React.FC<RichMarkdownProps> = ({
     const target = (e.target as HTMLElement).closest('a');
     if (!target) return;
     const href = target.getAttribute('href') || '';
-    const modMatch = href.match(/^#module-(M\d{2})$/i);
+    const modMatch = href.match(/^#module-([A-Z]\d{2})$/i);
     if (modMatch && onNavigateModule) {
       e.preventDefault();
       onNavigateModule(modMatch[1].toUpperCase());

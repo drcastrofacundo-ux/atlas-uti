@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const WEB = path.dirname(fileURLToPath(import.meta.url));
 
-const atlas = JSON.parse(fs.readFileSync('src/data/generated/atlas.json', 'utf8'));
+const atlas = JSON.parse(fs.readFileSync(path.join(WEB, 'src/data/generated/atlas.json'), 'utf8'));
 
 export default defineConfig({
   plugins: [

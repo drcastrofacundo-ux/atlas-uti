@@ -55,6 +55,7 @@ fs.writeFileSync(
       nombre: 'Sepsis Atlas UTI (prueba del motor)',
       nombreCorto: 'Sepsis',
       descripcion: 'Contenido de sepsis cargado en el motor común, solo para probar.',
+      publico: 'Residencia R2–R3 SATI',
       colorPrincipal: '#3FD8C8',
       storageKey: 'atlas_uti_sepsis_prueba_v1',
       moduloEntrenamiento: 'M12',

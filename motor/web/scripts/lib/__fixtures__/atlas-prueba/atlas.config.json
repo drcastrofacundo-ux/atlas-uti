@@ -3,6 +3,7 @@
   "nombre": "Atlas de Prueba",
   "nombreCorto": "Prueba",
   "descripcion": "Atlas mínimo para tests.",
+  "publico": "Residencia R2–R3 SATI",
   "colorPrincipal": "#3FD8C8",
   "storageKey": "atlas_uti_prueba_progress_v1",
   "moduloEntrenamiento": "X02",

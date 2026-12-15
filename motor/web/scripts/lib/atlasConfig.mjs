@@ -9,6 +9,9 @@ export function validarConfig(config) {
   for (const campo of REQUERIDOS) {
     if (typeof config[campo] !== 'string' || !config[campo].trim()) errores.push(`falta el campo "${campo}"`);
   }
+  if (config.publico !== undefined && (typeof config.publico !== 'string' || !config.publico.trim())) {
+    errores.push('"publico" tiene que ser texto');
+  }
   if (!/^#[0-9A-Fa-f]{6}$/.test(config.colorPrincipal ?? '')) errores.push('colorPrincipal tiene que ser #RRGGBB');
 
   const ejes = Array.isArray(config.ejes) ? config.ejes : [];

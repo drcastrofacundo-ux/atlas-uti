@@ -69,10 +69,13 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   const ejeId = atlas.modulos[moduleData.id]?.eje;
   const axisLabel = atlas.ejes.find((e) => e.id === ejeId)?.titulo || '';
 
+  const soloPfo = depthMode === 'base';
+  const mcqsVisibles = soloPfo ? moduleData.mcqs.filter((q) => q.nivel === 'pfo').length : moduleData.mcqs.length;
+
   const tabs = useMemo(() => {
     if (isM12) {
       return [
-        { id: 'entrenamiento' as ModuleTab, label: `Simulacro Integrador (${moduleData.mcqs.length} MCQs)`, icon: GraduationCap },
+        { id: 'entrenamiento' as ModuleTab, label: `Simulacro Integrador (${mcqsVisibles} MCQs)`, icon: GraduationCap },
         { id: 'estudio' as ModuleTab, label: 'Caso T · Monitor Puede Mentir', icon: BookOpen },
         { id: 'simulador' as ModuleTab, label: 'Progreso & Evidencia Viva', icon: Sparkles },
         { id: 'referencias' as ModuleTab, label: 'Referencias', icon: ShieldCheck },
@@ -85,16 +88,16 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
     items.push({ id: 'estudio', label: 'Estudio', icon: BookOpen });
     items.push({
       id: 'entrenamiento',
-      label: `Practicar (${moduleData.mcqs.length + moduleData.casosError.length + moduleData.flashcards.length})`,
+      label: `Practicar (${mcqsVisibles + moduleData.casosError.length + moduleData.flashcards.length})`,
       icon: GraduationCap,
     });
     items.push({ id: 'evidencia', label: `Evidencia Viva (${evidenciaEntries.length})`, icon: Radar });
-    items.push({ id: 'referencias', label: `Referencias (${auditEntries.length})`, icon: ShieldCheck });
+    items.push({ id: 'referencias', label: `Referencias (${moduleData.citas.verificadas + moduleData.citas.pendientes})`, icon: ShieldCheck });
     if (!isPilot) {
       items.push({ id: 'simulador', label: 'Diseño simulador (próximo)', icon: Cpu });
     }
     return items;
-  }, [isM12, isPilot, moduleData, evidenciaEntries.length, auditEntries.length]);
+  }, [isM12, isPilot, moduleData, mcqsVisibles, evidenciaEntries.length]);
 
   // Siglas que realmente aparecen en el texto de este módulo. Se detectan solas,
   // así que al agregar una entrada al glosario se enciende en todos los módulos

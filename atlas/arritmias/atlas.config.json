@@ -3,6 +3,7 @@
   "nombre": "Arritmias Atlas UTI",
   "nombreCorto": "Arritmias",
   "descripcion": "Arritmias agudas de la guardia y la terapia intensiva: del mecanismo y la lectura del ECG a la conducta en el paciente inestable, con la evidencia vigente.",
+  "publico": "Guardia, UTI y PFO",
   "colorPrincipal": "#FF5C7A",
   "storageKey": "atlas_uti_arritmias_progress_v1",
   "moduloEntrenamiento": "A13",

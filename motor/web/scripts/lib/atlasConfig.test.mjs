@@ -21,6 +21,13 @@ describe('atlasConfig', () => {
     expect(errores).toContain('a1: falta "publicado" (true/false)');
   });
 
+  it('publico es opcional pero, si está, tiene que ser texto', () => {
+    const config = cargarConfig(DIR);
+    expect(validarConfig({ ...config, publico: 'Guardia, UTI y PFO' })).toEqual([]);
+    expect(validarConfig({ ...config, publico: 42 })).toContain('"publico" tiene que ser texto');
+    expect(validarConfig({ ...config, publico: '  ' })).toContain('"publico" tiene que ser texto');
+  });
+
   it('el módulo de entrenamiento tiene que existir', () => {
     const config = cargarConfig(DIR);
     expect(validarConfig({ ...config, moduloEntrenamiento: 'Z99' })).toContain(

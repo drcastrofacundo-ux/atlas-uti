@@ -121,7 +121,7 @@ export const App: React.FC = () => {
 
   const activeModule = useMemo(() => {
     if (route.kind !== 'module') return null;
-    return modules.find((m) => m.id === route.moduleId) || modules[0];
+    return modules.find((m) => m.id === route.moduleId) ?? null;
   }, [route]);
 
   const moduleEvidence = useMemo(() => {
@@ -441,6 +441,21 @@ export const App: React.FC = () => {
             />
           )}
 
+          {route.kind === 'module' && !activeModule && (
+            <div className="panel" style={{ textAlign: 'center', padding: '48px 20px' }}>
+              <div className="eyebrow" style={{ color: 'var(--gag)' }}>En preparación</div>
+              <h1 className="font-display" style={{ margin: '8px 0', fontSize: 24 }}>
+                Este módulo todavía no está publicado
+              </h1>
+              <p style={{ margin: '0 auto 16px', color: 'var(--ink-2)', maxWidth: '52ch' }}>
+                El módulo {route.moduleId} se está escribiendo y se suma al atlas cuando pase la revisión.
+              </p>
+              <button type="button" className="btn" onClick={() => navigate({ kind: 'dashboard' })}>
+                Volver al inicio
+              </button>
+            </div>
+          )}
+
           {route.kind === 'module' && activeModule && (
             <ModuleView
               moduleData={activeModule}
@@ -526,8 +541,7 @@ export const App: React.FC = () => {
                 <strong>Base · modo PFO</strong> si querés fisiología y fundamentos (y solo las preguntas de nivel PFO), <strong>R2–R3</strong> para ir directo a ensayos 2022–2026 o <strong>Completo</strong> para ver ambas capas juntas.
               </div>
               <div style={{ background: 'var(--bg-2)', padding: '10px 12px', borderRadius: 8, border: '1px solid var(--line-soft)' }}>
-                <strong style={{ color: 'var(--gag)' }}>2. Experimentá con los simuladores en vivo:</strong> en{' '}
-                Los módulos con simulador están en el menú lateral: elegí uno y mové los controles para ver qué cambia.
+                <strong style={{ color: 'var(--gag)' }}>2. Experimentá con los simuladores en vivo:</strong> Los módulos con simulador están en el menú lateral: elegí uno y mové los controles para ver qué cambia.
               </div>
               <div style={{ background: 'var(--bg-2)', padding: '10px 12px', borderRadius: 8, border: '1px solid var(--line-soft)' }}>
                 <strong style={{ color: 'var(--gag)' }}>3. Entrená para guardias y examen SATI:</strong> cada módulo incluye MCQs comentados, casos de &ldquo;Detectá el Error&rdquo; y flashcards que guardan tu progreso.

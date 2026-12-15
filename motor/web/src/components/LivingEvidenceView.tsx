@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AlertOctagon, ExternalLink, Radar, Search, Sparkles, Terminal } from 'lucide-react';
+import { AlertOctagon, ExternalLink, Radar, Search, Sparkles } from 'lucide-react';
 import type { LivingEvidenceData } from '../types/atlas';
 import { RichMarkdown } from './RichMarkdown';
 import { atlas } from '../data/atlas';
@@ -31,7 +31,9 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
     });
   }, [data.entradas, query, modFilter, flagFilter]);
 
-  const moduleKeys = Object.keys(atlas.modulos);
+  const moduleKeys = Object.entries(atlas.modulos)
+    .filter(([, info]) => info.publicado)
+    .map(([id]) => id);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -54,28 +56,8 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
               Evidencia Viva · {atlas.nombreCorto} ({data.total_entradas} artículos indexados)
             </h1>
             <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 13.5, maxWidth: '72ch' }}>
-              Ingestado automáticamente desde las entregas semanales del Radar Bibliográfico ({data.radars_procesados} archivos procesados; {data.omitidas_solo_cardiologia} artículos exclusivamente cardiológicos filtrados).
+              Ingestado automáticamente desde las entregas semanales del Radar Bibliográfico ({data.radars_procesados} archivos procesados{data.omitidas_solo_cardiologia > 0 ? `; ${data.omitidas_solo_cardiologia} artículos exclusivamente cardiológicos filtrados` : ''}).
             </p>
-          </div>
-          <div
-            style={{
-              background: 'var(--bg-2)',
-              border: '1px solid var(--line)',
-              borderRadius: 10,
-              padding: '10px 14px',
-              maxWidth: 370,
-              fontSize: 12,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--gag)', fontWeight: 600 }}>
-              <Terminal size={13} /> Actualizar al salir artículos nuevos:
-            </div>
-            <code style={{ display: 'block', marginTop: 6, color: 'var(--ink)', fontSize: 11.5 }}>
-              python scripts/ingestar_radar.py --check-pubmed-days 7
-            </code>
-            <code style={{ display: 'block', marginTop: 4, color: 'var(--hyal)', fontSize: 11.5 }}>
-              npm --prefix web run sync-data
-            </code>
           </div>
         </div>
 

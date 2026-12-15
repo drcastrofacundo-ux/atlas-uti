@@ -13,17 +13,6 @@ interface CommandSearchProps {
   onSelectAudit: () => void;
 }
 
-const QUICK_CHIPS = [
-  'Glicocálix',
-  'VNERi',
-  'ANDROMEDA-2',
-  'ARC',
-  'Cefepime',
-  'SOFA-2',
-  'VExUS',
-  'Fluconazol',
-];
-
 export const CommandSearch: React.FC<CommandSearchProps> = ({
   open,
   onClose,
@@ -52,6 +41,22 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
+
+  // Atajos: las primeras palabras clave de cada módulo publicado, sin repetir.
+  const quickChips = useMemo(() => {
+    const vistos = new Set<string>();
+    const chips: string[] = [];
+    for (let ronda = 0; chips.length < 8 && ronda < 8; ronda += 1) {
+      for (const m of modules) {
+        const palabra = m.palabrasClave[ronda]?.trim();
+        if (!palabra || vistos.has(palabra.toLowerCase())) continue;
+        vistos.add(palabra.toLowerCase());
+        chips.push(palabra);
+        if (chips.length >= 8) break;
+      }
+    }
+    return chips;
+  }, [modules]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -164,7 +169,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
         {!query.trim() && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
             <span className="eyebrow" style={{ fontSize: 10 }}>Sugeridos:</span>
-            {QUICK_CHIPS.map((chip) => (
+            {quickChips.map((chip) => (
               <button
                 key={chip}
                 type="button"

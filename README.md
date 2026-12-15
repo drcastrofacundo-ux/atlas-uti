@@ -12,7 +12,7 @@ Atlas-UTI/
 │       ├── atlas.config.json
 │       ├── glosario.ts
 │       ├── simuladores/index.ts
-│       ├── evidencia/evidencia-viva.json
+│       ├── evidencia/evidencia-viva.json  (opcional)
 │       └── modulos/A01-electrofisiologia-lectura-ritmo.md
 └── motor/web/                      el motor (Vite + React)
     ├── scripts/                    sync-data, build-all, validación y portada
@@ -25,7 +25,7 @@ Las carpetas de `atlas/` que empiezan con `_` son pruebas locales y no se compil
 
 1. Copiar `atlas/arritmias` como molde a `atlas/<id>`.
 2. Cambiar `atlas.config.json` (nombre, descripción, color, módulos), el glosario y los módulos.
-3. Probar en local desde `motor/web`: `ATLAS_ID=<id> npm run dev`.
+3. Probar en local desde `motor/web`: `ATLAS_ID=<id> npm run dev` (bash) o `$env:ATLAS_ID='<id>'; npm run dev` (PowerShell).
 
 ## Comandos (desde `motor/web`)
 

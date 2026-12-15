@@ -90,7 +90,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         >
           <div style={{ maxWidth: 720 }}>
             <div className="eyebrow" style={{ color: 'var(--gag)' }}>
-              Plataforma Interactiva de Terapia Intensiva · Residencia R2–R3 SATI
+              Plataforma Interactiva de Terapia Intensiva{atlas.publico ? ` · ${atlas.publico}` : ''}
             </div>
             <h1
               className="font-display"
@@ -180,56 +180,60 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </span>
           </div>
 
-          <div
-            className="panel quick-start-card"
-            style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}
-          >
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                <Sparkles size={17} color="#3FD8C8" />
-                <strong className="font-display" style={{ fontSize: 16 }}>
-                  Simuladores en vivo
-                </strong>
+          {modulosConSimulador().length > 0 && (
+            <div
+              className="panel quick-start-card"
+              style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                  <Sparkles size={17} color="#3FD8C8" />
+                  <strong className="font-display" style={{ fontSize: 16 }}>
+                    Simuladores en vivo
+                  </strong>
+                </div>
+                <p style={{ margin: 0, fontSize: 12.8, color: 'var(--ink-2)' }}>
+                  Probá fisiología y dosis en tiempo real con casos de guardia prearmados:
+                </p>
               </div>
-              <p style={{ margin: 0, fontSize: 12.8, color: 'var(--ink-2)' }}>
-                Probá fisiología y dosis en tiempo real con casos de guardia prearmados:
-              </p>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {modulosConSimulador().slice(0, 3).map(({ id, info }, i) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className="btn-preset"
+                    data-active={i === 0 ? 'true' : undefined}
+                    onClick={() => onOpenModule(id, 'simulador')}
+                  >
+                    <Sparkles size={12} /> {id} {info.corto}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {modulosConSimulador().slice(0, 3).map(({ id, info }, i) => (
-                <button
-                  key={id}
-                  type="button"
-                  className="btn-preset"
-                  data-active={i === 0 ? 'true' : undefined}
-                  onClick={() => onOpenModule(id, 'simulador')}
-                >
-                  <Sparkles size={12} /> {id} {info.corto}
-                </button>
-              ))}
-            </div>
-          </div>
+          )}
 
-          <div
-            className="panel quick-start-card"
-            onClick={() => onOpenModule(atlas.moduloEntrenamiento, 'entrenamiento')}
-            style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}
-          >
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                <GraduationCap size={17} color="#9A87F5" />
-                <strong className="font-display" style={{ fontSize: 16 }}>
-                  Practicar Examen SATI
-                </strong>
+          {modules.some((m) => m.id === atlas.moduloEntrenamiento) && (
+            <div
+              className="panel quick-start-card"
+              onClick={() => onOpenModule(atlas.moduloEntrenamiento, 'entrenamiento')}
+              style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                  <GraduationCap size={17} color="#9A87F5" />
+                  <strong className="font-display" style={{ fontSize: 16 }}>
+                    Practicar Examen SATI
+                  </strong>
+                </div>
+                <p style={{ margin: 0, fontSize: 12.8, color: 'var(--ink-2)' }}>
+                  Resolvé {stats.totalMcqs} MCQs comentados, {stats.totalCases} casos clínicos con trampa y {stats.totalFlashcards} flashcards.
+                </p>
               </div>
-              <p style={{ margin: 0, fontSize: 12.8, color: 'var(--ink-2)' }}>
-                Resolvé {stats.totalMcqs} MCQs comentados, {stats.totalCases} casos clínicos con trampa y {stats.totalFlashcards} flashcards.
-              </p>
+              <span className="font-mono" style={{ fontSize: 11.5, color: 'var(--core)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                Abrir Simulacro {atlas.moduloEntrenamiento} <ArrowRight size={13} />
+              </span>
             </div>
-            <span className="font-mono" style={{ fontSize: 11.5, color: 'var(--core)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              Abrir Simulacro {atlas.moduloEntrenamiento} <ArrowRight size={13} />
-            </span>
-          </div>
+          )}
 
           <div
             className="panel quick-start-card"

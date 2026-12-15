@@ -125,6 +125,8 @@ export interface AtlasPublico {
   nombre: string;
   nombreCorto: string;
   descripcion: string;
+  /** A quién apunta el atlas (se muestra en el encabezado de la portada). */
+  publico?: string;
   colorPrincipal: string;
   storageKey: string;
   moduloEntrenamiento: string;
