@@ -1,0 +1,58 @@
+name: Publicar los atlas en GitHub Pages
+
+# Compila todos los atlas y la portada, y los publica en cada push a main.
+# Tambien se puede disparar a mano desde la pestana Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan varios push seguidos, publica solo el ultimo.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: motor/web/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+        working-directory: motor/web
+
+      - name: Tests del motor
+        run: npm test
+        working-directory: motor/web
+
+      - name: Compilar todos los atlas y la portada
+        run: npm run build:all
+        working-directory: motor/web
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

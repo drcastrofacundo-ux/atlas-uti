@@ -9,6 +9,7 @@
     "prebuild": "node scripts/sync-data.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:all": "node scripts/build-all.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "verify:links": "node scripts/verify-links.mjs"
