@@ -23,6 +23,7 @@ interface SatiTrainerProps {
   onReviewCase: (caseId: string) => void;
   onToggleFlashcard: (fcId: string, value?: boolean) => void;
   onNavigateModule: (moduleId: string) => void;
+  soloNivelPfo?: boolean;
 }
 
 export const SatiTrainer: React.FC<SatiTrainerProps> = ({
@@ -35,7 +36,9 @@ export const SatiTrainer: React.FC<SatiTrainerProps> = ({
   onReviewCase,
   onToggleFlashcard,
   onNavigateModule,
+  soloNivelPfo = false,
 }) => {
+  const mcqsVisibles = soloNivelPfo ? moduleData.mcqs.filter((q) => q.nivel === 'pfo') : moduleData.mcqs;
   const [subTab, setSubTab] = useState<'mcqs' | 'casos' | 'flashcards'>('mcqs');
   const [fcIndex, setFcIndex] = useState<number>(0);
   const [fcFlipped, setFcFlipped] = useState<boolean>(false);
@@ -43,15 +46,15 @@ export const SatiTrainer: React.FC<SatiTrainerProps> = ({
   const mcqScore = useMemo(() => {
     let answered = 0;
     let correct = 0;
-    for (const q of moduleData.mcqs) {
+    for (const q of mcqsVisibles) {
       const a = mcqAnswers[q.id];
       if (a) {
         answered += 1;
         if (a.correct) correct += 1;
       }
     }
-    return { answered, correct, total: moduleData.mcqs.length };
-  }, [moduleData.mcqs, mcqAnswers]);
+    return { answered, correct, total: mcqsVisibles.length };
+  }, [mcqsVisibles, mcqAnswers]);
 
   const currentFc =
     moduleData.flashcards.length > 0
@@ -105,7 +108,7 @@ export const SatiTrainer: React.FC<SatiTrainerProps> = ({
           <button
             type="button"
             className="btn btn-ghost"
-            onClick={() => onResetMcqs(moduleData.mcqs.map((q) => q.id))}
+            onClick={() => onResetMcqs(mcqsVisibles.map((q) => q.id))}
           >
             <RotateCcw size={14} /> Reiniciar preguntas
           </button>
@@ -115,7 +118,12 @@ export const SatiTrainer: React.FC<SatiTrainerProps> = ({
       {/* Tab MCQs */}
       {subTab === 'mcqs' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {moduleData.mcqs.map((q) => {
+          {soloNivelPfo && mcqsVisibles.length === 0 && (
+            <div className="panel" style={{ color: 'var(--muted)' }}>
+              No hay preguntas de nivel PFO en este módulo todavía.
+            </div>
+          )}
+          {mcqsVisibles.map((q) => {
             const state = mcqAnswers[q.id];
             const isAnswered = Boolean(state);
 

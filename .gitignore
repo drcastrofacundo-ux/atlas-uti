@@ -3,3 +3,4 @@ dist/
 motor/web/dist/
 motor/web/src/data/generated/
 atlas/_*/
+*.tsbuildinfo

@@ -1,32 +1,22 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
-  BarChart3,
-  Beaker,
   BookOpen,
   ChevronRight,
-  Clock,
-  Droplets,
-  FileText,
-  HeartPulse,
   HelpCircle,
+  FlaskConical,
   Home,
-  KeyRound,
-  LayoutDashboard,
   Menu,
   Radar,
   Search,
-  Users,
   ShieldCheck,
   Sparkles,
-  Wind,
   X,
 } from 'lucide-react';
 import modulesRaw from './data/generated/modules.json';
 import evidenciaRaw from './data/generated/evidencia-viva.json';
 import auditoriaRaw from './data/generated/auditoria.json';
 import {
-  MODULE_AXIS_MAP,
   type ActiveRoute,
   type AtlasModule,
   type AuditEntry,
@@ -34,6 +24,7 @@ import {
   type LivingEvidenceData,
   type ModuleTab,
 } from './types/atlas';
+import { atlas, infoModulo, modulosConSimulador } from './data/atlas';
 import { useProgress } from './hooks/useProgress';
 import { DashboardView } from './components/DashboardView';
 import { ModuleView } from './components/ModuleView';
@@ -51,7 +42,7 @@ function parseHashRoute(): ActiveRoute {
   if (!h || h === '/') return { kind: 'dashboard' };
   if (h === '/evidencia') return { kind: 'evidence' };
   if (h === '/auditoria') return { kind: 'audit' };
-  const modMatch = h.match(/^\/module\/(M\d{2})(?:\/([a-z]+))?$/i);
+  const modMatch = h.match(/^\/module\/([A-Z]\d{2})(?:\/([a-z]+))?$/i);
   if (modMatch) {
     return {
       kind: 'module',
@@ -99,7 +90,7 @@ export const App: React.FC = () => {
   const openModule = useCallback(
     (moduleId: string, tab?: ModuleTab) => {
       const targetMod = modules.find((m) => m.id === moduleId);
-      const defaultTab: ModuleTab = targetMod?.id === 'M12'
+      const defaultTab: ModuleTab = targetMod?.id === atlas.moduloEntrenamiento
         ? 'entrenamiento'
         : targetMod?.pilotoFase2
           ? 'simulador'
@@ -170,7 +161,7 @@ export const App: React.FC = () => {
             }}
           >
             <div className="eyebrow" style={{ color: 'var(--gag)' }}>
-              Sepsis Atlas UTI
+              {atlas.nombre}
             </div>
             <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
               {modules.length} Módulos · Evidencia Viva
@@ -226,86 +217,17 @@ export const App: React.FC = () => {
             Simuladores Interactivos
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M03' && route.tab === 'simulador'}
-              onClick={() => openModule('M03', 'simulador')}
-            >
-              <Droplets size={15} color="#3FD8C8" /> M03 · Glicocálix &amp; Starling
-            </button>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M05' && route.tab === 'simulador'}
-              onClick={() => openModule('M05', 'simulador')}
-            >
-              <HeartPulse size={15} color="#3FD8C8" /> M05 · Hemodinamia &amp; VNERi
-            </button>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M09' && route.tab === 'simulador'}
-              onClick={() => openModule('M09', 'simulador')}
-            >
-              <Beaker size={15} color="#4FA9F7" /> M09 · Motor PK/PD 48 h
-            </button>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M14' && route.tab === 'simulador'}
-              onClick={() => openModule('M14', 'simulador')}
-            >
-              <Clock size={15} color="#E9B44C" /> M14 · El reloj del foco
-            </button>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M15' && route.tab === 'simulador'}
-              onClick={() => openModule('M15', 'simulador')}
-            >
-              <Wind size={15} color="#9A87F5" /> M15 · El pulmón chico
-            </button>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M16' && route.tab === 'simulador'}
-              onClick={() => openModule('M16', 'simulador')}
-            >
-              <KeyRound size={15} color="#E9B44C" /> M16 · Enzima → antibiótico
-            </button>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M17' && route.tab === 'simulador'}
-              onClick={() => openModule('M17', 'simulador')}
-            >
-              <LayoutDashboard size={15} color="#3FD8C8" /> M17 · Tablero de soporte
-            </button>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M18' && route.tab === 'simulador'}
-              onClick={() => openModule('M18', 'simulador')}
-            >
-              <Users size={15} color="#9A87F5" /> M18 · Valores normales
-            </button>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M19' && route.tab === 'simulador'}
-              onClick={() => openModule('M19', 'simulador')}
-            >
-              <FileText size={15} color="#FF5C7A" /> M19 · La epicrisis que sirve
-            </button>
-            <button
-              type="button"
-              className="nav-item"
-              data-active={route.kind === 'module' && route.moduleId === 'M20' && route.tab === 'simulador'}
-              onClick={() => openModule('M20', 'simulador')}
-            >
-              <BarChart3 size={15} color="#34D399" /> M20 · El tablero del servicio
-            </button>
+            {modulosConSimulador().map(({ id, info }) => (
+              <button
+                key={id}
+                type="button"
+                className="nav-item"
+                data-active={route.kind === 'module' && route.moduleId === id && route.tab === 'simulador'}
+                onClick={() => openModule(id, 'simulador')}
+              >
+                <FlaskConical size={15} color={atlas.colorPrincipal} /> {id} · {info.corto}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -345,7 +267,7 @@ export const App: React.FC = () => {
                       whiteSpace: 'nowrap',
                     }}
                   >
-                    {MODULE_AXIS_MAP[m.id]?.short || m.titulo}
+                    {infoModulo(m.id)?.corto || m.titulo}
                   </span>
                   {m.pilotoFase2 && <Sparkles size={11} color="#3FD8C8" />}
                   {pMod?.pct > 0 && (
@@ -445,7 +367,7 @@ export const App: React.FC = () => {
                 onClick={() => setDepthMode('base')}
                 title="Solo fundamentos: fisiología, histología y bases desde cero"
               >
-                <BookOpen size={12} /> Desde cero
+                <BookOpen size={12} /> Base · modo PFO
               </button>
               <button
                 type="button"
@@ -524,7 +446,7 @@ export const App: React.FC = () => {
               moduleData={activeModule}
               modules={modules}
               depthMode={depthMode}
-              activeTab={route.tab || (activeModule.id === 'M12' ? 'entrenamiento' : activeModule.pilotoFase2 ? 'simulador' : 'estudio')}
+              activeTab={route.tab || (activeModule.id === atlas.moduloEntrenamiento ? 'entrenamiento' : activeModule.pilotoFase2 ? 'simulador' : 'estudio')}
               onChangeTab={(tab) =>
                 navigate({ kind: 'module', moduleId: activeModule.id, tab })
               }
@@ -585,7 +507,7 @@ export const App: React.FC = () => {
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <HelpCircle size={18} color="#3FD8C8" />
                 <h2 className="font-display" style={{ margin: 0, fontSize: 19 }}>
-                  Cómo aprovechar Sepsis Atlas UTI
+                  Cómo aprovechar {atlas.nombre}
                 </h2>
               </div>
               <button
@@ -601,11 +523,11 @@ export const App: React.FC = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13.5, color: 'var(--ink-2)' }}>
               <div style={{ background: 'var(--bg-2)', padding: '10px 12px', borderRadius: 8, border: '1px solid var(--line-soft)' }}>
                 <strong style={{ color: 'var(--gag)' }}>1. Elegí tu nivel de lectura arriba:</strong> usá{' '}
-                <strong>Desde cero</strong> si querés fisiología e histología pura, <strong>R2–R3</strong> para ir directo a ensayos 2022–2026 o <strong>Completo</strong> para ver ambas capas juntas.
+                <strong>Base · modo PFO</strong> si querés fisiología y fundamentos (y solo las preguntas de nivel PFO), <strong>R2–R3</strong> para ir directo a ensayos 2022–2026 o <strong>Completo</strong> para ver ambas capas juntas.
               </div>
               <div style={{ background: 'var(--bg-2)', padding: '10px 12px', borderRadius: 8, border: '1px solid var(--line-soft)' }}>
-                <strong style={{ color: 'var(--gag)' }}>2. Experimentá con los 3 simuladores en vivo:</strong> en{' '}
-                <strong>M03 (Glicocálix)</strong>, <strong>M05 (Hemodinamia)</strong> y <strong>M09 (PK/PD Antibióticos)</strong> cargá un escenario clínico arriba y mové los controles para ver qué cambia.
+                <strong style={{ color: 'var(--gag)' }}>2. Experimentá con los simuladores en vivo:</strong> en{' '}
+                Los módulos con simulador están en el menú lateral: elegí uno y mové los controles para ver qué cambia.
               </div>
               <div style={{ background: 'var(--bg-2)', padding: '10px 12px', borderRadius: 8, border: '1px solid var(--line-soft)' }}>
                 <strong style={{ color: 'var(--gag)' }}>3. Entrená para guardias y examen SATI:</strong> cada módulo incluye MCQs comentados, casos de &ldquo;Detectá el Error&rdquo; y flashcards que guardan tu progreso.

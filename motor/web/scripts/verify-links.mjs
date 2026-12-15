@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const registry = JSON.parse(readFileSync(path.join(here, '../src/data/uti-tools.json'), 'utf8'));
+const registry = JSON.parse(readFileSync(path.join(here, '../src/data/generated/atlas.json'), 'utf8')).utiTools;
 const errors = [];
 
 // 1) Cada módulo apunta a calculadoras que están registradas.

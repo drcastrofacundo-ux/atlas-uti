@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { infoModulo } from '../data/atlas';
 import {
   ALTO,
   ANCHO,
@@ -48,28 +49,6 @@ type Motivo =
   | 'poblaciones'
   | 'sobrevida'
   | 'sistema';
-
-const MOTIVO_POR_MODULO: Record<string, Motivo> = {
-  M01: 'sofa',
-  M02: 'endotipos',
-  M03: 'glicocalix',
-  M04: 'capilares',
-  M05: 'arterial',
-  M06: 'dosis',
-  M07: 'doppler',
-  M08: 'fibrina',
-  M09: 'concentracion',
-  M10: 'rinon',
-  M11: 'sedacion',
-  M12: 'entrenamiento',
-  M14: 'reloj',
-  M15: 'pulmon',
-  M16: 'resistencia',
-  M17: 'glucemia',
-  M18: 'poblaciones',
-  M19: 'sobrevida',
-  M20: 'sistema',
-};
 
 const COLOR_POR_MOTIVO: Record<Motivo, string> = {
   sofa: '#3FD8C8',
@@ -419,7 +398,8 @@ function dibujar(motivo: Motivo, color: string): React.ReactNode {
 }
 
 export const ModuleHero: React.FC<{ moduleId: string }> = ({ moduleId }) => {
-  const motivo = MOTIVO_POR_MODULO[moduleId] ?? 'sistema';
+  const motivoConfig = infoModulo(moduleId)?.motivo;
+  const motivo: Motivo = motivoConfig && motivoConfig in COLOR_POR_MOTIVO ? (motivoConfig as Motivo) : 'arterial';
   const color = COLOR_POR_MOTIVO[motivo];
   const contenido = useMemo(() => dibujar(motivo, color), [motivo, color]);
   const idGrad = `heroFade-${moduleId}`;

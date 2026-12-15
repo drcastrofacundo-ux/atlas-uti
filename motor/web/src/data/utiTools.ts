@@ -1,4 +1,4 @@
-import registry from './uti-tools.json';
+import { atlas } from './atlas';
 
 export interface UtiTool {
   id: string;
@@ -6,6 +6,8 @@ export interface UtiTool {
   descripcion: string;
   url: string;
 }
+
+const registry = atlas.utiTools;
 
 type ToolEntry = { nombre: string; path: string; descripcion: string };
 

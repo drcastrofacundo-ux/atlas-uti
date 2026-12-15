@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AlertOctagon, ExternalLink, Radar, Search, Sparkles, Terminal } from 'lucide-react';
 import type { LivingEvidenceData } from '../types/atlas';
 import { RichMarkdown } from './RichMarkdown';
+import { atlas } from '../data/atlas';
 
 interface LivingEvidenceViewProps {
   data: LivingEvidenceData;
@@ -30,7 +31,7 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
     });
   }, [data.entradas, query, modFilter, flagFilter]);
 
-  const moduleKeys = ['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M14', 'M15', 'M16', 'M17', 'M18', 'M19', 'M20'];
+  const moduleKeys = Object.keys(atlas.modulos);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -47,10 +48,10 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
         >
           <div>
             <div className="eyebrow" style={{ color: 'var(--gag)' }}>
-              Motor de Actualización Continua · Radar Bibliográfico ({data.rango_fechas.desde} → {data.rango_fechas.hasta})
+              Motor de Actualización Continua · Radar Bibliográfico{data.rango_fechas.desde ? ` (${data.rango_fechas.desde} → ${data.rango_fechas.hasta})` : ' (sin entregas todavía)'}
             </div>
             <h1 className="font-display" style={{ margin: '4px 0 6px', fontSize: 26 }}>
-              Evidencia Viva en Sepsis y Shock Séptico ({data.total_entradas} artículos indexados)
+              Evidencia Viva · {atlas.nombreCorto} ({data.total_entradas} artículos indexados)
             </h1>
             <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 13.5, maxWidth: '72ch' }}>
               Ingestado automáticamente desde las entregas semanales del Radar Bibliográfico ({data.radars_procesados} archivos procesados; {data.omitidas_solo_cardiologia} artículos exclusivamente cardiológicos filtrados).

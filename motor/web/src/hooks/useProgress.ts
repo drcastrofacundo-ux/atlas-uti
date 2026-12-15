@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { AtlasModule } from '../types/atlas';
+import { atlas } from '../data/atlas';
 
 export interface McqAnswerState {
   selected: string;
@@ -14,7 +15,7 @@ export interface ProgressStore {
   visitedModules: Record<string, boolean>;
 }
 
-const STORAGE_KEY = 'sepsis_atlas_uti_progress_v1';
+const STORAGE_KEY = atlas.storageKey;
 
 // Modulos cuyas preguntas se reescribieron: una respuesta guardada antes de esta
 // fecha corresponde a otra version y se descarta para no mostrar un acierto falso.

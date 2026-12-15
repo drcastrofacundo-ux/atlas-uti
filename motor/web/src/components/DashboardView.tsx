@@ -3,25 +3,22 @@ import {
   Activity,
   ArrowRight,
   Award,
-  Beaker,
   BookOpen,
   Compass,
-  Droplets,
   GraduationCap,
-  HeartPulse,
   Radar,
   Search,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import {
-  MODULE_AXIS_MAP,
   type AtlasModule,
   type LivingEvidenceData,
   type ModuleAxis,
   type ModuleTab,
 } from '../types/atlas';
 import { HomeHero } from './HomeHero';
+import { atlas, infoModulo, modulosConSimulador } from '../data/atlas';
 
 interface DashboardViewProps {
   modules: AtlasModule[];
@@ -47,32 +44,8 @@ interface DashboardViewProps {
   onOpenSearch: () => void;
 }
 
-const AXIS_GROUPS: Array<{ axis: ModuleAxis; shortTab: string; titulo: string; desc: string }> = [
-  {
-    axis: 'bases',
-    shortTab: 'Eje I · Bases',
-    titulo: 'Eje I · Definición, Inmunopatología y Endotelio',
-    desc: 'Sepsis-3, SOFA-2, inflamasoma-mitocondria, glicocálix endotelial y la sepsis como sistema',
-  },
-  {
-    axis: 'hemodinamia',
-    shortTab: 'Eje II · Hemodinamia',
-    titulo: 'Eje II · Microcirculación, Hemodinamia, Vasoactivos y POCUS',
-    desc: 'Perfusión, Windkessel, ANDROMEDA-SHOCK-2, farmacología vasoactiva y ecografía crítica',
-  },
-  {
-    axis: 'antimicrobianos',
-    shortTab: 'Eje III · Infección',
-    titulo: 'Eje III · Diagnóstico, Control de Foco y Antimicrobianos PK/PD',
-    desc: 'Hemocultivos, biomarcadores y control de foco; BLING III, reglas ANLIS Malbrán; KPC, NDM, Acinetobacter, hongos y virus',
-  },
-  {
-    axis: 'organos_sati',
-    shortTab: 'Eje IV · Órganos & SATI',
-    titulo: 'Eje IV · Coagulación, Disfunciones Orgánicas y Entrenamiento SATI',
-    desc: 'SIC-2, SA-AKI, hígado-intestino-SAE-sedación, pulmón séptico y SDRA, glucemia-nutrición-transfusión, poblaciones especiales, después de la UTI e integrador R2–R3',
-  },
-];
+const primerModuloPublicado = (): string =>
+  Object.keys(atlas.modulos).find((id) => atlas.modulos[id].publicado)!;
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
   modules,
@@ -88,7 +61,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const latestEvidence = evidencia.entradas.slice(0, 3);
 
   const visibleAxes =
-    axisFilter === 'all' ? AXIS_GROUPS : AXIS_GROUPS.filter((g) => g.axis === axisFilter);
+    axisFilter === 'all' ? atlas.ejes : atlas.ejes.filter((g) => g.id === axisFilter);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
@@ -127,10 +100,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 lineHeight: 1.08,
               }}
             >
-              Sepsis Atlas <span style={{ color: 'var(--gag)' }}>UTI</span>
+              {atlas.nombre}
             </h1>
             <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 14.5 }}>
-              Estudiá sepsis desde cero —fisiología, histología y microcirculación— hasta las decisiones de guardia y ensayos 2025–2026 (<strong>SOFA-2</strong>, <strong>ANDROMEDA-SHOCK-2</strong>, <strong>ARISE FLUIDS</strong>, <strong>BLING III</strong> y <strong>ANLIS Malbrán</strong>). Cada módulo combina teoría en dos niveles, simuladores interactivos y práctica SATI.
+              {atlas.descripcion}
             </p>
           </div>
 
@@ -188,7 +161,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))', gap: 12 }}>
           <div
             className="panel quick-start-card"
-            onClick={() => onOpenModule('M01', 'estudio')}
+            onClick={() => onOpenModule(primerModuloPublicado(), 'estudio')}
             style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}
           >
             <div>
@@ -199,11 +172,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </strong>
               </div>
               <p style={{ margin: 0, fontSize: 12.8, color: 'var(--ink-2)' }}>
-                Empezá por definiciones Sepsis-3 / SOFA-2 e inmunopatología con explicaciones paso a paso.
+                Empezá por el primer módulo, con explicaciones paso a paso.
               </p>
             </div>
             <span className="font-mono" style={{ fontSize: 11.5, color: 'var(--gag)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              Ir a M01 · Definición y Bases <ArrowRight size={13} />
+              Ir a {primerModuloPublicado()} · {infoModulo(primerModuloPublicado())?.corto} <ArrowRight size={13} />
             </span>
           </div>
 
@@ -223,34 +196,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </p>
             </div>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn-preset"
-                data-active="true"
-                onClick={() => onOpenModule('M03', 'simulador')}
-              >
-                <Droplets size={12} /> M03 Glicocálix
-              </button>
-              <button
-                type="button"
-                className="btn-preset"
-                onClick={() => onOpenModule('M05', 'simulador')}
-              >
-                <HeartPulse size={12} /> M05 Hemodinamia
-              </button>
-              <button
-                type="button"
-                className="btn-preset"
-                onClick={() => onOpenModule('M09', 'simulador')}
-              >
-                <Beaker size={12} /> M09 PK/PD
-              </button>
+              {modulosConSimulador().slice(0, 3).map(({ id, info }, i) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="btn-preset"
+                  data-active={i === 0 ? 'true' : undefined}
+                  onClick={() => onOpenModule(id, 'simulador')}
+                >
+                  <Sparkles size={12} /> {id} {info.corto}
+                </button>
+              ))}
             </div>
           </div>
 
           <div
             className="panel quick-start-card"
-            onClick={() => onOpenModule('M12', 'entrenamiento')}
+            onClick={() => onOpenModule(atlas.moduloEntrenamiento, 'entrenamiento')}
             style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}
           >
             <div>
@@ -265,7 +227,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </p>
             </div>
             <span className="font-mono" style={{ fontSize: 11.5, color: 'var(--core)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-              Abrir Simulacro M12 <ArrowRight size={13} />
+              Abrir Simulacro {atlas.moduloEntrenamiento} <ArrowRight size={13} />
             </span>
           </div>
 
@@ -320,7 +282,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Radar size={16} color="#9A87F5" />
             <span className="eyebrow" style={{ color: 'var(--ink)' }}>
-              Evidencia Viva · Últimas incorporaciones ({evidencia.rango_fechas.hasta})
+              Evidencia Viva · Últimas incorporaciones{evidencia.rango_fechas.hasta ? ` (${evidencia.rango_fechas.hasta})` : ''}
             </span>
           </div>
           <button type="button" className="btn-preset" onClick={onOpenEvidence}>
@@ -392,28 +354,31 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               data-active={axisFilter === 'all'}
               onClick={() => setAxisFilter('all')}
             >
-              Todos (12)
+              Todos ({modules.length})
             </button>
-            {AXIS_GROUPS.map((g) => (
+            {atlas.ejes.map((g) => (
               <button
-                key={g.axis}
+                key={g.id}
                 type="button"
                 className="btn-preset"
-                data-active={axisFilter === g.axis}
-                onClick={() => setAxisFilter(g.axis)}
+                data-active={axisFilter === g.id}
+                onClick={() => setAxisFilter(g.id)}
               >
-                {g.shortTab}
+                {g.tab}
               </button>
             ))}
           </div>
         </div>
 
         {visibleAxes.map((group) => {
-          const groupModules = modules.filter((m) => MODULE_AXIS_MAP[m.id]?.axis === group.axis);
-          if (groupModules.length === 0) return null;
+          const groupModules = modules.filter((m) => infoModulo(m.id)?.eje === group.id);
+          const pendientes = Object.entries(atlas.modulos).filter(
+            ([id, info]) => info.eje === group.id && !info.publicado && !modules.some((m) => m.id === id)
+          );
+          if (groupModules.length === 0 && pendientes.length === 0) return null;
 
           return (
-            <div key={group.axis} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div key={group.id} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div>
                 <h2 className="font-display" style={{ margin: 0, fontSize: 19 }}>
                   {group.titulo}
@@ -537,7 +502,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                                 <BookOpen size={11} /> Estudiar
                               </button>
                             </>
-                          ) : mod.id === 'M12' ? (
+                          ) : mod.id === atlas.moduloEntrenamiento ? (
                             <>
                               <button
                                 type="button"
@@ -546,7 +511,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                                 style={{ flex: 1, justifyContent: 'center', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  onOpenModule('M12', 'entrenamiento');
+                                  onOpenModule(atlas.moduloEntrenamiento, 'entrenamiento');
                                 }}
                               >
                                 <GraduationCap size={11} /> Simulacro SATI
@@ -557,7 +522,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                                 style={{ flex: 1, justifyContent: 'center', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  onOpenModule('M12', 'estudio');
+                                  onOpenModule(atlas.moduloEntrenamiento, 'estudio');
                                 }}
                               >
                                 <BookOpen size={11} /> Caso T
@@ -595,6 +560,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     </div>
                   );
                 })}
+                {pendientes.map(([id, info]) => (
+                  <div
+                    key={id}
+                    className="panel module-card"
+                    style={{ padding: '15px 16px', opacity: 0.6, display: 'flex', flexDirection: 'column', gap: 8 }}
+                  >
+                    <span className="font-mono" style={{ fontWeight: 700, color: 'var(--muted)' }}>
+                      {id}
+                    </span>
+                    <h3 className="font-display" style={{ margin: 0, fontSize: 16 }}>
+                      {info.corto}
+                    </h3>
+                    <span className="badge">En preparación</span>
+                  </div>
+                ))}
               </div>
             </div>
           );
