@@ -1,0 +1,39 @@
+export function validarAtlas(config, parseados) {
+  const errores = [];
+  const avisos = [];
+  const porId = new Map(parseados.map((p) => [p.modulo.id, p]));
+
+  for (const [id, info] of Object.entries(config.modulos)) {
+    if (info.publicado && !porId.has(id)) errores.push(`${id}: está publicado pero no tiene archivo`);
+  }
+
+  for (const { modulo, control } of parseados) {
+    const id = modulo.id;
+    const info = config.modulos[id];
+    if (!info) {
+      errores.push(`${id}: el archivo existe pero el módulo no está en atlas.config.json`);
+      continue;
+    }
+    if (!info.publicado) continue;
+
+    if (id !== config.moduloEntrenamiento) {
+      if (!modulo.capaBaseMd.trim()) errores.push(`${id}: falta la Capa Base`);
+      if (!modulo.referenciasMd.trim()) errores.push(`${id}: faltan las Referencias`);
+    }
+    if (modulo.mcqs.length !== control.preguntasEscritas) {
+      errores.push(
+        `${id}: hay ${control.preguntasEscritas} preguntas escritas pero solo ${modulo.mcqs.length} con formato válido (5 opciones y respuesta)`
+      );
+    }
+    for (const q of modulo.mcqs) {
+      if (!q.justificacion.trim()) errores.push(`${q.id}: falta la justificación`);
+    }
+    for (const pmid of control.pmids) {
+      if (pmid.length > 8) errores.push(`${id}: PMID imposible ${pmid}`);
+    }
+
+    if (modulo.citas.pendientes > 0) avisos.push(`${id}: ${modulo.citas.pendientes} cita(s) pendiente(s) de verificar`);
+    if (modulo.mcqs.length === 0) avisos.push(`${id}: no tiene preguntas`);
+  }
+  return { errores, avisos };
+}
