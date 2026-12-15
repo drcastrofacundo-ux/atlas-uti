@@ -56,10 +56,10 @@ Frente a una taquicardia o una bradicardia en el monitor, el orden importa más 
 
 | # | Pregunta | Por qué en ese orden |
 |---|---|---|
-| 1 | ¿Tiene pulso y está estable? | Sin pulso es un paro; inestable es un choque eléctrico, no un diagnóstico fino |
+| 1 | ¿Tiene pulso y está estable? | Sin pulso es un paro. Una taquicardia inestable va a cardioversión eléctrica, no a un diagnóstico fino; una bradicardia inestable va a atropina, cronotrópicos o marcapasos (A08) |
 | 2 | ¿Qué FC tiene? | Separa taquicardia y bradicardia, y orienta (una FC fija cerca de 150 hace pensar en flutter 2:1) |
 | 3 | ¿El QRS es estrecho o ancho? | Estrecho (menos de 120 ms): casi siempre supraventricular. Ancho: TV hasta que se demuestre lo contrario |
-| 4 | ¿Es regular o irregular? | Estrecho e irregular sugiere FA; ancho e irregular obliga a pensar en FA preexcitada o TV polimorfa |
+| 4 | ¿Es regular o irregular? | Estrecho e irregular sugiere FA; ancho e irregular suele ser una FA con bloqueo de rama, pero obliga a descartar FA preexcitada y TV polimorfa |
 | 5 | ¿Qué relación hay entre P y QRS? | Más P que QRS, P después del QRS, o P disociadas (disociación auriculoventricular, muy a favor de TV) |
 
 ### 1.4 ¿Qué es "inestable"?
@@ -127,11 +127,11 @@ En la terapia intensiva se suman cosas que no estaban en las series de validaci�
 - **Compará con un ECG previo.** Si el QRS de la taquicardia es idéntico al de base con bloqueo de rama, la TSV aberrada gana peso. Si cambió, pesa la TV.
 - **Antes de cualquier fármaco, descartá lo metabólico y lo tóxico** (potasio, QRS ancho por bloqueo de canales de sodio). Eso se desarrolla en A11.
 
-Si el paciente está inestable, la discusión se termina: cardioversión eléctrica sincronizada. Esto es criterio clínico; la recomendación específica para TV de las guías ESC 2022 queda `[pendiente]` de verificar contra el texto completo (PMID 36017572).
+Si el paciente está inestable, la discusión se termina: cardioversión eléctrica sincronizada. Si la TV es polimorfa o el paciente no tiene pulso, no se sincroniza: es desfibrilación (A06 y A09). Esto es criterio clínico; la recomendación específica para TV de las guías ESC 2022 queda `[pendiente]` de verificar contra el texto completo (PMID 36017572).
 
 ### 2.4 Artefactos del monitor que imitan arritmias
 
-El monitor de la terapia intensiva genera muchas alarmas de TV que no son TV. En una cohorte de 460 pacientes de terapia intensiva, el 11% tuvo al menos una TV verdadera, y de esos pacientes el 80% tuvo solo episodios que no motivaron ninguna acción; las TV que sí requirieron acción duraron mucho más (alrededor de 56 contra 4 segundos) y fueron más rápidas (Pelter 2020, PMID 32102049). Las alarmas de ritmo idioventricular acelerado verdaderas tampoco fueron accionables en otra serie de la misma unidad (Suba 2019, PMID 31043402).
+El monitor de la terapia intensiva genera muchas alarmas de TV que no son TV. En una cohorte de 460 pacientes de terapia intensiva, el 11% tuvo al menos una TV verdadera, y de esos pacientes el 80% tuvo solo episodios que no motivaron ninguna acción; las TV que sí requirieron acción duraron mucho más (alrededor de 56 contra 4 segundos) y fueron más rápidas (Pelter 2020, PMID 32102049). Las alarmas de ritmo idioventricular acelerado verdaderas tampoco fueron accionables en otra serie del mismo centro (Suba 2019, PMID 31043402).
 
 Pistas de artefacto (síntesis propia):
 
@@ -142,16 +142,16 @@ Pistas de artefacto (síntesis propia):
 | La curva de saturación y la presión invasiva siguen igual | La onda de pulso no se alteró durante el episodio |
 | Coincide con movimiento | Temblor, higiene, kinesioterapia, cepillado de dientes, convulsión |
 
-Hay reportes de pacientes con artefacto interpretado como TV que recibieron procedimientos innecesarios (Barake 2014, PMID 24786818; Knight 1999, PMID 10528037, `[pendiente]` porque el resumen no está disponible en PubMed).
+Reconocer los artefactos evita intervenciones innecesarias en la terapia intensiva (Barake 2014, PMID 24786818). Hay una serie de pacientes con artefacto interpretado como TV que recibieron procedimientos innecesarios (Knight 1999, PMID 10528037, `[pendiente]` porque el resumen no está disponible en PubMed y el dato no se pudo contrastar).
 
 ---
 
 ## 3. Mitos vs. Evidencia — Cómo NO sobreinterpretarlo
 
 1. **Mito: "Si está estable, no es TV."**
-   - **Realidad:** una TV puede tolerarse bien horas. Más de la mitad de 196 médicos encuestados usaban la presión y el estado clínico para diferenciarla, y los autores remarcan que la TV no necesita producir shock (Morady 1985, PMID 4057488). La estabilidad define la urgencia, no el diagnóstico.
-2. **Mito: "Si no estoy seguro, le doy verapamilo o adenosina y veo qué pasa."**
-   - **Realidad:** con verapamilo en TV mal diagnosticadas hubo deterioro hemodinámico en 13 de 13 episodios (Stewart 1986, PMID 3706928) y 44% de colapso que necesitó cardioversión (Buxton 1987, PMID 3578051). En la FA preexcitada, los bloqueantes del NAV están contraindicados (Joglar 2023, PMID 38033089).
+   - **Realidad:** una TV puede tolerarse bien un tiempo. Más de la mitad de 196 médicos encuestados usaban la presión y el estado clínico para diferenciarla, y los autores remarcan que la TV no necesita producir shock (Morady 1985, PMID 4057488). La estabilidad define la urgencia, no el diagnóstico.
+2. **Mito: "Si no estoy seguro de que sea TV, le doy verapamilo y veo qué pasa."**
+   - **Realidad:** con verapamilo en TV mal diagnosticadas hubo deterioro hemodinámico en 13 de 13 episodios (Stewart 1986, PMID 3706928) y 44% de colapso que necesitó cardioversión (Buxton 1987, PMID 3578051). La adenosina es otra cosa: en una taquicardia de QRS ancho regular y monomorfa, con el paciente estable, es una opción diagnóstica y terapéutica aceptada (guía ESC 2019 de TSV, PMID 31504425, `[pendiente]`). En una taquicardia ancha e irregular, que puede ser una FA preexcitada, nunca: ahí todos los bloqueantes del NAV, adenosina incluida, están contraindicados (Joglar 2023, PMID 38033089).
 3. **Mito: "El algoritmo de Brugada tiene 99% de sensibilidad y 96% de especificidad, así que si da TSV es TSV."**
    - **Realidad:** esos números son de la serie original. En la comparación independiente la especificidad fue 59% (Jastrzebski 2012, PMID 22333239) y en el metaanálisis 64% (Sun 2023, PMID 37487685). Con preexcitación, 31% (Jastrzebski 2018, PMID 28901670).
 4. **Mito: "La alarma de TV del monitor es TV."**
@@ -181,7 +181,7 @@ En un ECG de 12 derivaciones, ¿qué indica un QRS estrecho (menos de 120 ms)?
 - C) Que el paciente está hemodinámicamente estable.
 - D) Que hay una vía accesoria conduciendo.
 - E) Que la arritmia es por automatismo.
-> **Respuesta correcta: B.** Un QRS estrecho significa activación ventricular por la vía normal (His-Purkinje), lo que en una taquicardia casi siempre indica origen supraventricular. No dice nada sobre la estabilidad, y la preexcitación ensancha el QRS. Es fisiología de base; para el mecanismo ver Gaztañaga 2012 (PMID 22192903).
+> **Respuesta correcta: B.** Un QRS estrecho significa activación ventricular por la vía normal (His-Purkinje), lo que en una taquicardia casi siempre indica origen supraventricular. No dice nada sobre la estabilidad, y la preexcitación ensancha el QRS. Es fisiología de base, sin cita.
 
 ### Pregunta 2 (PFO)
 Ante una taquicardia en el monitor, ¿cuál es la primera pregunta que tenés que contestar?

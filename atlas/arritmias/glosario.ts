@@ -82,7 +82,7 @@ export const GLOSARIO: Record<string, EntradaGlosario> = {
   TV: {
     sigla: 'TV',
     expansion: 'Taquicardia ventricular',
-    que: 'Taquicardia que nace en el miocardio ventricular o en el sistema de Purkinje, con QRS ancho.',
+    que: 'Taquicardia que nace en el miocardio ventricular o en el sistema de Purkinje, casi siempre con QRS ancho.',
     porque: 'Es el diagnóstico por defecto ante un QRS ancho regular, sobre todo con cardiopatía estructural; tratarla como TSV (por ejemplo con verapamilo) puede producir colapso.',
   },
   FA: {
@@ -95,7 +95,7 @@ export const GLOSARIO: Record<string, EntradaGlosario> = {
     sigla: 'FV',
     expansion: 'Fibrilación ventricular',
     que: 'Actividad eléctrica ventricular caótica, sin QRS identificables y sin gasto cardíaco.',
-    porque: 'Es un paro cardíaco: se trata con desfibrilación, no con fármacos.',
+    porque: 'Es un paro cardíaco: se trata primero con desfibrilación; los fármacos son complemento, nunca reemplazo.',
   },
   WPW: {
     sigla: 'WPW',
