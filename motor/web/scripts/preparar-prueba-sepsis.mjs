@@ -37,6 +37,10 @@ fs.writeFileSync(
   "import type React from 'react';\n\nexport const simuladores: Record<string, React.ComponentType> = {};\n"
 );
 
+fs.mkdirSync(path.join(DEST, 'evidencia'), { recursive: true });
+fs.copyFileSync(path.join(base, 'evidencia-viva.json'), path.join(DEST, 'evidencia', 'evidencia-viva.json'));
+fs.copyFileSync(path.join(base, '00-matriz-fuentes.md'), path.join(DEST, 'auditoria.md'));
+
 const modulos = Object.fromEntries(
   archivos.map((f) => f.slice(0, 3)).sort().map((id) => [
     id,
