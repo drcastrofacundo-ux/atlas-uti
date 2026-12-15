@@ -1,0 +1,62 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { cargarConfig, configPublica } from './atlasConfig.mjs';
+import { parseModulo, sanitizeDeep, parseAuditMatrix } from './parseModulo.mjs';
+import { validarAtlas } from './validarAtlas.mjs';
+
+const EVIDENCIA_VACIA = {
+  ultima_actualizacion: null,
+  radars_procesados: 0,
+  rango_fechas: { desde: null, hasta: null },
+  total_entradas: 0,
+  omitidas_solo_cardiologia: 0,
+  conteo_por_modulo: {},
+  chequeo_pubmed: null,
+  entradas: [],
+};
+
+const leer = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+
+export function armarDatosAtlas(atlasDir) {
+  const config = cargarConfig(atlasDir);
+  const modDir = path.join(atlasDir, 'modulos');
+  const archivos = fs.existsSync(modDir)
+    ? fs.readdirSync(modDir).filter((f) => /^[A-Z]\d{2}-.*\.md$/.test(f)).sort()
+    : [];
+  const parseados = archivos.map((f) =>
+    parseModulo(leer(path.join(modDir, f)), f, { entrenamientoId: config.moduloEntrenamiento })
+  );
+  const { errores, avisos } = validarAtlas(config, parseados);
+
+  const orden = Object.keys(config.modulos);
+  const ent = config.moduloEntrenamiento;
+  const modulos = parseados
+    .map((p) => p.modulo)
+    .filter((m) => config.modulos[m.id]?.publicado)
+    .sort((a, b) => (a.id === ent) - (b.id === ent) || orden.indexOf(a.id) - orden.indexOf(b.id));
+
+  const evPath = path.join(atlasDir, 'evidencia', 'evidencia-viva.json');
+  const evidencia = fs.existsSync(evPath) ? JSON.parse(leer(evPath)) : EVIDENCIA_VACIA;
+  const audPath = path.join(atlasDir, 'auditoria.md');
+  const auditoria = fs.existsSync(audPath) ? parseAuditMatrix(leer(audPath)) : [];
+
+  return {
+    config,
+    modulos: sanitizeDeep(modulos),
+    evidencia: sanitizeDeep(evidencia),
+    auditoria: sanitizeDeep(auditoria),
+    atlasPublico: configPublica(config),
+    errores,
+    avisos,
+  };
+}
+
+export function textoBindings(atlasDir, outputDir) {
+  const rel = path.relative(outputDir, atlasDir).split(path.sep).join('/');
+  return [
+    '// Generado por sync-data.mjs: no editar.',
+    `export { GLOSARIO } from '${rel}/glosario';`,
+    `export { simuladores } from '${rel}/simuladores/index';`,
+    '',
+  ].join('\n');
+}
