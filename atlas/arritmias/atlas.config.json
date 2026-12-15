@@ -1,0 +1,33 @@
+{
+  "id": "arritmias",
+  "nombre": "Arritmias Atlas UTI",
+  "nombreCorto": "Arritmias",
+  "descripcion": "Arritmias agudas de la guardia y la terapia intensiva: del mecanismo y la lectura del ECG a la conducta en el paciente inestable, con la evidencia vigente.",
+  "colorPrincipal": "#FF5C7A",
+  "storageKey": "atlas_uti_arritmias_progress_v1",
+  "moduloEntrenamiento": "A13",
+  "ejes": [
+    { "id": "bases", "titulo": "Eje I · Bases y lectura del ritmo", "tab": "Eje I · Bases", "desc": "Mecanismos, ECG y farmacología antiarrítmica" },
+    { "id": "taquicardias", "titulo": "Eje II · Taquiarritmias", "tab": "Eje II · Taquicardias", "desc": "QRS estrecho, FA y flutter, FA del crítico, QRS ancho, torsades y tormenta eléctrica" },
+    { "id": "bradi_paro", "titulo": "Eje III · Bradiarritmias y paro", "tab": "Eje III · Bradi y paro", "desc": "Bloqueos, marcapasos transitorio, paro y post-PCR" },
+    { "id": "escenarios", "titulo": "Eje IV · Escenarios y entrenamiento", "tab": "Eje IV · Escenarios", "desc": "Situaciones especiales, tóxicas y metabólicas, y centro de entrenamiento" }
+  ],
+  "modulos": {
+    "A01": { "eje": "bases", "corto": "Electrofisiología y lectura del ritmo", "motivo": "arterial", "simulador": null, "publicado": true },
+    "A02": { "eje": "taquicardias", "corto": "Taquicardias de QRS estrecho", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A03": { "eje": "taquicardias", "corto": "FA y flutter en la guardia", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A04": { "eje": "taquicardias", "corto": "FA de novo en el crítico", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A05": { "eje": "taquicardias", "corto": "Taquicardias de QRS ancho", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A06": { "eje": "taquicardias", "corto": "TV polimorfa, torsades y QT largo", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A07": { "eje": "taquicardias", "corto": "Tormenta eléctrica", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A08": { "eje": "bradi_paro", "corto": "Bradiarritmias y bloqueos", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A09": { "eje": "bradi_paro", "corto": "Paro y post-PCR", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A10": { "eje": "escenarios", "corto": "Escenarios especiales", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A11": { "eje": "escenarios", "corto": "Tóxicas y metabólicas", "motivo": "arterial", "simulador": null, "publicado": false },
+    "A12": { "eje": "bases", "corto": "Farmacología antiarrítmica", "motivo": "dosis", "simulador": null, "publicado": false },
+    "A13": { "eje": "escenarios", "corto": "Centro de entrenamiento", "motivo": "entrenamiento", "simulador": null, "publicado": false }
+  },
+  "pubmed": { "consulta": "", "excluir": [] },
+  "gmail": { "remitentes": [], "palabras": [] },
+  "utiTools": { "baseUrl": "https://uti-tools.netlify.app", "tools": {}, "modulos": {} }
+}
