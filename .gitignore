@@ -1,0 +1,5 @@
+node_modules/
+dist/
+motor/web/dist/
+motor/web/src/data/generated/
+atlas/_*/

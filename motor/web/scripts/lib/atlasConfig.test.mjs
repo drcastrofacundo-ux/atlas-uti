@@ -1,0 +1,37 @@
+import { describe, it, expect } from 'vitest';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validarConfig, cargarConfig, configPublica } from './atlasConfig.mjs';
+
+const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__', 'atlas-prueba');
+
+describe('atlasConfig', () => {
+  it('carga el atlas de prueba sin errores', () => {
+    const config = cargarConfig(DIR);
+    expect(config.id).toBe('prueba');
+    expect(Object.keys(config.modulos)).toEqual(['X01', 'X02', 'X03']);
+  });
+
+  it('junta todos los errores en vez de cortar en el primero', () => {
+    const errores = validarConfig({ colorPrincipal: 'verde', ejes: [], modulos: { a1: { eje: 'nada' } } });
+    expect(errores).toContain('falta el campo "nombre"');
+    expect(errores).toContain('colorPrincipal tiene que ser #RRGGBB');
+    expect(errores).toContain('id de módulo inválido: a1');
+    expect(errores).toContain('a1: eje "nada" no existe');
+    expect(errores).toContain('a1: falta "publicado" (true/false)');
+  });
+
+  it('el módulo de entrenamiento tiene que existir', () => {
+    const config = cargarConfig(DIR);
+    expect(validarConfig({ ...config, moduloEntrenamiento: 'Z99' })).toContain(
+      'moduloEntrenamiento Z99 no está en modulos'
+    );
+  });
+
+  it('la config pública no lleva búsquedas de PubMed ni de Gmail', () => {
+    const pub = configPublica(cargarConfig(DIR));
+    expect(pub.pubmed).toBeUndefined();
+    expect(pub.gmail).toBeUndefined();
+    expect(pub.nombre).toBe('Atlas de Prueba');
+  });
+});

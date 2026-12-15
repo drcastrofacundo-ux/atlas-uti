@@ -1,0 +1,20 @@
+{
+  "id": "prueba",
+  "nombre": "Atlas de Prueba",
+  "nombreCorto": "Prueba",
+  "descripcion": "Atlas mínimo para tests.",
+  "colorPrincipal": "#3FD8C8",
+  "storageKey": "atlas_uti_prueba_progress_v1",
+  "moduloEntrenamiento": "X02",
+  "ejes": [
+    { "id": "bases", "titulo": "Eje I · Bases", "tab": "Eje I", "desc": "Fundamentos." }
+  ],
+  "modulos": {
+    "X01": { "eje": "bases", "corto": "Módulo uno", "motivo": "arterial", "simulador": null, "publicado": true },
+    "X02": { "eje": "bases", "corto": "Entrenamiento", "motivo": "entrenamiento", "simulador": null, "publicado": true },
+    "X03": { "eje": "bases", "corto": "Módulo en preparación", "motivo": "arterial", "simulador": null, "publicado": false }
+  },
+  "pubmed": { "consulta": "test", "excluir": [] },
+  "gmail": { "remitentes": [], "palabras": [] },
+  "utiTools": { "baseUrl": "https://uti-tools.netlify.app", "tools": {}, "modulos": {} }
+}
