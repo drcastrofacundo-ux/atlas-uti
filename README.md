@@ -27,6 +27,22 @@ Las carpetas de `atlas/` que empiezan con `_` son pruebas locales y no se compil
 2. Cambiar `atlas.config.json` (nombre, descripción, color, módulos), el glosario y los módulos.
 3. Probar en local desde `motor/web`: `ATLAS_ID=<id> npm run dev` (bash) o `$env:ATLAS_ID='<id>'; npm run dev` (PowerShell).
 
+## Visuales en los módulos
+
+Un visual se inserta en el texto de un módulo con un bloque de código `visual` y un JSON:
+
+```visual
+{ "tipo": "ecg", "ritmo": "fa", "calibres": true, "titulo": "Estrecho e irregular" }
+```
+
+- `ecg` es del motor: tira de ritmo en papel milimetrado (25 mm/s, 10 mm/mV) dibujada por código. Ritmos: `sinusal`, `taquicardia-sinusal`, `bradicardia-sinusal`, `fa`, `aleteo-2-1`, `trnav`, `tv-monomorfa`, `fa-preexcitada`, `torsades`, `fv`, `asistolia`, `artefacto-tv`. Opciones: `titulo`, `segundos` (2 a 12), `semilla`, `animar`, `calibres`.
+- Los demás tipos son del atlas: se declaran en `"visuales"` de `atlas.config.json` y se registran en `atlas/<id>/visuales/index.ts`.
+- Recuadros: un blockquote que empieza con `[!PERLA]`, `[!NUNCA]` u `[!OJO]`.
+- Un bloque roto o un tipo desconocido corta el build. Los trazados nunca se hacen con IA.
+- El simulador de un módulo se declara en `"simulador"` de `atlas.config.json` y se registra en `atlas/<id>/simuladores/index.ts`; un test controla que coincidan.
+````
+
+
 ## Comandos (desde `motor/web`)
 
 - `npm test`: tests del motor, el parser y la validación.
