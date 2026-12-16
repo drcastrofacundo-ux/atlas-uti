@@ -25,7 +25,7 @@ palabras_clave:
 
 ### 1.1 El latido, en cuatro pasos
 
-Cada célula del miocardio tiene en reposo el interior negativo respecto del exterior. Cuando se despolariza, entra sodio rápido (la subida brusca del potencial), después hay una meseta sostenida por la entrada de calcio, y finalmente sale potasio y la célula se repolariza. Mientras dura esa secuencia la célula no puede volver a excitarse: está en **período refractario**. Esa propiedad es la que normalmente impide que un impulso dé vueltas en círculo. En la parte final de la repolarización (el final de la onda T) la célula está en período refractario relativo: un estímulo lo bastante fuerte puede excitarla, y por eso una extrasistole que cae sobre la T (R sobre T) puede desencadenar una arritmia ventricular. (Qu 2022, PMID 35364332, `[pendiente]`)
+Cada célula del miocardio tiene en reposo el interior negativo respecto del exterior. Cuando se despolariza, entra sodio rápido (la subida brusca del potencial), después hay una meseta sostenida por la entrada de calcio, y finalmente sale potasio y la célula se repolariza. Durante casi toda esa secuencia la célula no puede volver a excitarse: está en **período refractario**. Esa propiedad es la que normalmente impide que un impulso dé vueltas en círculo. En la parte final de la repolarización (el final de la onda T) la célula está en período refractario relativo: un estímulo lo bastante fuerte puede excitarla, y por eso una extrasístole que cae sobre la T (R sobre T) puede desencadenar una arritmia ventricular. (Qu 2022, PMID 35364332, `[pendiente]`)
 
 ```visual
 { "tipo": "potencial-accion" }

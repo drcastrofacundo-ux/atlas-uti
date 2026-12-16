@@ -19,7 +19,7 @@ export const TEXTOS_PA = {
     {
       fase: 'Sombreado claro, período refractario relativo',
       texto:
-        'En la parte final de la repolarización (el final de la onda T) la célula está en período refractario relativo: un estímulo lo bastante fuerte puede excitarla, y por eso una extrasistole que cae sobre la T (R sobre T) puede desencadenar una arritmia ventricular.',
+        'En la parte final de la repolarización (el final de la onda T) la célula está en período refractario relativo: un estímulo lo bastante fuerte puede excitarla, y por eso una extrasístole que cae sobre la T (R sobre T) puede desencadenar una arritmia ventricular.',
       deA01: true,
     },
   ],

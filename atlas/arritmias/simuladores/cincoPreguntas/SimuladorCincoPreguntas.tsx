@@ -8,6 +8,15 @@ import { CASOS } from './casos';
 import { OPCIONES, iniciar, preguntasDelCaso, responder } from './logica';
 import './simulador.css';
 
+/** Si el ancho del QRS cambia entre latidos, se muestra el rango y no solo el primero. */
+export function pistaQrs(anchos: Array<number | undefined>): string | null {
+  const v = anchos.filter((x): x is number => typeof x === 'number').map(Math.round);
+  if (v.length === 0) return null;
+  const min = Math.min(...v);
+  const max = Math.max(...v);
+  return min === max ? `En este trazado, el QRS mide ${min} ms.` : `En este trazado, el QRS mide entre ${min} y ${max} ms.`;
+}
+
 export const SimuladorCincoPreguntas: React.FC = () => {
   const [indice, setIndice] = useState(0);
   const [estado, setEstado] = useState(iniciar);
@@ -19,9 +28,8 @@ export const SimuladorCincoPreguntas: React.FC = () => {
   const anterior = estado.ultima ? PREGUNTAS.find((p) => p.id === estado.ultima?.pregunta) ?? null : null;
 
   const pista = (id: IdPregunta): string | null => {
-    const qrs = tira.latidos[0]?.qrsMs;
     const fc = fcPromedio(tira);
-    if (id === 'qrs' && qrs !== undefined) return `En este trazado, el QRS mide ${Math.round(qrs)} ms.`;
+    if (id === 'qrs') return pistaQrs(tira.latidos.map((l) => l.qrsMs));
     if (id === 'fc' && fc !== null) return `En este trazado, la FC calculada es de ${fc} por minuto.`;
     return null;
   };

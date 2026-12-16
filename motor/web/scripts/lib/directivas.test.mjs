@@ -73,7 +73,7 @@ describe('segmentarMarkdown: vallas', () => {
     expect(segmentarMarkdown(md)).toEqual([{ tipo: 'visual', linea: 1, spec: { tipo: 'ecg', ritmo: 'fa' } }]);
   });
 
-  it('los aperturas mal escritas son error y no se ignoran', () => {
+  it('las aperturas mal escritas son error y no se ignoran', () => {
     for (const apertura of ['```Visual', '``` visual', '```visual {"tipo":"ecg"}', '~~~visual', '```visuals']) {
       const segs = segmentarMarkdown([apertura, '{ "tipo": "ecg", "ritmo": "fa" }', '```'].join('\n'));
       expect(segs[0]).toEqual({ tipo: 'error', linea: 1, mensaje: 'bloque visual mal escrito (usá ```visual)' });

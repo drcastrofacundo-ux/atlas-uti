@@ -14,7 +14,6 @@ import {
   cicloMarcapaso,
   RETORNO_MS,
   colaPorTiempo,
-  colaReentrada,
   progresoBloqueado,
   estadoReentrada,
   puntoBloqueado,
@@ -89,12 +88,6 @@ describe('reentrada', () => {
   it('el impulso que entra por el camino que se bloquea se detiene en el bloqueo', () => {
     expect(puntoBloqueado(0)).toEqual({ x: 100, y: 40 });
     expect(puntoBloqueado(1)).toEqual({ x: 60, y: 60 });
-  });
-
-  it('la cola (longitud de onda) termina en el frente', () => {
-    const cola = colaReentrada(250);
-    expect(cola[cola.length - 1]).toEqual(puntoEnCircuito(250));
-    expect(cola).toHaveLength(16);
   });
 });
 

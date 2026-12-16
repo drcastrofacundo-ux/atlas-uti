@@ -10,7 +10,10 @@ export function avanzarReloj(tMs: number, dtRealMs: number, velocidad: number, c
 }
 
 export function usePrefiereMenosMovimiento(): boolean {
-  const [reducir, setReducir] = useState(false);
+  // Lectura síncrona al montar: un usuario con movimiento reducido no ve ni un cuadro animado.
+  const [reducir, setReducir] = useState(
+    () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');

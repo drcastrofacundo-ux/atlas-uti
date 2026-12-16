@@ -86,13 +86,6 @@ export function puntoBloqueado(p: number): { x: number; y: number } {
   return s <= 40 ? { x: 100 - s, y: 40 } : { x: 60, y: 40 + (s - 40) };
 }
 
-/** Puntos de la cola del frente (tejido en período refractario): de s - largo a s. */
-export function colaReentrada(s: number, largo = 120, paso = 8): Array<{ x: number; y: number }> {
-  const out: Array<{ x: number; y: number }> = [];
-  for (let d = largo; d >= 0; d -= paso) out.push(puntoEnCircuito(s - d));
-  return out;
-}
-
 /** Duración con que el frente bloqueado llega al bloqueo, desde que termina la entrada. */
 export const BLOQUEADO_MS = 533;
 /** Período refractario del dibujo: la cola cubre lo que el frente recorrió en este tiempo. */

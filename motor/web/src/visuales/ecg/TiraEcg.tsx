@@ -60,7 +60,7 @@ export const TiraEcg: React.FC<TiraEcgProps> = ({ ritmo, segundos = 6, semilla =
   return (
     <figure className="visual visual-ecg" ref={figura}>
       <figcaption className="visual-titulo">{titulo ?? PRESETS[ritmo].nombre}</figcaption>
-      <div className="ecg-scroll">
+      <div className="ecg-scroll" tabIndex={0} role="region" aria-label="Tira de ECG, desplazable">
         <svg className="ecg-svg" viewBox={`0 0 ${anchoMm} ${ALTO_MM}`} role="img" aria-label={descripcionTira(ritmo, fc)}>
           <defs>
             <pattern id={`${id}-c`} width="1" height="1" patternUnits="userSpaceOnUse">

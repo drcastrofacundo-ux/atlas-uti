@@ -11,7 +11,7 @@ import {
   respuestaCorrecta,
   responder,
 } from '../../../../atlas/arritmias/simuladores/cincoPreguntas/logica';
-import { SimuladorCincoPreguntas } from '../../../../atlas/arritmias/simuladores/cincoPreguntas/SimuladorCincoPreguntas';
+import { SimuladorCincoPreguntas, pistaQrs } from '../../../../atlas/arritmias/simuladores/cincoPreguntas/SimuladorCincoPreguntas';
 import { PRESETS } from '../visuales/ecg/presets';
 
 const a01 = a01Crudo.replace(/\r\n/g, '\n');
@@ -102,12 +102,21 @@ describe('render', () => {
   });
 });
 
+describe('pista del QRS', () => {
+  it('ancho constante: un valor; variable: rango; sin datos: nada', () => {
+    expect(pistaQrs([90, 90.2])).toBe('En este trazado, el QRS mide 90 ms.');
+    expect(pistaQrs([140, 110, 180])).toBe('En este trazado, el QRS mide entre 110 y 180 ms.');
+    expect(pistaQrs([])).toBeNull();
+  });
+});
+
 describe('caso sin pulso', () => {
   it('la conducta nombra el ritmo del trazado y remite a A09', () => {
     const fv = CASOS.find((c) => c.ritmo === 'fv')!;
     expect(fv.resultado.conducta).toContain('FV');
     expect(fv.resultado.conducta).toContain('A09');
     expect(fv.resultado.conducta).not.toMatch(/^Si el paciente no tiene pulso/);
+    expect(fv.resultado.conducta).not.toContain('§');
     expect(fv.resultado.queEs).toContain('fibrilación ventricular');
   });
 });

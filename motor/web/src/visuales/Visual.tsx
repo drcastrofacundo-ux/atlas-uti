@@ -43,7 +43,7 @@ export const Visual: React.FC<{ spec: VisualSpec }> = ({ spec }) => {
       <Aviso texto={`Ritmo de ECG desconocido: ${String(spec.ritmo)}`} />
     );
   } else {
-    const Componente = registro[spec.tipo];
+    const Componente = Object.prototype.hasOwnProperty.call(registro, spec.tipo) ? registro[spec.tipo] : undefined;
     contenido = Componente ? <Componente spec={spec} /> : <Aviso texto={`No se encontró el visual "${spec.tipo}".`} />;
   }
   return <LimiteVisual>{contenido}</LimiteVisual>;

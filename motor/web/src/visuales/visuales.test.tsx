@@ -71,4 +71,18 @@ describe('Visual', () => {
     expect(html).toContain('Ritmo de ECG desconocido');
     expect(html.match(/role="alert"/g)).toHaveLength(2);
   });
+
+  it('un tipo heredado de Object.prototype ("toString") da el aviso y no rompe', () => {
+    const html = renderToStaticMarkup(
+      <VisualesProvider visuales={{}}>
+        <Visual spec={{ tipo: 'toString' }} />
+      </VisualesProvider>
+    );
+    expect(html).toContain('No se encontró el visual');
+  });
+
+  it('la tira de ECG es una región enfocable con nombre', () => {
+    const html = renderToStaticMarkup(<TiraEcg ritmo="sinusal" />);
+    expect(html).toContain('class="ecg-scroll" tabindex="0" role="region" aria-label="Tira de ECG, desplazable"');
+  });
 });

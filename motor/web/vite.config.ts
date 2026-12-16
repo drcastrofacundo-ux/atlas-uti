@@ -21,5 +21,5 @@ export default defineConfig({
     alias: aliasMotor(WEB),
     dedupe: ['react', 'react-dom'],
   },
-  build: { outDir: process.env.ATLAS_OUT_DIR || 'dist', emptyOutDir: true },
+  build: { chunkSizeWarningLimit: 700, outDir: process.env.ATLAS_OUT_DIR || 'dist', emptyOutDir: true },
 });

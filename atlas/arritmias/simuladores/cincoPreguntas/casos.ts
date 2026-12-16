@@ -113,7 +113,7 @@ export const CASOS: readonly CasoMonitor[] = [
     resultado: {
       queEs: 'El monitor muestra una fibrilación ventricular (FV) y el paciente no tiene pulso: sin pulso es un paro.',
       conducta:
-        'Sin pulso y con este trazado (FV): no se sincroniza, es desfibrilación (§2.3). El paro, incluidos los ritmos no desfibrilables, se desarrolla en A09 (en preparación).',
+        'Sin pulso y con este trazado (FV): no se sincroniza, es desfibrilación. El paro, incluidos los ritmos no desfibrilables, se desarrolla en A09 (en preparación).',
       nuncaHacer: null,
       fuente: 'A01 §1.3 y §2.3',
     },

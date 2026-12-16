@@ -33,10 +33,10 @@ export const RichMarkdown: React.FC<RichMarkdownProps> = ({ markdown, onNavigate
   return (
     <div className={`icu-prose ${className}`.trim()} onClick={handleClick}>
       {segmentos.map((s, i) => {
-        if (s.tipo === 'md') return <div key={i} dangerouslySetInnerHTML={{ __html: s.html }} />;
-        if (s.tipo === 'visual') return <Visual key={i} spec={s.spec} />;
+        if (s.tipo === 'md') return <div key={`md-${i}`} dangerouslySetInnerHTML={{ __html: s.html }} />;
+        if (s.tipo === 'visual') return <Visual key={`visual-${i}-${s.linea}-${s.spec.tipo}`} spec={s.spec} />;
         return (
-          <div key={i} className="visual-error" role="alert">
+          <div key={`error-${i}-${s.linea}`} className="visual-error" role="alert">
             {`Bloque visual con error (línea ${s.linea}): ${s.mensaje}`}
           </div>
         );
