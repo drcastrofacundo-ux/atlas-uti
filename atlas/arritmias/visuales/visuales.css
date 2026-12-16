@@ -1,0 +1,34 @@
+/* Visuales propios del atlas de arritmias. Solo tokens del motor (tokens.css). */
+.pa-refractario { fill: rgba(154, 135, 245, 0.14); }
+.pa-trazo { fill: none; stroke: var(--core); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.pa-base { stroke: var(--line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.pa-fase { fill: var(--core); font-family: var(--f-mono); font-size: 10px; font-weight: 700; }
+.pa-rotulo { fill: var(--ink-2); font-family: var(--f-mono); font-size: 9px; }
+.pa-leyenda { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; color: var(--ink-2); }
+.pa-leyenda strong { margin-right: 6px; color: var(--core); font-family: var(--f-mono); }
+
+.cond-layout { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 14px; align-items: start; }
+@media (max-width: 640px) { .cond-layout { grid-template-columns: 1fr; } }
+.cond-tejido { fill: rgba(79, 169, 247, 0.07); stroke: var(--line); stroke-width: 1.2px; transition: fill 120ms; }
+.cond-via { fill: none; stroke: var(--muted); stroke-width: 2.4px; stroke-linecap: round; transition: stroke 120ms; }
+.cond-nodo { fill: var(--muted); transition: fill 120ms; }
+.cond-rotulo { fill: var(--ink-2); font-family: var(--f-mono); font-size: 9px; }
+.visual-conduccion[data-etapa='nsa'] .cond-nsa,
+.visual-conduccion[data-etapa='nav-his'] .cond-nav { fill: var(--prot); }
+.visual-conduccion[data-etapa='nav-his'] .cond-his,
+.visual-conduccion[data-etapa='ramas-purkinje'] .cond-ramas,
+.visual-conduccion[data-etapa='ramas-purkinje'] .cond-purkinje { stroke: var(--prot); }
+.visual-conduccion[data-etapa='auriculas'] .cond-auriculas,
+.visual-conduccion[data-etapa='ramas-purkinje'] .cond-ventriculos { fill: rgba(233, 180, 76, 0.3); }
+.cond-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cond-pasos li { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-m); font-size: 12.5px; color: var(--ink-2); }
+.cond-paso-titulo { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--ink); }
+.cond-paso-ecg { margin-top: 2px; color: var(--muted); font-family: var(--f-mono); font-size: 11.5px; }
+.visual-conduccion[data-etapa='nsa'] li[data-paso='nsa'],
+.visual-conduccion[data-etapa='auriculas'] li[data-paso='auriculas'],
+.visual-conduccion[data-etapa='nav-his'] li[data-paso='nav-his'],
+.visual-conduccion[data-etapa='ramas-purkinje'] li[data-paso='ramas-purkinje'] {
+  border-color: var(--prot);
+  background: rgba(233, 180, 76, 0.08);
+  color: var(--ink);
+}
