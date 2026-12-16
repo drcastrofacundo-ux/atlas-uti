@@ -38,6 +38,6 @@ Se publican el motor, los módulos marcados como publicados, las preguntas y los
 
 ## Sitio
 
-Todavía no está publicado. Se publicará en GitHub Pages (`drcastrofacundo-ux.github.io/atlas-uti`) después del OK explícito del autor.
+Publicado en GitHub Pages: https://drcastrofacundo-ux.github.io/atlas-uti/ (cada push a `main` vuelve a desplegar).
 
 Estado: arritmias con A01 publicado; A02 a A13 en preparación.
