@@ -30,6 +30,24 @@ export function potencialAccion(t: number, l: Latido): number {
   }
 }
 
+/** Voltaje (mV) al que termina el período refractario absoluto en el dibujo: de ahí en más la célula puede volver a excitarse. */
+export const UMBRAL_REFRACTARIO_ABSOLUTO_MV = -60;
+
+/** Instante (ms del ciclo) en que la repolarización cruza el umbral: fin del refractario absoluto, inicio del relativo. */
+export function finRefractarioAbsoluto(l: Latido): number {
+  const inicio3 = l.qtMs - l.tMs;
+  const avance = (-5 - UMBRAL_REFRACTARIO_ABSOLUTO_MV) / 85;
+  return l.inicioQrs + inicio3 + avance * l.tMs;
+}
+
+/** Desde el QRS hasta que el potencial baja de -60 mV (mediada la repolarización). */
+export const enPeriodoRefractarioAbsoluto = (t: number, l: Latido): boolean =>
+  faseEn(t, l) !== 4 && t < finRefractarioAbsoluto(l);
+
+/** Desde ahí hasta el final de la T: un estímulo lo bastante fuerte puede excitar la célula (período vulnerable). */
+export const enPeriodoRefractarioRelativo = (t: number, l: Latido): boolean =>
+  faseEn(t, l) !== 4 && t >= finRefractarioAbsoluto(l);
+
 export const enPeriodoRefractario = (t: number, l: Latido): boolean => faseEn(t, l) !== 4;
 
 export type EtapaConduccion = 'nsa' | 'auriculas' | 'nav-his' | 'ramas-purkinje' | 'reposo';

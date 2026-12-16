@@ -25,7 +25,7 @@ palabras_clave:
 
 ### 1.1 El latido, en cuatro pasos
 
-Cada célula del miocardio tiene en reposo el interior negativo respecto del exterior. Cuando se despolariza, entra sodio rápido (la subida brusca del potencial), después hay una meseta sostenida por la entrada de calcio, y finalmente sale potasio y la célula se repolariza. Mientras dura esa secuencia la célula no puede volver a excitarse: está en **período refractario**. Esa propiedad es la que normalmente impide que un impulso dé vueltas en círculo.
+Cada célula del miocardio tiene en reposo el interior negativo respecto del exterior. Cuando se despolariza, entra sodio rápido (la subida brusca del potencial), después hay una meseta sostenida por la entrada de calcio, y finalmente sale potasio y la célula se repolariza. Mientras dura esa secuencia la célula no puede volver a excitarse: está en **período refractario**. Esa propiedad es la que normalmente impide que un impulso dé vueltas en círculo. En la parte final de la repolarización (el final de la onda T) la célula está en período refractario relativo: un estímulo lo bastante fuerte puede excitarla, y por eso una extrasistole que cae sobre la T (R sobre T) puede desencadenar una arritmia ventricular. (Qu 2022, PMID 35364332, `[pendiente]`)
 
 Algunas células no tienen un reposo estable: se despolarizan solas, de a poco, hasta llegar al umbral. Eso es el **automatismo**, y el que más rápido lo hace manda.
 
@@ -248,6 +248,7 @@ Paciente con insuficiencia cardíaca y resincronizador, con bloqueo de rama izqu
 ## 6. Referencias
 
 - Gaztañaga L, Marchlinski FE, Betensky BP. Mechanisms of cardiac arrhythmias. Rev Esp Cardiol (Engl Ed). 2012;65(2):174-85. PMID: 22192903 [verificada]
+- Qu Z, Liu MB, Olcese R, Karagueuzian H, Garfinkel A, Chen PS, Weiss JN. R-on-T and the initiation of reentry revisited: Integrating old and new concepts. Heart Rhythm. 2022;19(8):1369-1383. PMID: 35364332 [pendiente]
 - Joglar JA, Chung MK, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156. PMID: 38033089 [verificada]
 - Van Gelder IC, Rienstra M, et al. 2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with EACTS. Eur Heart J. 2024;45(36):3314-3414. PMID: 39210723 [pendiente]
 - Zeppenfeld K, Tfelt-Hansen J, et al. 2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death. Eur Heart J. 2022;43(40):3997-4126. PMID: 36017572 [pendiente]

@@ -6,15 +6,22 @@ import type { EtapaConduccion } from './tiempos';
  */
 export const TEXTOS_PA = {
   titulo: 'Potencial de acción ventricular y ECG, en el mismo tiempo',
-  alt: 'Arriba, el potencial de acción de una célula ventricular; abajo, un latido del ECG en la misma escala de tiempo. La subida brusca coincide con el comienzo del QRS, la vuelta al reposo con el final de la onda T, y la zona sombreada es el período refractario.',
-  refractario: 'Período refractario',
+  alt: 'Arriba, el potencial de acción de una célula ventricular; abajo, un latido del ECG en la misma escala de tiempo. La subida brusca coincide con el comienzo del QRS, la vuelta al reposo con el final de la onda T, y las zonas sombreadas son el período refractario: la oscura, absoluto, y la clara, relativo.',
+  absoluto: 'absoluto',
+  relativo: 'relativo',
   leyenda: [
     { fase: '0', texto: 'entra sodio rápido (la subida brusca del potencial)', deA01: true },
     { fase: '1', texto: 'breve caída al empezar la meseta (descripción del dibujo)', deA01: false },
     { fase: '2', texto: 'una meseta sostenida por la entrada de calcio', deA01: true },
     { fase: '3', texto: 'sale potasio y la célula se repolariza', deA01: true },
     { fase: '4', texto: 'en reposo el interior negativo respecto del exterior', deA01: true },
-    { fase: 'Sombreado', texto: 'Mientras dura esa secuencia la célula no puede volver a excitarse', deA01: true },
+    { fase: 'Sombreado oscuro, período refractario absoluto', texto: 'la célula no puede volver a excitarse', deA01: true },
+    {
+      fase: 'Sombreado claro, período refractario relativo',
+      texto:
+        'En la parte final de la repolarización (el final de la onda T) la célula está en período refractario relativo: un estímulo lo bastante fuerte puede excitarla, y por eso una extrasistole que cae sobre la T (R sobre T) puede desencadenar una arritmia ventricular.',
+      deA01: true,
+    },
   ],
 } as const;
 
