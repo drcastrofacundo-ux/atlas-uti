@@ -45,7 +45,7 @@ export const CASOS: readonly CasoMonitor[] = [
     ritmo: 'artefacto-tv',
     semilla: 3,
     escena:
-      'Tercer día de un posoperatorio en terapia intensiva. Suena la alarma de TV durante la higiene. La curva de saturación sigue igual.',
+      'Tercer día de un posoperatorio en terapia intensiva. Suena la alarma de TV durante la higiene. La curva de saturación y la presión invasiva siguen igual.',
     respuestas: { estado: 'estable', fc: 'normal', qrs: 'angosto', regularidad: 'regular', ondasP: 'una-por-qrs' },
     resultado: {
       queEs:
@@ -53,7 +53,7 @@ export const CASOS: readonly CasoMonitor[] = [
       conducta:
         'Antes de cardiovertir o cargar antiarrítmicos: pulso, presión, saturación con buena curva y, si hay dudas, un ECG de 12 derivaciones.',
       nuncaHacer:
-        'Nunca tratar el trazado del monitor sin mirar al paciente. En terapia intensiva la mayoría de las TV registradas por el monitor no requirieron ninguna acción (Pelter 2020, PMID 32102049).',
+        'Nunca tratar el trazado del monitor sin mirar al paciente. En terapia intensiva la mayoría de las TV verdaderas registradas por el monitor no requirieron ninguna acción (Pelter 2020, PMID 32102049).',
       fuente: 'A01 §1.5, §2.4 y caso 2 de §5.2',
     },
   },
@@ -66,7 +66,7 @@ export const CASOS: readonly CasoMonitor[] = [
     respuestas: { estado: 'inestable' },
     resultado: {
       queEs:
-        'Una arritmia que produce hipotensión con mala perfusión y deterioro del sensorio es inestable: una taquicardia inestable va a cardioversión eléctrica, no a un diagnóstico fino.',
+        'El monitor muestra una taquicardia irregular, compatible con FA. Una arritmia que produce hipotensión con mala perfusión y deterioro del sensorio es inestable: una taquicardia inestable va a cardioversión eléctrica, no a un diagnóstico fino.',
       conducta:
         'En la FA con inestabilidad hemodinámica atribuible a la arritmia, cardioversión eléctrica sincronizada inmediata (Joglar 2023, PMID 38033089).',
       nuncaHacer: null,
@@ -111,8 +111,9 @@ export const CASOS: readonly CasoMonitor[] = [
     escena: 'Suena la alarma. El paciente no responde y no tiene pulso.',
     respuestas: { estado: 'sin-pulso' },
     resultado: {
-      queEs: 'Sin pulso es un paro.',
-      conducta: 'Si el paciente no tiene pulso, no se sincroniza: es desfibrilación. El paro se desarrolla en A09 (en preparación).',
+      queEs: 'El monitor muestra una fibrilación ventricular (FV) y el paciente no tiene pulso: sin pulso es un paro.',
+      conducta:
+        'Sin pulso y con este trazado (FV): no se sincroniza, es desfibrilación (§2.3). El paro, incluidos los ritmos no desfibrilables, se desarrolla en A09 (en preparación).',
       nuncaHacer: null,
       fuente: 'A01 §1.3 y §2.3',
     },

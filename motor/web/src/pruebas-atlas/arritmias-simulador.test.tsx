@@ -101,3 +101,13 @@ describe('render', () => {
     expect(html.match(/class="btn-preset sim-caso"/g)).toHaveLength(CASOS.length);
   });
 });
+
+describe('caso sin pulso', () => {
+  it('la conducta nombra el ritmo del trazado y remite a A09', () => {
+    const fv = CASOS.find((c) => c.ritmo === 'fv')!;
+    expect(fv.resultado.conducta).toContain('FV');
+    expect(fv.resultado.conducta).toContain('A09');
+    expect(fv.resultado.conducta).not.toMatch(/^Si el paciente no tiene pulso/);
+    expect(fv.resultado.queEs).toContain('fibrilación ventricular');
+  });
+});
