@@ -51,8 +51,8 @@ export function voltajePorPuntos(puntos: Puntos, t: number): number {
 // (100,40) → (140,40) → camino que conduce lento (140,160) → (60,160) → camino que se bloquea
 // en un sentido, recorrido hacia arriba (60,40) → (100,40). Largo total: 400.
 export const ENTRADA_MS = 800;
-export const LENTA_MS = 1400;
-export const RETORNO_MS = 1000;
+export const LENTA_MS = 1800;
+export const RETORNO_MS = 600;
 export const VUELTA_MS = LENTA_MS + RETORNO_MS;
 export const CICLO_REENTRADA_MS = ENTRADA_MS + 6 * VUELTA_MS;
 
@@ -90,5 +90,43 @@ export function puntoBloqueado(p: number): { x: number; y: number } {
 export function colaReentrada(s: number, largo = 120, paso = 8): Array<{ x: number; y: number }> {
   const out: Array<{ x: number; y: number }> = [];
   for (let d = largo; d >= 0; d -= paso) out.push(puntoEnCircuito(s - d));
+  return out;
+}
+
+/** Duración con que el frente bloqueado llega al bloqueo, desde que termina la entrada. */
+export const BLOQUEADO_MS = 533;
+/** Período refractario del dibujo: la cola cubre lo que el frente recorrió en este tiempo. */
+export const REFRACTARIO_MS = 360;
+/** Cuadro fijo para movimiento reducido o pausa: el frente lento acaba de llegar abajo y vuelve. */
+export const CUADRO_ESTATICO_MS = ENTRADA_MS + LENTA_MS;
+
+/**
+ * Progreso (0 a 1) del frente que sale del cruce por el camino que se bloquea. Parte junto con
+ * el frente lento, cuando termina la entrada; es null antes de eso y cuando ya no se dibuja.
+ */
+export function progresoBloqueado(t: number): number | null {
+  if (t < ENTRADA_MS || t >= ENTRADA_MS + LENTA_MS) return null;
+  return Math.min((t - ENTRADA_MS) / BLOQUEADO_MS, 1);
+}
+
+/** Distancia total recorrida por el frente en el circuito desde que terminó la entrada (0 antes). */
+export function recorridoReentrada(t: number): number {
+  if (t <= ENTRADA_MS) return 0;
+  const vueltas = Math.floor((t - ENTRADA_MS) / VUELTA_MS);
+  const e = estadoReentrada(t);
+  return vueltas * 400 + (e.tramo === 'entrada' ? 0 : e.s);
+}
+
+/**
+ * Cola del frente (tejido refractario) como las posiciones que el frente ocupó en los últimos
+ * REFRACTARIO_MS: nunca cubre tejido todavía no excitado, y es más corta donde la conducción es lenta.
+ */
+export function colaPorTiempo(t: number, muestras = 16): Array<{ x: number; y: number }> {
+  if (t <= ENTRADA_MS) return [];
+  const out: Array<{ x: number; y: number }> = [];
+  for (let k = muestras - 1; k >= 0; k--) {
+    const tt = Math.max(t - (k * REFRACTARIO_MS) / (muestras - 1), ENTRADA_MS);
+    out.push(puntoEnCircuito(recorridoReentrada(tt)));
+  }
   return out;
 }

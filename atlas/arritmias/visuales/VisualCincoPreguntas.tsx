@@ -13,6 +13,7 @@ export const CincoPreguntas: ComponenteVisual = ({ spec }) => (
             <span className="flujo-num" aria-hidden="true">{p.numero}</span>
             <span>{p.pregunta}</span>
           </div>
+          <p className="flujo-porque">{`${p.porque}.`}</p>
           {p.ramas.length > 0 && (
             <ul className="flujo-ramas">
               {p.ramas.map((r) => (

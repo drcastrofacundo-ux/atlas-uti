@@ -68,3 +68,6 @@
 .flujo-num { color: var(--gag); font-family: var(--f-mono); }
 .flujo-ramas { margin: 6px 0 0 26px; padding: 0; font-size: 12.5px; color: var(--ink-2); }
 .flujo-ramas strong { color: var(--ink); }
+
+.mec-umbral { stroke: var(--muted); stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.flujo-porque { margin: 4px 0 0 26px; font-size: 12.5px; color: var(--ink-2); }

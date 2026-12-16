@@ -12,7 +12,10 @@ import {
   TEMPRANO,
   VUELTA_MS,
   cicloMarcapaso,
+  RETORNO_MS,
+  colaPorTiempo,
   colaReentrada,
+  progresoBloqueado,
   estadoReentrada,
   puntoBloqueado,
   puntoEnCircuito,
@@ -95,6 +98,40 @@ describe('reentrada', () => {
   });
 });
 
+describe('reentrada: coherencia del dibujo', () => {
+  it('la cola nunca cubre tejido que el frente todavía no excitó (primera vuelta)', () => {
+    expect(colaPorTiempo(ENTRADA_MS)).toHaveLength(0);
+    for (let t = ENTRADA_MS + 20; t < ENTRADA_MS + LENTA_MS; t += 40) {
+      // Mientras baja por el camino lento (s <= 200) el frente nunca pasó por la rama izquierda.
+      for (const p of colaPorTiempo(t)) expect(p.x).toBeGreaterThanOrEqual(100);
+    }
+    const p0 = colaPorTiempo(ENTRADA_MS + 100);
+    const frente = puntoEnCircuito(estadoReentrada(ENTRADA_MS + 100).tramo === 'via-lenta' ? (100 / LENTA_MS) * 200 : 0);
+    expect(p0[p0.length - 1]).toEqual(frente);
+    for (const p of p0) expect(p.y).toBe(40);
+  });
+
+  it('en el camino lento la cola es más corta que en el retorno rápido (longitud de onda menor)', () => {
+    const largo = (pts: Array<{ x: number; y: number }>) => {
+      let l = 0;
+      for (let i = 1; i < pts.length; i++) l += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      return l;
+    };
+    const lenta = largo(colaPorTiempo(ENTRADA_MS + LENTA_MS - 10));
+    const rapida = largo(colaPorTiempo(ENTRADA_MS + LENTA_MS + RETORNO_MS / 2));
+    expect(lenta).toBeLessThan(rapida);
+    expect(LENTA_MS / RETORNO_MS).toBeGreaterThanOrEqual(3 - 1e-9);
+  });
+
+  it('el frente bloqueado y el frente lento parten juntos, cuando termina la entrada', () => {
+    expect(progresoBloqueado(ENTRADA_MS - 1)).toBeNull();
+    expect(progresoBloqueado(ENTRADA_MS)).toBe(0);
+    expect(estadoReentrada(ENTRADA_MS)).toEqual({ tramo: 'via-lenta', progreso: 0, s: 0 });
+    expect(progresoBloqueado(ENTRADA_MS + LENTA_MS)).toBeNull();
+    expect(progresoBloqueado(ENTRADA_MS + 5000 * 0 + 600)).toBe(1);
+  });
+});
+
 describe('los textos salen de A01', () => {
   it('mecanismos (§1.1, §1.2 y §2.1)', () => {
     const todos = [
@@ -139,6 +176,7 @@ describe('render', () => {
   it('CincoPreguntas: cinco nodos en orden', () => {
     const html = renderToStaticMarkup(<CincoPreguntas spec={{ tipo: 'cinco-preguntas' }} />);
     expect(html.match(/class="flujo-nodo"/g)).toHaveLength(5);
+    expect(html).toContain('Separa taquicardia y bradicardia');
     expect(html.indexOf('¿Tiene pulso y está estable?')).toBeLessThan(html.indexOf('¿Qué relación hay entre P y QRS?'));
   });
 });
