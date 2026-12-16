@@ -426,11 +426,11 @@ input.icu-input:focus {
 }
 .icu-prose table {
   width: 100%;
-  border-collapse: collapse;
-  margin: 14px 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
   font-size: 13px;
-  display: block;
-  overflow-x: auto;
+  min-width: 520px;
 }
 .icu-prose th,
 .icu-prose td {

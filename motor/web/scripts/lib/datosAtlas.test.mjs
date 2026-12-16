@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { armarDatosAtlas, textoBindings, aplicarSimuladores } from './datosAtlas.mjs';
@@ -36,6 +38,24 @@ describe('textoBindings', () => {
     const txt = textoBindings(DIR, out);
     expect(txt).toContain("export { GLOSARIO } from '../../../scripts/lib/__fixtures__/atlas-prueba/glosario';");
     expect(txt).toContain("export { simuladores } from '../../../scripts/lib/__fixtures__/atlas-prueba/simuladores/index';");
+  });
+
+  it('sin visuales/index.ts exporta un registro vacío con su tipo', () => {
+    const out = path.join(AQUI, '..', '..', 'src', 'data', 'generated');
+    const txt = textoBindings(DIR, out);
+    expect(txt).toContain("import type { ComponenteVisual } from '../../visuales/tipos';");
+    expect(txt).toContain('export const visuales: Record<string, ComponenteVisual> = {};');
+  });
+
+  it('con visuales/index.ts lo reexporta', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-visuales-'));
+    fs.mkdirSync(path.join(tmp, 'visuales'));
+    fs.writeFileSync(path.join(tmp, 'visuales', 'index.ts'), 'export const visuales = {};');
+    const out = path.join(AQUI, '..', '..', 'src', 'data', 'generated');
+    const txt = textoBindings(tmp, out);
+    expect(txt).toMatch(/export \{ visuales \} from '[^']*\/visuales\/index';/);
+    expect(txt).not.toContain('ComponenteVisual');
+    fs.rmSync(tmp, { recursive: true, force: true });
   });
 });
 

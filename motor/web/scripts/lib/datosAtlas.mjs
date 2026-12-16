@@ -58,10 +58,14 @@ export function armarDatosAtlas(atlasDir) {
 
 export function textoBindings(atlasDir, outputDir) {
   const rel = path.relative(outputDir, atlasDir).split(path.sep).join('/');
+  const conVisuales = fs.existsSync(path.join(atlasDir, 'visuales', 'index.ts'));
   return [
     '// Generado por sync-data.mjs: no editar.',
     `export { GLOSARIO } from '${rel}/glosario';`,
     `export { simuladores } from '${rel}/simuladores/index';`,
+    ...(conVisuales
+      ? [`export { visuales } from '${rel}/visuales/index';`]
+      : ["import type { ComponenteVisual } from '../../visuales/tipos';", 'export const visuales: Record<string, ComponenteVisual> = {};']),
     '',
   ].join('\n');
 }

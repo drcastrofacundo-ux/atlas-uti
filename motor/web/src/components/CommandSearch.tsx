@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { quitarVisuales } from '../lib/markdown';
 import { BookOpen, Radar, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import type { AtlasModule, AuditEntry, LivingEvidenceEntry } from '../types/atlas';
 
@@ -70,7 +71,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
 
     const mods = modules
       .filter((m) =>
-        `${m.id} ${m.titulo} ${m.subtitulo} ${m.palabrasClave.join(' ')} ${m.capaBaseMd.slice(0, 1200)} ${m.capaFronteraMd.slice(0, 1200)} ${m.mitosMd}`
+        `${m.id} ${m.titulo} ${m.subtitulo} ${m.palabrasClave.join(' ')} ${quitarVisuales(m.capaBaseMd).slice(0, 1200)} ${quitarVisuales(m.capaFronteraMd).slice(0, 1200)} ${quitarVisuales(m.mitosMd)}`
           .toLowerCase()
           .includes(q)
       )
