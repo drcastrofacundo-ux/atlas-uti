@@ -44,7 +44,7 @@ export function validarAtlas(config, parseados) {
       if (pmid.length > 8) errores.push(`${id}: PMID imposible ${pmid}`);
     }
     for (const [campo, seccion] of Object.entries(CAMPOS_CON_VISUALES)) {
-      for (const e of validarDirectivas(modulo[campo] ?? '', config.visuales ?? [])) errores.push(`${id} (${seccion}) ${e}`);
+      for (const e of validarDirectivas(modulo[campo] ?? '', config.visuales ?? [])) errores.push(`${id} (${seccion}) ${e.replace(/^línea (\d+):/, 'línea $1 de la sección:')}`);
     }
 
     if (modulo.pilotoFase2) {

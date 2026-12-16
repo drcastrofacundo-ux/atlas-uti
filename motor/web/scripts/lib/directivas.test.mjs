@@ -50,7 +50,48 @@ describe('segmentarMarkdown', () => {
   });
 });
 
+describe('segmentarMarkdown: vallas', () => {
+  it('una valla externa de 4 acentos graves con ``` adentro no se cierra antes de tiempo', () => {
+    const md = ['````md', '```', 'x', '```', '````', bloque('{ "tipo": "ecg", "ritmo": "fa" }')].join('\n');
+    const segs = segmentarMarkdown(md);
+    expect(segs.map((s) => s.tipo)).toEqual(['md', 'visual']);
+    expect(segs[1].linea).toBe(6);
+  });
+
+  it('una valla ~~~~ que contiene ~~~ tampoco', () => {
+    const md = ['~~~~', '~~~', '~~~', '~~~~', bloque('{ "tipo": "ecg", "ritmo": "fa" }')].join('\n');
+    expect(segmentarMarkdown(md).map((s) => s.tipo)).toEqual(['md', 'visual']);
+  });
+
+  it('un visual real después de una valla común cerrada se reconoce', () => {
+    const md = ['```js', 'a', '```', bloque('{ "tipo": "ecg", "ritmo": "fa" }')].join('\n');
+    expect(segmentarMarkdown(md).map((s) => s.tipo)).toEqual(['md', 'visual']);
+  });
+
+  it('acepta 4 acentos graves como apertura visual con cierre equivalente', () => {
+    const md = ['````visual', '{ "tipo": "ecg", "ritmo": "fa" }', '````'].join('\n');
+    expect(segmentarMarkdown(md)).toEqual([{ tipo: 'visual', linea: 1, spec: { tipo: 'ecg', ritmo: 'fa' } }]);
+  });
+
+  it('los aperturas mal escritas son error y no se ignoran', () => {
+    for (const apertura of ['```Visual', '``` visual', '```visual {"tipo":"ecg"}', '~~~visual', '```visuals']) {
+      const segs = segmentarMarkdown([apertura, '{ "tipo": "ecg", "ritmo": "fa" }', '```'].join('\n'));
+      expect(segs[0]).toEqual({ tipo: 'error', linea: 1, mensaje: 'bloque visual mal escrito (usá ```visual)' });
+    }
+  });
+
+  it('con CRLF el número de línea de un bloque roto es el correcto', () => {
+    const md = 'a\r\nb\r\n```visual\r\n{ x }\r\n```';
+    const e = segmentarMarkdown(md).find((s) => s.tipo === 'error');
+    expect(e.linea).toBe(3);
+  });
+});
+
 describe('erroresDeSpec', () => {
+  it('ecg sin ritmo', () => {
+    expect(erroresDeSpec({ tipo: 'ecg' })).toEqual(['ecg: falta "ritmo"']);
+  });
+
   it('un ecg completo y válido', () => {
     expect(
       erroresDeSpec({ tipo: 'ecg', ritmo: 'sinusal', segundos: 6, semilla: 3, animar: true, calibres: false, titulo: 'x' })

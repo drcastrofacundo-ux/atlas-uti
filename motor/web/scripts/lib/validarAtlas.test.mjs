@@ -78,8 +78,14 @@ describe('validarAtlas', () => {
       capaFronteraMd: '```visual\n{ "tipo": "ecg", "ritmo": "fa" }\n```',
     });
     expect(validarAtlas({ ...config, visuales: [] }, [conVisual, sano('X02')]).errores).toEqual([
-      'X01 (Capa Base) línea 2: visual desconocido "nada"',
+      'X01 (Capa Base) línea 2 de la sección: visual desconocido "nada"',
     ]);
     expect(validarAtlas({ ...config, visuales: ['nada'] }, [conVisual, sano('X02')]).errores).toEqual([]);
+  });
+
+  it('visuales: JSON roto dentro de un módulo es error con sección y línea de la sección', () => {
+    const roto = sano('X01', { mitosMd: 'a\n```visual\n{ x }\n```' });
+    const [e] = validarAtlas(config, [roto, sano('X02')]).errores;
+    expect(e).toMatch(/^X01 \(Mitos\) línea 2 de la sección: JSON inválido/);
   });
 });

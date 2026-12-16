@@ -23,8 +23,13 @@ export const RITMOS_ECG = Object.freeze([
 export const TIPOS_MOTOR = Object.freeze(['ecg']);
 
 const CLAVES_ECG = new Set(['tipo', 'ritmo', 'titulo', 'segundos', 'semilla', 'animar', 'calibres']);
-const APERTURA_VISUAL = /^```visual\s*$/;
-const APERTURA_OTRA = /^(```|~~~)/;
+const APERTURA_VALLA = /^(`{3,}|~{3,})(.*)$/;
+const MAL_ESCRITO = 'bloque visual mal escrito (usá ```visual)';
+
+/** ¿Esta línea cierra una valla abierta con `char` repetido `largo` veces? */
+function cierraValla(limpia, char, largo) {
+  return limpia.length >= largo && limpia === char.repeat(limpia.length);
+}
 
 function leerSpec(texto) {
   let spec;
@@ -58,16 +63,26 @@ export function segmentarMarkdown(md) {
 
     if (otraFence) {
       texto.push(linea);
-      if (limpia.startsWith(otraFence) && limpia.replace(/^(`{3,}|~{3,})/, '') === '') otraFence = null;
+      if (cierraValla(limpia, otraFence.char, otraFence.largo)) otraFence = null;
       continue;
     }
 
-    if (APERTURA_VISUAL.test(limpia)) {
+    const valla = limpia.match(APERTURA_VALLA);
+    if (!valla) {
+      texto.push(linea);
+      continue;
+    }
+    const char = valla[1][0];
+    const largo = valla[1].length;
+    const info = valla[2];
+    const pareceVisual = info.toLowerCase().replace(/\s+/g, '').startsWith('visual');
+
+    if (pareceVisual && char === '`' && info === 'visual') {
       cerrarTexto();
       const lineaApertura = i + 1;
       const cuerpo = [];
       let j = i + 1;
-      while (j < lineas.length && lineas[j].trim() !== '```') {
+      while (j < lineas.length && !cierraValla(lineas[j].trim(), char, largo)) {
         cuerpo.push(lineas[j]);
         j++;
       }
@@ -83,9 +98,14 @@ export function segmentarMarkdown(md) {
       continue;
     }
 
-    const otra = limpia.match(APERTURA_OTRA);
-    if (otra) otraFence = otra[1];
-    texto.push(linea);
+    if (pareceVisual) {
+      cerrarTexto();
+      segmentos.push({ tipo: 'error', linea: i + 1, mensaje: MAL_ESCRITO });
+    } else {
+      texto.push(linea);
+    }
+    if (!info.includes(char)) otraFence = { char, largo };
+    if (pareceVisual) texto.push(linea);
   }
   cerrarTexto();
   return segmentos;
@@ -98,7 +118,8 @@ export function erroresDeSpec(spec, idsAtlas = []) {
     for (const clave of Object.keys(spec)) {
       if (!CLAVES_ECG.has(clave)) errores.push(`ecg: clave desconocida "${clave}"`);
     }
-    if (!RITMOS_ECG.includes(spec.ritmo)) errores.push(`ecg: ritmo desconocido "${spec.ritmo}"`);
+    if (spec.ritmo === undefined) errores.push('ecg: falta "ritmo"');
+    else if (!RITMOS_ECG.includes(spec.ritmo)) errores.push(`ecg: ritmo desconocido "${spec.ritmo}"`);
     if (spec.segundos !== undefined && !(typeof spec.segundos === 'number' && spec.segundos >= 2 && spec.segundos <= 12)) {
       errores.push('ecg: "segundos" tiene que ser un número entre 2 y 12');
     }
