@@ -4,3 +4,4 @@ export { Activity } from 'lucide-react';
 export { marked } from 'marked';
 export { default as katex } from 'katex';
 export { esVisualSpec } from '@motor/visuales/tipos';
+export { nombreOtro } from './App';

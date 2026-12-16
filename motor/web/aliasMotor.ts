@@ -31,7 +31,7 @@ export function resolverDesdeMotor(web: string): Plugin {
     name: 'atlas-uti:resolver-desde-motor',
     enforce: 'pre',
     async resolveId(source, importer, options) {
-      if (!importer || importer.startsWith('\0') || !ES_PAQUETE.test(source)) return null;
+      if (!importer || importer.startsWith('\0') || source.startsWith('.') || source.startsWith('/') || !ES_PAQUETE.test(source)) return null;
       if (normal(importer.split('?')[0]).startsWith(raiz)) return null;
       return this.resolve(source, importador, { ...options, skipSelf: true });
     },

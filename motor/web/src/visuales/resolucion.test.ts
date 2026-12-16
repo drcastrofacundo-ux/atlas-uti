@@ -29,4 +29,9 @@ describe('código fuera de motor/web', () => {
     expect(m.esVisualSpec({ tipo: 'ecg' })).toBe(true);
     expect(m.esVisualSpec({ ritmo: 'fa' })).toBe(false);
   });
+
+  it('un import relativo se resuelve contra el importador, no contra motor/web/src', async () => {
+    const m = await import('../../../pruebas-resolucion/fuera');
+    expect(m.nombreOtro).toBe('App-de-pruebas-resolucion');
+  });
 });
