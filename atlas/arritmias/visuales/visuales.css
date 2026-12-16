@@ -32,3 +32,39 @@
   background: rgba(233, 180, 76, 0.08);
   color: var(--ink);
 }
+
+.mec-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.mec-nsa, .mec-foco, .mec-curva { fill: none; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.mec-nsa { stroke: var(--hyal); }
+.mec-foco { stroke: var(--alert); }
+.mec-curva { stroke: var(--core); }
+.mec-rotulo { fill: var(--ink-2); font-family: var(--f-mono); font-size: 8px; }
+.mec-rotulo-nsa { fill: var(--hyal); }
+.mec-rotulo-foco { fill: var(--alert); }
+.mec-svg-reentrada { max-width: 360px; margin: 0 auto; }
+.mec-circuito { fill: none; stroke: var(--line); stroke-width: 10px; stroke-linejoin: round; }
+.mec-bloqueo { stroke: var(--alert); stroke-width: 4px; }
+.mec-refractario { fill: none; stroke: rgba(154, 135, 245, 0.55); stroke-width: 8px; stroke-linecap: round; stroke-linejoin: round; }
+.mec-frente { fill: var(--prot); }
+.mec-frente-bloqueado { fill: var(--alert); }
+.mec-leyenda { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; color: var(--ink-2); }
+.mec-muestra { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.mec-muestra-frente { background: var(--prot); }
+.mec-muestra-refractario { background: rgba(154, 135, 245, 0.55); }
+.mec-muestra-brecha { background: var(--line); }
+
+.flujo-5p { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.flujo-nodo { position: relative; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--panel); }
+.flujo-nodo:not(:last-child)::after {
+  content: '↓';
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 14px;
+}
+.flujo-pregunta { display: flex; gap: 10px; align-items: baseline; color: var(--ink); font-weight: 600; }
+.flujo-num { color: var(--gag); font-family: var(--f-mono); }
+.flujo-ramas { margin: 6px 0 0 26px; padding: 0; font-size: 12.5px; color: var(--ink-2); }
+.flujo-ramas strong { color: var(--ink); }

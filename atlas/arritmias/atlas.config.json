@@ -7,7 +7,7 @@
   "colorPrincipal": "#FF5C7A",
   "storageKey": "atlas_uti_arritmias_progress_v1",
   "moduloEntrenamiento": "A13",
-  "visuales": ["potencial-accion", "conduccion"],
+  "visuales": ["potencial-accion", "conduccion", "mecanismos", "cinco-preguntas"],
   "ejes": [
     { "id": "bases", "titulo": "Eje I · Bases y lectura del ritmo", "tab": "Eje I · Bases", "desc": "Mecanismos, ECG y farmacología antiarrítmica" },
     { "id": "taquicardias", "titulo": "Eje II · Taquiarritmias", "tab": "Eje II · Taquicardias", "desc": "QRS estrecho, FA y flutter, FA del crítico, QRS ancho, torsades y tormenta eléctrica" },

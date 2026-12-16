@@ -42,3 +42,28 @@ export const PASOS_CONDUCCION: readonly PasoConduccion[] = [
     ecg: 'QRS estrecho',
   },
 ];
+
+/** Textos de la animación de mecanismos: A01 §1.1, §1.2 y §2.1, textuales. */
+export const TEXTOS_MECANISMOS = {
+  automatismo: [
+    'Un grupo de células se despolariza solo más rápido que el NSA, o células que normalmente no lo hacen empiezan a hacerlo (por isquemia, catecolaminas, hipopotasemia, estiramiento).',
+    'Se comporta como un "motor" que acelera y desacelera de forma gradual, no arranca ni se corta de golpe, y la cardioversión eléctrica suele servir poco porque el foco vuelve a disparar.',
+  ],
+  manda: 'el que más rápido lo hace manda',
+  gatillada: {
+    comun: 'La célula, después de despolarizarse, tiene oscilaciones de voltaje que pueden alcanzar el umbral y disparar otro latido.',
+    temprano:
+      'Si aparecen durante la repolarización (pospotenciales tempranos), el contexto típico es el QT prolongado y la bradicardia: de ahí sale la torsades de pointes.',
+    tardio:
+      'Si aparecen después de la repolarización (pospotenciales tardíos), el contexto típico es la sobrecarga de calcio intracelular, como en la intoxicación digitálica.',
+  },
+  reentrada: [
+    'Un impulso encuentra dos caminos con propiedades distintas, uno se bloquea en un sentido y el otro conduce lento; cuando el impulso vuelve, el tejido ya salió del período refractario y lo vuelve a excitar. Queda dando vueltas.',
+    'la distancia que recorre el impulso durante un período refractario',
+    'Si esa longitud es más corta que el circuito, queda una "brecha excitable" y la reentrada se mantiene.',
+  ],
+  rotulosReentrada: {
+    bloqueo: 'se bloquea en un sentido',
+    lento: 'conduce lento',
+  },
+} as const;
