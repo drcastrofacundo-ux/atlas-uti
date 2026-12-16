@@ -27,6 +27,10 @@ palabras_clave:
 
 Cada célula del miocardio tiene en reposo el interior negativo respecto del exterior. Cuando se despolariza, entra sodio rápido (la subida brusca del potencial), después hay una meseta sostenida por la entrada de calcio, y finalmente sale potasio y la célula se repolariza. Mientras dura esa secuencia la célula no puede volver a excitarse: está en **período refractario**. Esa propiedad es la que normalmente impide que un impulso dé vueltas en círculo. En la parte final de la repolarización (el final de la onda T) la célula está en período refractario relativo: un estímulo lo bastante fuerte puede excitarla, y por eso una extrasistole que cae sobre la T (R sobre T) puede desencadenar una arritmia ventricular. (Qu 2022, PMID 35364332, `[pendiente]`)
 
+```visual
+{ "tipo": "potencial-accion" }
+```
+
 Algunas células no tienen un reposo estable: se despolarizan solas, de a poco, hasta llegar al umbral. Eso es el **automatismo**, y el que más rápido lo hace manda.
 
 El orden normal de la conducción:
@@ -38,11 +42,24 @@ El orden normal de la conducción:
 | 3 | NAV y haz de His | Frena el impulso: protege al ventrículo de frecuencias auriculares muy altas | Intervalo PR |
 | 4 | Ramas y red de Purkinje | Despolarización ventricular rápida y sincronizada | QRS estrecho |
 
-Dos ideas que vas a usar todo el tiempo: el **NAV es un filtro** (por eso una FA no lleva al ventrículo a 400 por minuto), y un **QRS estrecho** significa que el ventrículo se activó por el sistema de His-Purkinje. Un QRS ancho significa que no: o el impulso nace en el ventrículo, o baja por una rama bloqueada, o entra por una vía accesoria.
+```visual
+{ "tipo": "conduccion" }
+```
+
+```visual
+{ "tipo": "ecg", "ritmo": "sinusal", "calibres": true, "titulo": "Ritmo sinusal: PR, QRS y RR medidos sobre el papel" }
+```
+
+> [!PERLA]
+> Dos ideas que vas a usar todo el tiempo: el **NAV es un filtro** (por eso una FA no lleva al ventrículo a 400 por minuto), y un **QRS estrecho** significa que el ventrículo se activó por el sistema de His-Purkinje. Un QRS ancho significa que no: o el impulso nace en el ventrículo, o baja por una rama bloqueada, o entra por una vía accesoria.
 
 ### 1.2 Los tres mecanismos de arritmia
 
 Una revisión clásica los resume en tres: automatismo, actividad gatillada y reentrada; y reconoce que a veces distinguirlos al lado de la cama no es posible sin un estudio electrofisiológico (Gaztañaga 2012, PMID 22192903).
+
+```visual
+{ "tipo": "mecanismos" }
+```
 
 **Automatismo.** Un grupo de células se despolariza solo más rápido que el NSA, o células que normalmente no lo hacen empiezan a hacerlo (por isquemia, catecolaminas, hipopotasemia, estiramiento). Se comporta como un "motor" que acelera y desacelera de forma gradual, no arranca ni se corta de golpe, y la cardioversión eléctrica suele servir poco porque el foco vuelve a disparar. Pensá en la taquicardia auricular del paciente con noradrenalina en dosis altas.
 
@@ -62,6 +79,22 @@ Frente a una taquicardia o una bradicardia en el monitor, el orden importa más 
 | 4 | ¿Es regular o irregular? | Estrecho e irregular sugiere FA; ancho e irregular suele ser una FA con bloqueo de rama, pero obliga a descartar FA preexcitada y TV polimorfa |
 | 5 | ¿Qué relación hay entre P y QRS? | Más P que QRS, P después del QRS, o P disociadas (disociación auriculoventricular, muy a favor de TV) |
 
+```visual
+{ "tipo": "cinco-preguntas" }
+```
+
+```visual
+{ "tipo": "ecg", "ritmo": "aleteo-2-1", "titulo": "Una FC fija cerca de 150 hace pensar en flutter 2:1" }
+```
+
+```visual
+{ "tipo": "ecg", "ritmo": "fa", "titulo": "Estrecho e irregular sugiere FA" }
+```
+
+```visual
+{ "tipo": "ecg", "ritmo": "tv-monomorfa", "calibres": true, "titulo": "Ancho: TV hasta que se demuestre lo contrario" }
+```
+
 ### 1.4 ¿Qué es "inestable"?
 
 En la práctica, se considera inestable al paciente cuya arritmia le está produciendo hipotensión con mala perfusión, deterioro del sensorio, dolor de pecho isquémico o insuficiencia cardíaca aguda. Es un criterio clínico de uso habitual; las guías lo plantean con matices que este módulo todavía no contrastó contra el texto completo (ESC 2022 de arritmias ventriculares, PMID 36017572; ESC 2019 de TSV, PMID 31504425; ambas `[pendiente]`).
@@ -72,9 +105,22 @@ La trampa clásica es al revés: creer que si el paciente está estable entonces
 
 ### 1.5 Las tres cosas que nunca se hacen
 
-1. **Nunca verapamilo en una taquicardia de QRS ancho de origen incierto.** En una serie de 46 episodios de taquicardia de QRS ancho, el 39% de las TV (15 de 38) se interpretaron como TSV; en 13 de esas 15 se dio verapamilo y en las 13 hubo deterioro hemodinámico (Stewart 1986, PMID 3706928). En otra serie, 11 de 25 pacientes con TV sostenida (44%) que recibieron verapamilo intravenoso tuvieron hipotensión grave o pérdida de conciencia y necesitaron cardioversión inmediata, incluso con función ventricular normal (Buxton 1987, PMID 3578051). Usar verapamilo "para ver si es supraventricular" es peligroso.
-2. **Nunca bloqueantes del NAV en una taquicardia ancha e irregular que puede ser una FA preexcitada.** Si el impulso baja por una vía accesoria, frenar el NAV deja a la vía como única puerta: la frecuencia ventricular sube y puede terminar en FV. Con verapamilo, el intervalo RR más corto entre latidos preexcitados se acortó en un estudio electrofisiológico y dos de ocho pacientes necesitaron cardioversión (Gulamhusein 1982, PMID 7053894); en otra serie, cinco pacientes con WPW hicieron FV o necesitaron cardioversión urgente después del verapamilo (McGovern 1986, PMID 3706931). La guía ACC/AHA 2023 contraindica en la FA preexcitada verapamilo, diltiazem, amiodarona, digoxina, adenosina y betabloqueantes (Joglar 2023, PMID 38033089).
-3. **Nunca tratar el trazado del monitor sin mirar al paciente.** Los artefactos (temblor, movimiento, fisioterapia respiratoria, cables) pueden imitar flutter, FA o TV, y reconocerlos evita intervenciones innecesarias en la terapia intensiva (Barake 2014, PMID 24786818). Antes de cardiovertir o cargar antiarrítmicos: pulso, presión, saturación con buena curva y, si hay dudas, un ECG de 12 derivaciones.
+> [!NUNCA]
+> **1. Nunca verapamilo en una taquicardia de QRS ancho de origen incierto.** En una serie de 46 episodios de taquicardia de QRS ancho, el 39% de las TV (15 de 38) se interpretaron como TSV; en 13 de esas 15 se dio verapamilo y en las 13 hubo deterioro hemodinámico (Stewart 1986, PMID 3706928). En otra serie, 11 de 25 pacientes con TV sostenida (44%) que recibieron verapamilo intravenoso tuvieron hipotensión grave o pérdida de conciencia y necesitaron cardioversión inmediata, incluso con función ventricular normal (Buxton 1987, PMID 3578051). Usar verapamilo "para ver si es supraventricular" es peligroso.
+
+> [!NUNCA]
+> **2. Nunca bloqueantes del NAV en una taquicardia ancha e irregular que puede ser una FA preexcitada.** Si el impulso baja por una vía accesoria, frenar el NAV deja a la vía como única puerta: la frecuencia ventricular sube y puede terminar en FV. Con verapamilo, el intervalo RR más corto entre latidos preexcitados se acortó en un estudio electrofisiológico y dos de ocho pacientes necesitaron cardioversión (Gulamhusein 1982, PMID 7053894); en otra serie, cinco pacientes con WPW hicieron FV o necesitaron cardioversión urgente después del verapamilo (McGovern 1986, PMID 3706931). La guía ACC/AHA 2023 contraindica en la FA preexcitada verapamilo, diltiazem, amiodarona, digoxina, adenosina y betabloqueantes (Joglar 2023, PMID 38033089).
+
+```visual
+{ "tipo": "ecg", "ritmo": "fa-preexcitada", "titulo": "Ancha e irregular, con QRS de morfología cambiante: patrón de FA preexcitada" }
+```
+
+> [!NUNCA]
+> **3. Nunca tratar el trazado del monitor sin mirar al paciente.** Los artefactos (temblor, movimiento, fisioterapia respiratoria, cables) pueden imitar flutter, FA o TV, y reconocerlos evita intervenciones innecesarias en la terapia intensiva (Barake 2014, PMID 24786818). Antes de cardiovertir o cargar antiarrítmicos: pulso, presión, saturación con buena curva y, si hay dudas, un ECG de 12 derivaciones.
+
+```visual
+{ "tipo": "ecg", "ritmo": "artefacto-tv", "titulo": "Artefacto que imita una TV: los QRS normales siguen marchando debajo del ruido" }
+```
 
 ---
 
@@ -93,6 +139,10 @@ De ahí salen tres consecuencias prácticas:
 | Prolongar el período refractario o frenar en el punto débil | Cierra la brecha y corta el circuito | Adenosina en la reentrada que usa el NAV; antiarrítmicos que alargan la refractariedad |
 
 La conducción lenta en la cicatriz es lo que explica que muchas TV monomorfas sean reproducibles, que arranquen con una extrasístole y que respondan a la cardioversión. Esta sección es fisiología de base y no cita un número concreto.
+
+```visual
+{ "tipo": "mecanismos", "inicial": "reentrada", "titulo": "Reentrada: el frente de onda y la brecha excitable" }
+```
 
 ### 2.2 Por qué los algoritmos de QRS ancho fallan en la práctica
 
@@ -117,7 +167,8 @@ Por qué fallan:
 3. **La preexcitación.** En taquicardias preexcitadas, el algoritmo de Brugada tuvo especificidad de 31% y el de aVR de 11,6%: sobrediagnostican TV (Jastrzebski 2018, PMID 28901670).
 4. **Diseño "todo o nada".** Un algoritmo en pasos da un veredicto aunque el trazado sea dudoso. El **VT score** suma puntos por siete rasgos (R inicial en V1, r inicial de más de 40 ms en V1 o V2, S con muesca en V1, R inicial en aVR, tiempo al pico de R en DII de 50 ms o más, ausencia de RS en V1–V6 y disociación auriculoventricular, que vale dos). En 786 trazados, un puntaje de 3 o más tuvo especificidad de 99,6% y estuvo presente en el 66% de las TV (Jastrzebski 2016, PMID 25995387). Con 0 a 2 puntos, los autores recomiendan no forzar el diagnóstico y usar otros datos (Jastrzebski 2017, PMID 28506602).
 
-La lectura para la guardia: los algoritmos ayudan a reconocer una TV con seguridad cuando los criterios son claros, pero un algoritmo "negativo" no te autoriza a tratar como TSV.
+> [!OJO]
+> La lectura para la guardia: los algoritmos ayudan a reconocer una TV con seguridad cuando los criterios son claros, pero un algoritmo "negativo" no te autoriza a tratar como TSV.
 
 ### 2.3 TV versus TSV aberrada en el paciente crítico
 
@@ -128,6 +179,14 @@ En la terapia intensiva se suman cosas que no estaban en las series de validaci�
 - **Antes de cualquier fármaco, descartá lo metabólico y lo tóxico** (potasio, QRS ancho por bloqueo de canales de sodio). Eso se desarrolla en A11.
 
 Si el paciente está inestable, la discusión se termina: cardioversión eléctrica sincronizada. Si la TV es polimorfa o el paciente no tiene pulso, no se sincroniza: es desfibrilación (A06 y A09). Esto es criterio clínico; la recomendación específica para TV de las guías ESC 2022 queda `[pendiente]` de verificar contra el texto completo (PMID 36017572).
+
+```visual
+{ "tipo": "ecg", "ritmo": "torsades", "titulo": "TV polimorfa: no se sincroniza" }
+```
+
+```visual
+{ "tipo": "ecg", "ritmo": "fv", "titulo": "Sin pulso: desfibrilación" }
+```
 
 ### 2.4 Artefactos del monitor que imitan arritmias
 
@@ -141,6 +200,10 @@ Pistas de artefacto (síntesis propia):
 | Otra derivación está normal | El ruido aparece en una sola derivación |
 | La curva de saturación y la presión invasiva siguen igual | La onda de pulso no se alteró durante el episodio |
 | Coincide con movimiento | Temblor, higiene, kinesioterapia, cepillado de dientes, convulsión |
+
+```visual
+{ "tipo": "ecg", "ritmo": "artefacto-tv", "animar": true, "titulo": "Monitor: complejos normales marchando a la frecuencia previa a través de la supuesta TV" }
+```
 
 Reconocer los artefactos evita intervenciones innecesarias en la terapia intensiva (Barake 2014, PMID 24786818). Hay una serie de pacientes con artefacto interpretado como TV que recibieron procedimientos innecesarios (Knight 1999, PMID 10528037, `[pendiente]` porque el resumen no está disponible en PubMed y el dato no se pudo contrastar).
 
