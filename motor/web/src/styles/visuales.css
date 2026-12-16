@@ -1,0 +1,48 @@
+/* Visuales embebidos en el texto de los módulos: ECG, animaciones y diagramas. */
+.visual {
+  margin: 18px 0;
+  padding: 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+}
+.visual-titulo {
+  margin: 0 0 8px;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.visual-svg { display: block; width: 100%; height: auto; }
+.visual-alt { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.visual-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.visual-nota { font-size: 11.5px; color: var(--muted); }
+.visual-controles { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.visual-cursor { stroke: var(--prot); stroke-width: 1.2px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.visual-error {
+  margin: 14px 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--alert);
+  border-radius: var(--r-m);
+  color: var(--alert);
+  font-size: 13px;
+}
+
+.ecg-scroll { overflow-x: auto; border-radius: var(--r-m); background: var(--bg); }
+.ecg-svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.ecg-grilla-chica { fill: none; stroke: rgba(255, 92, 122, 0.14); stroke-width: 0.5px; vector-effect: non-scaling-stroke; }
+.ecg-grilla-grande { fill: none; stroke: rgba(255, 92, 122, 0.34); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.ecg-trazo {
+  fill: none;
+  stroke: var(--gag);
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.ecg-calibre { stroke: var(--prot); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.ecg-calibre-texto { fill: var(--prot); font-family: var(--f-mono); font-size: 2.2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .visual * { transition: none !important; }
+}
