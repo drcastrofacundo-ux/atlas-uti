@@ -65,11 +65,20 @@ function lineaFv(rng: () => number) {
 
 const lineaAsistolia = () => (t: number) => 0.02 * seno(1000 / 1700, t);
 
-/** Ruido de movimiento grande entre 1,5 y 4,5 s; los QRS del ritmo de base siguen debajo. */
+/**
+ * Ruido de movimiento entre 1,5 y 4,5 s (rampa de 150 ms al entrar y al salir): irregular, de 8 a 15 Hz,
+ * con ráfagas de amplitud al azar y como mucho ~0,6 mV de pico, para que el QRS agudo de 1,2 mV
+ * siga viéndose marchando a 800 ms por encima del ruido.
+ */
 function lineaArtefacto(rng: () => number) {
-  const f1 = entre(rng, 4.5, 6);
-  const f2 = entre(rng, 7, 9);
-  return (t: number) => (t < 1500 || t > 4500 ? 0 : 0.9 * seno(f1, t) + 0.4 * seno(f2, t));
+  const comp = [0, 1, 2, 3, 4].map(() => ({ f: entre(rng, 8, 15), a: entre(rng, 0.06, 0.11), fase: entre(rng, 0, 2 * Math.PI) }));
+  const rafagas = [0, 1].map(() => ({ f: entre(rng, 0.7, 1.6), fase: entre(rng, 0, 2 * Math.PI) }));
+  return (t: number) => {
+    if (t < 1500 || t > 4500) return 0;
+    const rampa = Math.min(1, (t - 1500) / 150, (4500 - t) / 150);
+    const rafaga = 0.65 + 0.35 * seno(rafagas[0].f, t, rafagas[0].fase) * seno(rafagas[1].f, t, rafagas[1].fase);
+    return rampa * rafaga * comp.reduce((s, c) => s + c.a * seno(c.f, t, c.fase), 0);
+  };
 }
 
 const sinusales = (rr: number, m: Morfologia) => (d: number) => latidosRegulares(d, rr, m);
@@ -143,7 +152,8 @@ export const PRESETS: Record<RitmoId, PresetRitmo> = {
     latidos: (d, rng) =>
       latidosIrregulares(d, 200, 320, rng, { ...TV, qrsMs: 140, qtMs: 230, tMs: 70, tMv: -0.3 }).map((l) => {
         const giro = Math.cos((2 * Math.PI * l.inicioQrs) / 2400);
-        return { ...l, rMv: 1.5 * giro, sMv: 0.3 * giro, tMv: -0.3 * giro };
+        const qrsMs = 130 + 20 * (1 - Math.abs(giro));
+        return { ...l, qrsMs, rMv: 1.5 * giro, sMv: 0.3 * giro, tMv: -0.3 * giro };
       }),
     linea: plana,
   },

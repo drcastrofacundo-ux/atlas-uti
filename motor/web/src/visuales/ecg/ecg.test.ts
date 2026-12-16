@@ -147,3 +147,57 @@ describe('puntosSvg', () => {
     expect(y).toBeCloseTo(15 - mvAMm(t.valores[iQrs]), 2);
   });
 });
+
+describe('trazado a nivel de muestras', () => {
+  it('artefacto-tv: cada QRS dentro del ruido es el punto más alto y más empinado de su entorno', () => {
+    for (const semilla of [1, 7, 23]) {
+      const t = generarTira('artefacto-tv', { semilla });
+      const v = t.valores;
+      const dentro = t.latidos.filter((l) => l.inicioQrs > 1500 && l.inicioQrs + l.qrsMs < 4500);
+      expect(dentro.length).toBeGreaterThanOrEqual(2);
+      const cerca = (ms: number) => t.latidos.some((l) => ms >= l.inicioQrs - 60 && ms <= l.inicioQrs + l.qrsMs + 60);
+      let maxRuido = 0;
+      let pendRuido = 0;
+      for (let i = 1; i < v.length; i++) {
+        const ms = i * DT_MS;
+        if (ms < 1500 || ms > 4500 || cerca(ms)) continue;
+        maxRuido = Math.max(maxRuido, Math.abs(v[i]));
+        pendRuido = Math.max(pendRuido, Math.abs(v[i] - v[i - 1]));
+      }
+      for (const l of dentro) {
+        const i0 = Math.round(l.inicioQrs / DT_MS);
+        const i1 = Math.round((l.inicioQrs + l.qrsMs) / DT_MS);
+        let pico = -Infinity;
+        let pend = 0;
+        for (let i = i0; i <= i1; i++) {
+          pico = Math.max(pico, v[i]);
+          pend = Math.max(pend, Math.abs(v[i] - v[i - 1]));
+        }
+        expect(pico).toBeGreaterThan(1.0);
+        expect(pico).toBeGreaterThan(maxRuido * 1.5);
+        expect(pend).toBeGreaterThan(pendRuido * 1.2);
+      }
+    }
+  });
+
+  it('artefacto-tv: el ruido entra y sale con rampa, sin saltos verticales', () => {
+    const v = generarTira('artefacto-tv').valores;
+    for (const ms of [1500, 4500]) {
+      const i = ms / DT_MS;
+      expect(Math.abs(v[i + 1] - v[i - 1])).toBeLessThan(0.05);
+    }
+  });
+
+  it('aleteo-2-1: el serrucho se repite cada ~200 ms en el trazado', () => {
+    const v = generarTira('aleteo-2-1').valores;
+    const corr = (lag: number) => {
+      let s = 0;
+      for (let i = 0; i + lag < v.length; i++) s += v[i] * v[i + lag];
+      return s / (v.length - lag);
+    };
+    const l200 = corr(200 / DT_MS);
+    expect(l200).toBeGreaterThan(corr(100 / DT_MS));
+    expect(l200).toBeGreaterThan(corr(148 / DT_MS));
+    expect(l200).toBeGreaterThan(corr(252 / DT_MS));
+  });
+});
