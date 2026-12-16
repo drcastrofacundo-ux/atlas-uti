@@ -161,7 +161,7 @@ Reconocer los artefactos evita intervenciones innecesarias en la terapia intensi
 
 ## 4. Especificación del Simulador
 
-- **Nombre:** *Algoritmo interactivo de taquicardia* (se construye en el plan 2; en esta versión no hay simulador activo).
+- **Nombre:** *Las cinco preguntas frente al monitor* (activo en la pestaña Simulador: recorre las cinco preguntas de la sección 1.3 sobre trazados dibujados, con la devolución de cada paso). La rama de algoritmos de QRS ancho, los bloqueos de seguridad por fármaco y el resumen descargable quedan para una versión siguiente.
 - **Flujo:** el usuario recorre las cinco preguntas de la sección 1.3 con botones (pulso sí/no, estable sí/no, FC, QRS estrecho/ancho, regular/irregular, relación P–QRS) y en cada nodo ve la conducta inicial y el motivo.
 - **Rama de QRS ancho:** permite aplicar en paralelo Brugada, aVR y VT score sobre un trazado de ejemplo, con el resultado de cada uno y la advertencia de que "algoritmo negativo" no es "TSV confirmada".
 - **Bloqueos de seguridad:** si el usuario elige verapamilo en una taquicardia ancha, o un bloqueante del NAV en una taquicardia ancha e irregular, el simulador frena y muestra la evidencia de la sección 1.5.

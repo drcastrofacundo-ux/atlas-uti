@@ -1,0 +1,17 @@
+.sim-5p { display: flex; flex-direction: column; gap: 14px; }
+.sim-titulo { margin: 4px 0 6px; font-size: clamp(18px, 2vw, 22px); }
+.sim-intro, .sim-escena { margin: 0; font-size: 14px; color: var(--ink-2); }
+.sim-escena strong { color: var(--ink); }
+.sim-casos, .sim-opciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-pregunta h3 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+.sim-devolucion:empty { display: none; }
+.sim-ok, .sim-no { padding: 8px 12px; border-left: 3px solid; border-radius: 0 var(--r-m) var(--r-m) 0; font-size: 13.5px; }
+.sim-ok { border-color: var(--ok); background: rgba(52, 211, 153, 0.08); }
+.sim-no { border-color: var(--alert); background: rgba(255, 92, 122, 0.08); }
+.sim-ok p, .sim-no p { margin: 0 0 4px; color: var(--ink-2); }
+.sim-veredicto { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink) !important; }
+.sim-pista { font-family: var(--f-mono); font-size: 12px; }
+.sim-resultado { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--panel); }
+.sim-resultado h3 { margin: 0 0 8px; font-size: 16px; }
+.sim-resultado p { color: var(--ink-2); font-size: 14px; }
+.sim-fuente { font-size: 12px !important; color: var(--muted) !important; }

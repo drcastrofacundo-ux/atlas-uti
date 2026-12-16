@@ -15,7 +15,7 @@
     { "id": "escenarios", "titulo": "Eje IV · Escenarios y entrenamiento", "tab": "Eje IV · Escenarios", "desc": "Situaciones especiales, tóxicas y metabólicas, y centro de entrenamiento" }
   ],
   "modulos": {
-    "A01": { "eje": "bases", "corto": "Electrofisiología y lectura del ritmo", "motivo": "arterial", "simulador": null, "publicado": true },
+    "A01": { "eje": "bases", "corto": "Electrofisiología y lectura del ritmo", "motivo": "arterial", "simulador": "Las cinco preguntas frente al monitor", "publicado": true },
     "A02": { "eje": "taquicardias", "corto": "Taquicardias de QRS estrecho", "motivo": "arterial", "simulador": null, "publicado": false },
     "A03": { "eje": "taquicardias", "corto": "FA y flutter en la guardia", "motivo": "arterial", "simulador": null, "publicado": false },
     "A04": { "eje": "taquicardias", "corto": "FA de novo en el crítico", "motivo": "arterial", "simulador": null, "publicado": false },

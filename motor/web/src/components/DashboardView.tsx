@@ -205,7 +205,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     data-active={i === 0 ? 'true' : undefined}
                     onClick={() => onOpenModule(id, 'simulador')}
                   >
-                    <Sparkles size={12} /> {id} {info.corto}
+                    <Sparkles size={12} /> {id} {info.simulador ?? info.corto}
                   </button>
                 ))}
               </div>

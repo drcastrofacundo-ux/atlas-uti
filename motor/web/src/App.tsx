@@ -225,7 +225,7 @@ export const App: React.FC = () => {
                 data-active={route.kind === 'module' && route.moduleId === id && route.tab === 'simulador'}
                 onClick={() => openModule(id, 'simulador')}
               >
-                <FlaskConical size={15} color={atlas.colorPrincipal} /> {id} · {info.corto}
+                <FlaskConical size={15} color={atlas.colorPrincipal} /> {id} · {info.simulador ?? info.corto}
               </button>
             ))}
           </div>
