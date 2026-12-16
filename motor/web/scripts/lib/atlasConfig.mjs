@@ -32,6 +32,9 @@ export function validarConfig(config) {
     if (!idsEjes.has(m.eje)) errores.push(`${id}: eje "${m.eje}" no existe`);
     if (!m.corto) errores.push(`${id}: falta "corto"`);
     if (typeof m.publicado !== 'boolean') errores.push(`${id}: falta "publicado" (true/false)`);
+    if (m.simulador !== undefined && m.simulador !== null && (typeof m.simulador !== 'string' || !m.simulador.trim())) {
+      errores.push(`${id}: "simulador" tiene que ser texto o null`);
+    }
   }
   if (config.moduloEntrenamiento && !ids.includes(config.moduloEntrenamiento)) {
     errores.push(`moduloEntrenamiento ${config.moduloEntrenamiento} no está en modulos`);

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { armarDatosAtlas, textoBindings } from './datosAtlas.mjs';
+import { armarDatosAtlas, textoBindings, aplicarSimuladores } from './datosAtlas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(AQUI, '__fixtures__', 'atlas-prueba');
@@ -36,5 +36,16 @@ describe('textoBindings', () => {
     const txt = textoBindings(DIR, out);
     expect(txt).toContain("export { GLOSARIO } from '../../../scripts/lib/__fixtures__/atlas-prueba/glosario';");
     expect(txt).toContain("export { simuladores } from '../../../scripts/lib/__fixtures__/atlas-prueba/simuladores/index';");
+  });
+});
+
+describe('aplicarSimuladores', () => {
+  it('el simulador lo decide atlas.config.json, no el .md', () => {
+    const config = { modulos: { X01: { simulador: 'Simulador uno' }, X02: { simulador: null } } };
+    const modulos = [
+      { id: 'X01', pilotoFase2: false },
+      { id: 'X02', pilotoFase2: true },
+    ];
+    expect(aplicarSimuladores(modulos, config).map((m) => m.pilotoFase2)).toEqual([true, false]);
   });
 });

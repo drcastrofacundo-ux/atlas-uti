@@ -64,4 +64,11 @@ describe('validarAtlas', () => {
       'X01: no tiene preguntas',
     ]);
   });
+
+  it('piloto_fase2 en el .md es un aviso: el simulador se declara en la config', () => {
+    const conPiloto = sano('X01', { pilotoFase2: true });
+    expect(validarAtlas(config, [conPiloto, sano('X02')]).avisos).toContain(
+      'X01: "piloto_fase2" del .md se ignora; el simulador se declara con "simulador" en atlas.config.json'
+    );
+  });
 });

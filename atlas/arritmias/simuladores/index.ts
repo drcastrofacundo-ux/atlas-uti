@@ -1,3 +1,4 @@
-import type React from 'react';
+import type { ComponenteSimulador } from '@motor/visuales/tipos';
 
-export const simuladores: Record<string, React.ComponentType> = {};
+/** Un simulador por módulo con "simulador" en atlas.config.json (lo controla src/visuales/registros.test.ts). */
+export const simuladores: Record<string, ComponenteSimulador> = {};

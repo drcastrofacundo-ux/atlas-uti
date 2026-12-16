@@ -41,4 +41,13 @@ describe('atlasConfig', () => {
     expect(pub.gmail).toBeUndefined();
     expect(pub.nombre).toBe('Atlas de Prueba');
   });
+
+  it('simulador es opcional pero, si está, tiene que ser texto o null', () => {
+    const config = cargarConfig(DIR);
+    const con = (valor) => ({ ...config, modulos: { ...config.modulos, X01: { ...config.modulos.X01, simulador: valor } } });
+    expect(validarConfig(con('Simulador uno'))).toEqual([]);
+    expect(validarConfig(con(null))).toEqual([]);
+    expect(validarConfig(con(3))).toEqual(['X01: "simulador" tiene que ser texto o null']);
+    expect(validarConfig(con('  '))).toEqual(['X01: "simulador" tiene que ser texto o null']);
+  });
 });

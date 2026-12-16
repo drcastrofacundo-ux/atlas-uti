@@ -17,6 +17,11 @@ const EVIDENCIA_VACIA = {
 
 const leer = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 
+/** Única fuente de verdad del simulador: atlas.config.json. El piloto_fase2 del .md no decide. */
+export function aplicarSimuladores(modulos, config) {
+  return modulos.map((m) => ({ ...m, pilotoFase2: Boolean(config.modulos[m.id]?.simulador) }));
+}
+
 export function armarDatosAtlas(atlasDir) {
   const config = cargarConfig(atlasDir);
   const modDir = path.join(atlasDir, 'modulos');
@@ -42,7 +47,7 @@ export function armarDatosAtlas(atlasDir) {
 
   return {
     config,
-    modulos: sanitizeDeep(modulos),
+    modulos: sanitizeDeep(aplicarSimuladores(modulos, config)),
     evidencia: sanitizeDeep(evidencia),
     auditoria: sanitizeDeep(auditoria),
     atlasPublico: configPublica(config),

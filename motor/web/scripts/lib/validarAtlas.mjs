@@ -32,6 +32,9 @@ export function validarAtlas(config, parseados) {
       if (pmid.length > 8) errores.push(`${id}: PMID imposible ${pmid}`);
     }
 
+    if (modulo.pilotoFase2) {
+      avisos.push(`${id}: "piloto_fase2" del .md se ignora; el simulador se declara con "simulador" en atlas.config.json`);
+    }
     if (modulo.citas.pendientes > 0) avisos.push(`${id}: ${modulo.citas.pendientes} cita(s) pendiente(s) de verificar`);
     if (modulo.mcqs.length === 0) avisos.push(`${id}: no tiene preguntas`);
   }
