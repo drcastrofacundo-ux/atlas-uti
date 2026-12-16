@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { TIPOS_MOTOR } from './directivas.mjs';
 
 const ID_MODULO = /^[A-Z]\d{2}$/;
 const REQUERIDOS = ['id', 'nombre', 'nombreCorto', 'descripcion', 'colorPrincipal', 'storageKey', 'moduloEntrenamiento'];
@@ -38,6 +39,16 @@ export function validarConfig(config) {
   }
   if (config.moduloEntrenamiento && !ids.includes(config.moduloEntrenamiento)) {
     errores.push(`moduloEntrenamiento ${config.moduloEntrenamiento} no está en modulos`);
+  }
+  if (config.visuales !== undefined) {
+    if (!Array.isArray(config.visuales)) {
+      errores.push('"visuales" tiene que ser una lista');
+    } else {
+      for (const v of config.visuales) {
+        if (typeof v !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)) errores.push(`visual con id inválido: ${v}`);
+        else if (TIPOS_MOTOR.includes(v)) errores.push(`visual "${v}" choca con un visual del motor`);
+      }
+    }
   }
   return errores;
 }

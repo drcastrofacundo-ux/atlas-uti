@@ -1,3 +1,15 @@
+import { validarDirectivas } from './directivas.mjs';
+
+const CAMPOS_CON_VISUALES = {
+  capaBaseMd: 'Capa Base',
+  capaFronteraMd: 'Capa Profundidad',
+  mitosMd: 'Mitos',
+  simuladorSpecMd: 'Especificación del Simulador',
+  actividadesMd: 'Actividades',
+  casoTMd: 'Caso T',
+  monitorMienteMd: 'El monitor miente',
+};
+
 export function validarAtlas(config, parseados) {
   const errores = [];
   const avisos = [];
@@ -30,6 +42,9 @@ export function validarAtlas(config, parseados) {
     }
     for (const pmid of control.pmids) {
       if (pmid.length > 8) errores.push(`${id}: PMID imposible ${pmid}`);
+    }
+    for (const [campo, seccion] of Object.entries(CAMPOS_CON_VISUALES)) {
+      for (const e of validarDirectivas(modulo[campo] ?? '', config.visuales ?? [])) errores.push(`${id} (${seccion}) ${e}`);
     }
 
     if (modulo.pilotoFase2) {

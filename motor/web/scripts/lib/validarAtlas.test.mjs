@@ -71,4 +71,15 @@ describe('validarAtlas', () => {
       'X01: "piloto_fase2" del .md se ignora; el simulador se declara con "simulador" en atlas.config.json'
     );
   });
+
+  it('visuales: un bloque desconocido o roto en un módulo publicado es error', () => {
+    const conVisual = sano('X01', {
+      capaBaseMd: 'base\n```visual\n{ "tipo": "nada" }\n```',
+      capaFronteraMd: '```visual\n{ "tipo": "ecg", "ritmo": "fa" }\n```',
+    });
+    expect(validarAtlas({ ...config, visuales: [] }, [conVisual, sano('X02')]).errores).toEqual([
+      'X01 (Capa Base) línea 2: visual desconocido "nada"',
+    ]);
+    expect(validarAtlas({ ...config, visuales: ['nada'] }, [conVisual, sano('X02')]).errores).toEqual([]);
+  });
 });

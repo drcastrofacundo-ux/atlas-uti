@@ -50,4 +50,14 @@ describe('atlasConfig', () => {
     expect(validarConfig(con(3))).toEqual(['X01: "simulador" tiene que ser texto o null']);
     expect(validarConfig(con('  '))).toEqual(['X01: "simulador" tiene que ser texto o null']);
   });
+
+  it('visuales es una lista opcional de ids en minúscula con guiones, que no choquen con el motor', () => {
+    const config = cargarConfig(DIR);
+    expect(validarConfig({ ...config, visuales: ['conduccion', 'potencial-accion'] })).toEqual([]);
+    expect(validarConfig({ ...config, visuales: ['conduccion', 'Mal_Id', 'ecg'] })).toEqual([
+      'visual con id inválido: Mal_Id',
+      'visual "ecg" choca con un visual del motor',
+    ]);
+    expect(validarConfig({ ...config, visuales: 'conduccion' })).toEqual(['"visuales" tiene que ser una lista']);
+  });
 });
