@@ -3,6 +3,7 @@ import path from 'node:path';
 import { cargarConfig, configPublica } from './atlasConfig.mjs';
 import { parseModulo, sanitizeDeep, parseAuditMatrix } from './parseModulo.mjs';
 import { validarAtlas } from './validarAtlas.mjs';
+import { armarEvidencia } from './evidencia.mjs';
 
 const EVIDENCIA_VACIA = {
   ultima_actualizacion: null,
@@ -40,8 +41,9 @@ export function armarDatosAtlas(atlasDir) {
     .filter((m) => config.modulos[m.id]?.publicado)
     .sort((a, b) => (a.id === ent) - (b.id === ent) || orden.indexOf(a.id) - orden.indexOf(b.id));
 
-  const evPath = path.join(atlasDir, 'evidencia', 'evidencia-viva.json');
-  const evidencia = fs.existsSync(evPath) ? JSON.parse(leer(evPath)) : EVIDENCIA_VACIA;
+  const ev = armarEvidencia(atlasDir, config);
+  errores.push(...ev.errores);
+  const evidencia = ev.evidencia ?? EVIDENCIA_VACIA;
   const audPath = path.join(atlasDir, 'auditoria.md');
   const auditoria = fs.existsSync(audPath) ? parseAuditMatrix(leer(audPath)) : [];
 

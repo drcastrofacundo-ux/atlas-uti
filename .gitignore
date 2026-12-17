@@ -4,3 +4,8 @@ motor/web/dist/
 motor/web/src/data/generated/
 atlas/_*/
 *.tsbuildinfo
+
+# Evidencia Viva: cola local de candidatos y descartes (no se publican)
+atlas/*/evidencia/candidatos.*
+atlas/*/evidencia/descartados.json
+atlas/*/evidencia/actualizaciones.log
