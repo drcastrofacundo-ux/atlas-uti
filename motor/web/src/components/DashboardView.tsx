@@ -286,7 +286,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Radar size={16} color="#9A87F5" />
             <span className="eyebrow" style={{ color: 'var(--ink)' }}>
-              Evidencia Viva · Últimas incorporaciones{evidencia.rango_fechas.hasta ? ` (${evidencia.rango_fechas.hasta})` : ''}
+              Evidencia Viva · artículos nuevos revisados{evidencia.rango_fechas.hasta ? ` (${evidencia.rango_fechas.hasta})` : ''}
             </span>
           </div>
           <button type="button" className="btn-preset" onClick={onOpenEvidence}>

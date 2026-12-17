@@ -449,7 +449,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {evidenciaEntries.length === 0 ? (
             <div className="panel" style={{ color: 'var(--muted)' }}>
-              Este módulo no tiene entregas adicionales recientes del Radar fuera de su bibliografía base.
+              Este módulo no tiene artículos nuevos revisados fuera de su bibliografía base.
             </div>
           ) : (
             evidenciaEntries.map((e) => (

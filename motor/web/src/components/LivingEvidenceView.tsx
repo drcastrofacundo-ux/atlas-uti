@@ -31,6 +31,9 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
     });
   }, [data.entradas, query, modFilter, flagFilter]);
 
+  const ultimaIncorporacion =
+    data.entradas.length > 0 ? (data.rango_fechas.hasta ?? data.ultima_actualizacion) : null;
+
   const moduleKeys = Object.entries(atlas.modulos)
     .filter(([, info]) => info.publicado)
     .map(([id]) => id);
@@ -50,14 +53,19 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
         >
           <div>
             <div className="eyebrow" style={{ color: 'var(--gag)' }}>
-              Motor de Actualización Continua · Radar Bibliográfico{data.rango_fechas.desde ? ` (${data.rango_fechas.desde} → ${data.rango_fechas.hasta})` : ' (sin entregas todavía)'}
+              Evidencia Viva · artículos nuevos revisados
             </div>
             <h1 className="font-display" style={{ margin: '4px 0 6px', fontSize: 26 }}>
-              Evidencia Viva · {atlas.nombreCorto} ({data.total_entradas} artículos indexados)
+              Evidencia Viva · {atlas.nombreCorto} ({data.total_entradas} {data.total_entradas === 1 ? 'artículo' : 'artículos'})
             </h1>
             <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 13.5, maxWidth: '72ch' }}>
-              Ingestado automáticamente desde las entregas semanales del Radar Bibliográfico ({data.radars_procesados} archivos procesados{data.omitidas_solo_cardiologia > 0 ? `; ${data.omitidas_solo_cardiologia} artículos exclusivamente cardiológicos filtrados` : ''}).
+              Artículos recientes que encontró el barrido de PubMed y los avisos de revistas, leídos y resumidos antes de entrar. Cada uno dice qué cambia y qué no sobreinterpretar.
             </p>
+            {ultimaIncorporacion && (
+              <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 12.5 }}>
+                Última incorporación: {ultimaIncorporacion}
+              </p>
+            )}
           </div>
         </div>
 
@@ -123,6 +131,11 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
 
       {/* Lista de Entradas */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {data.entradas.length === 0 && (
+          <div className="panel" style={{ color: 'var(--muted)' }}>
+            Todavía no hay artículos aprobados para este atlas. Los candidatos se revisan antes de publicarse.
+          </div>
+        )}
         {filtered.map((entry) => (
           <div key={entry.id} className="panel" style={{ padding: '16px 18px' }}>
             <div
