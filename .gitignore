@@ -9,3 +9,6 @@ atlas/_*/
 atlas/*/evidencia/candidatos.*
 atlas/*/evidencia/descartados.json
 atlas/*/evidencia/actualizaciones.log
+
+# Registro de la actualizacion mensual (scripts/actualizar_mensual.ps1)
+/actualizaciones.log

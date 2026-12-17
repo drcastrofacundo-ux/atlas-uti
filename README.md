@@ -61,6 +61,20 @@ node scripts/barrido-pubmed.mjs --atlas arritmias --dias 35 [--indice "<ruta al 
 - Alcance de las reglas de arritmias (criterio clínico, a confirmar por Pitu): la ablación queda afuera salvo en tormenta o TV incesante (la ablación de TV contra drogas es manejo crónico), y en el paro quedan afuera la vía aérea y la intubación (no son arritmia). Una regla puede llevar `requiere` (además tiene que coincidir alguno) y `excluye` (si coincide alguno, la regla no aplica); un módulo puede tener varias reglas. Si cambian las reglas, la corrida siguiente vuelve a filtrar la cola previa.
 - Promover un candidato es manual: se escribe la entrada en `evidencia/entradas/<pmid>-<slug>.md` solo desde el abstract de PubMed.
 
+## Actualización mensual
+
+`scripts/actualizar_mensual.ps1` corre el barrido de PubMed (últimos 35 días, con el índice de papers de la bóveda) para cada `atlas/*/atlas.config.json` con `pubmed.consulta` no vacía. Anota en `actualizaciones.log` (raíz del repo, en `.gitignore`) fecha, atlas, candidatos nuevos, tamaño de la cola y código de salida. No commitea ni publica nada: la cola es privada. Si un atlas falla, sigue con los demás y termina con código 1.
+
+A mano: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\actualizar_mensual.ps1`
+
+La tarea de Windows **no está registrada**. Si querés que corra sola el día 1 de cada mes a las 08:00 (ajustá la ruta al repo):
+
+```
+schtasks /Create /TN "AtlasUTIActualizacionMensual" /SC MONTHLY /D 1 /ST 08:00 /TR "powershell -NoProfile -ExecutionPolicy Bypass -File \"<RUTA AL REPO>\scripts\actualizar_mensual.ps1\""
+```
+
+Para quitarla: `schtasks /Delete /TN "AtlasUTIActualizacionMensual" /F`.
+
 ## Qué se publica
 
 Se publican el motor, los módulos marcados como publicados, las preguntas y los casos propios, y las referencias con PMID/DOI. No se publican PDFs, figuras copiadas ni texto textual de terceros, ni rutas locales, ni datos de pacientes. Cada referencia lleva `[verificada]` o `[pendiente]`, y todas las páginas llevan `noindex, nofollow`.
