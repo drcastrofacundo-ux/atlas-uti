@@ -79,3 +79,56 @@ describe('atlas de arritmias', () => {
     expect(a01.pilotoFase2).toBe(true);
   });
 });
+
+describe('auditoría de arritmias: matriz de mitos y correcciones', () => {
+  const datos = armarDatosAtlas(DIR);
+  const AUD = path.join(DIR, 'auditoria.md');
+  const refsDe = (id) => datos.modulos.find((m) => m.id === id)?.referencias ?? [];
+  const pmidsDe = (texto) => [...texto.matchAll(/PMID:?\s*(\d+)/gi)].map((m) => m[1]);
+
+  it('existe con el frontmatter del vault y entre 5 y 10 ítems', () => {
+    expect(fs.existsSync(AUD)).toBe(true);
+    const raw = fs.readFileSync(AUD, 'utf8').replace(/\r\n/g, '\n');
+    expect(raw).toMatch(/^---\ntags: \[[^\]]+\]\ntipo: matriz-fuentes\ncreado: \d{4}-\d{2}-\d{2}\n---\n/);
+    expect(datos.auditoria.length).toBeGreaterThanOrEqual(5);
+    expect(datos.auditoria.length).toBeLessThanOrEqual(10);
+    expect(datos.auditoria.map((a) => a.numero)).toEqual(datos.auditoria.map((_, i) => i + 1));
+  });
+
+  it('cada ítem nombra módulos que existen en la config y están publicados', () => {
+    for (const a of datos.auditoria) {
+      expect(a.modulos.length, `ítem ${a.numero}`).toBeGreaterThan(0);
+      for (const id of a.modulos) {
+        expect(datos.config.modulos[id], `ítem ${a.numero}: ${id}`).toBeDefined();
+        expect(refsDe(id).length, `ítem ${a.numero}: ${id} sin referencias publicadas`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('cada corrección cita PMID que están en la bibliografía de cada módulo nombrado', () => {
+    for (const a of datos.auditoria) {
+      const citados = pmidsDe(a.correccionVerificada);
+      expect(citados.length, `ítem ${a.numero} sin PMID`).toBeGreaterThan(0);
+      for (const id of a.modulos) {
+        const enBiblio = new Set(refsDe(id).map((r) => r.pmid));
+        for (const p of citados) expect(enBiblio.has(p), `ítem ${a.numero}: PMID ${p} no está en ${id}`).toBe(true);
+      }
+    }
+  });
+
+  it('si una corrección se apoya en una referencia pendiente, lo dice', () => {
+    for (const a of datos.auditoria) {
+      const pendientes = pmidsDe(a.correccionVerificada).filter((p) =>
+        a.modulos.some((id) => refsDe(id).find((r) => r.pmid === p)?.estado === 'pendiente')
+      );
+      if (pendientes.length) expect(a.correccionVerificada, `ítem ${a.numero}`).toContain('(cita pendiente de verificar)');
+      expect(a.correccionVerificada).not.toContain('[pendiente]');
+    }
+  });
+
+  it('el error de origen no acusa a nadie', () => {
+    for (const a of datos.auditoria) {
+      expect(a.fuenteError).not.toMatch(/\b(residente|enfermer|colega|error de)\b/i);
+    }
+  });
+});
