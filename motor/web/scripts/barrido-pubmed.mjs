@@ -155,6 +155,7 @@ async function main() {
     previa,
     nuevos: candidatos,
     tildados,
+    pubmed,
     conocidos: { ...conocidos, descartados: new Set(descartadosPrevios.map((d) => String(d.pmid))) },
     hoy,
   });

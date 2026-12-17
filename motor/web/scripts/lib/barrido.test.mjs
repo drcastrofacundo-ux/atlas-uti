@@ -106,6 +106,64 @@ describe('validarPubmed', () => {
     expect(patronExcluido('Amiodarone in a porcine model of VF', p.excluir)).not.toBeNull();
   });
 
+  it('revisión 1: los títulos fuera de foco quedan afuera y los de ritmo en el paro se quedan', () => {
+    const config = JSON.parse(fs.readFileSync(path.join(REPO, 'atlas', 'arritmias', 'atlas.config.json'), 'utf8'));
+    const p = compilarPubmed(config.pubmed);
+    const mods = (t) => (patronExcluido(t, p.excluir) ? 'excluido' : asignarModulos(t, p.reglas));
+    // Cardioversión electiva: "shock" eléctrico no es shock circulatorio → A03, nunca A04.
+    expect(mods('Pragmatic Randomized Clinical Trial Comparing Rectilinear Biphasic Waveform and Biphasic Truncated Exponential Waveform Shocks for Cardioversion of Atrial Fibrillation.')).toEqual(['A03']);
+    expect(mods('Transient Lung-Volume Reduction Improves First-Shock Cardioversion Success by Reducing Transthoracic Impedance in Patients With Persistent Atrial Fibrillation.')).toEqual(['A03']);
+    // DAI crónico: "acute safety" ya no lo rescata.
+    expect(mods('Retrosternal extravascular implantable cardioverter-defibrillators: a systematic review of implant characteristics, defibrillation testing, and acute safety.')).toBe('excluido');
+    // Paro sin ritmo ni UTI: afuera.
+    for (const t of [
+      'Neuroprognostication After Cardiac Arrest Using Glial Fibrillary Acidic Protein: A Systematic Review and Meta-Analysis.',
+      'Effect of Bystander CPR on Survival After Out-of-Hospital Cardiac Arrest: A Systematic Review and Meta-Analysis.',
+      'Prehospital resuscitative endovascular balloon occlusion of the aorta in non-traumatic out-of-hospital cardiac arrest (REBOARREST)',
+      'Extreme temperatures and out-of-hospital cardiac arrest: a systematic review and narrative synthesis.',
+      'Digoxin in Patients With Symptomatic Rheumatic Heart Disease: A Randomized Clinical Trial.',
+      'Immediate Ambulatory Electrocardiographic Monitoring in Syncope.',
+      'Pre-participation cardiovascular screening among NCAA athletes: a systematic review and meta-analysis',
+      'Weight Loss in Older Patients With Persistent Atrial Fibrillation: The LOSE-AF Randomized Clinical Trial.',
+      'Effects of ablation versus drug therapy on clinical outcomes and quality of life by frailty status in atrial fibrillation',
+      'Atrial Fibrillation in Patients Treated With Semaglutide: A Systematic Review and Meta-Analysis.',
+    ]) {
+      const r = mods(t);
+      expect(r === 'excluido' || r.length === 0, t).toBe(true);
+    }
+    // Los cuatro de ritmo en el paro se quedan en A09.
+    for (const t of [
+      'A randomised controlled trial of defibrillation with manual pressure augmentation during out-of-hospital cardiac arrest.',
+      'The impact of defibrillation current and pad position on return of spontaneous circulation during refractory ventricular fibrillation.',
+      'On-scene selective brain cooling in ventricular fibrillation cardiac arrest: pilot results from the PRINCESS2 randomised trial.',
+      'Sodium Bicarbonate for In-Hospital Cardiac Arrest: A Randomized Clinical Trial.',
+    ]) {
+      expect(mods(t), t).not.toBe('excluido');
+      expect(mods(t)[0], t).toBe('A09');
+    }
+    expect(mods('Conservative Oxygen for Unresponsive Patients after Cardiac Arrest.')[0]).toBe('A09');
+    // Drogas del paro solo con contexto de paro; el calcio de la FA no va a A09.
+    expect(mods('Calcium channel blockers for rate control of atrial fibrillation in the emergency department')).not.toContain('A09');
+    expect(mods('Stellate ganglion block for preventing perioperative arrhythmias: a systematic review')).not.toContain('A07');
+    expect(mods('Stellate ganglion block for refractory ventricular arrhythmias')[0]).toBe('A07');
+    expect(mods('Effectiveness of treatments for propranolol toxicity: a systematic review')).toEqual(['A11']);
+    expect(mods('Ablation for electrical storm')).toEqual(['A07']);
+  });
+
+  it('una regla con "excluye" no se aplica si el título coincide', () => {
+    const p = compilarPubmed({
+      consulta: 'x',
+      reglasModulos: [
+        { modulo: 'A09', patrones: ['cardiac arrest'], excluye: ['bystander'] },
+        { modulo: 'A12', patrones: ['amiodarone'] },
+      ],
+      revistasTier: {},
+    });
+    expect(asignarModulos('Bystander CPR in cardiac arrest', p.reglas)).toEqual([]);
+    expect(asignarModulos('Bystander amiodarone in cardiac arrest', p.reglas)).toEqual(['A12']);
+    expect(validarPubmed({ consulta: 'x', reglasModulos: [{ modulo: 'A09', patrones: ['a'], excluye: ['(roto'] }], revistasTier: {} }, CONFIG).join()).toMatch(/excluye/);
+  });
+
   it('la configuración pública no lleva las reglas de PubMed', async () => {
     const { configPublica } = await import('./atlasConfig.mjs');
     expect(configPublica(CONFIG)).not.toHaveProperty('pubmed');
@@ -256,6 +314,24 @@ describe('cola', () => {
     });
     expect(cola).toEqual([]);
     expect(descartados.map((d) => d.pmid)).toEqual(['111']);
+  });
+
+  it('vuelve a filtrar la cola previa con las reglas actuales, sin mandarla a descartados', () => {
+    const { cola, descartados } = fusionarCola({
+      previa: [
+        c('1', { titulo: 'Amiodarone in cardiac arrest', modulos: ['A03'], tier: 3, revista: 'Lancet' }),
+        c('2', { titulo: 'Vitamin D and bones' }),
+        c('3', { titulo: 'Amiodarone for atrial fibrillation in children' }),
+      ],
+      nuevos: [],
+      tildados: new Set(['999']),
+      conocidos: { citados: new Set(), entradas: new Set(), descartados: new Set() },
+      hoy: '2026-12-17',
+      pubmed: P,
+    });
+    expect(cola.map((x) => [x.pmid, x.modulos, x.tier])).toEqual([['1', ['A09', 'A12'], 1]]);
+    // Un tildado que ya no está en la cola previa igual queda descartado.
+    expect(descartados).toEqual([{ pmid: '999', titulo: '', fecha: '2026-12-17' }]);
   });
 
   it('ordena por tier, luego índice, diseño y fecha', () => {

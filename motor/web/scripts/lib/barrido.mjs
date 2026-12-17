@@ -34,9 +34,10 @@ export function validarPubmed(pubmed, config) {
     if (!ID_MODULO.test(r?.modulo ?? '') || !config?.modulos?.[r.modulo]) errores.push(`${donde}: módulo ${r?.modulo} no está en atlas.config.json`);
     if (!Array.isArray(r?.patrones) || !r.patrones.length) errores.push(`${donde}: faltan patrones`);
     (r?.patrones ?? []).forEach((p, j) => revisar(p, `${donde}.patrones[${j}]`));
-    if (r?.requiere !== undefined) {
-      if (!Array.isArray(r.requiere) || !r.requiere.length) errores.push(`${donde}: "requiere" tiene que ser una lista no vacía`);
-      else r.requiere.forEach((p, j) => revisar(p, `${donde}.requiere[${j}]`));
+    for (const campo of ['requiere', 'excluye']) {
+      if (r?.[campo] === undefined) continue;
+      if (!Array.isArray(r[campo]) || !r[campo].length) errores.push(`${donde}: "${campo}" tiene que ser una lista no vacía`);
+      else r[campo].forEach((p, j) => revisar(p, `${donde}.${campo}[${j}]`));
     }
   }
 
@@ -64,6 +65,7 @@ export function compilarPubmed(pubmed) {
       modulo: r.modulo,
       patrones: r.patrones.map(rx),
       requiere: r.requiere ? r.requiere.map(rx) : null,
+      excluye: r.excluye ? r.excluye.map(rx) : null,
     })),
     tiers,
   };
@@ -87,13 +89,18 @@ export function pmidsDeEntradas(archivos) {
   return archivos.filter((f) => f.endsWith('.md')).map((f) => (f.match(/^(\d{1,8})-/) || [])[1]).filter(Boolean);
 }
 
-/** Módulos por palabras del título, en el orden de las reglas (el primero es el principal). */
+/**
+ * Módulos por palabras del título, en el orden de las reglas (el primero es el principal).
+ * Una regla aplica si coincide algún patrón, algún "requiere" (si tiene) y ningún "excluye" (si tiene).
+ * Un módulo puede tener varias reglas.
+ */
 export function asignarModulos(titulo, reglas) {
   const out = [];
   for (const r of reglas) {
     if (out.includes(r.modulo)) continue;
     if (!r.patrones.some((p) => p.test(titulo))) continue;
     if (r.requiere && !r.requiere.some((p) => p.test(titulo))) continue;
+    if (r.excluye && r.excluye.some((p) => p.test(titulo))) continue;
     out.push(r.modulo);
   }
   return out;
@@ -189,7 +196,7 @@ export function tildadosDelMd(md) {
  * La cola se acumula. Un ítem sale por dos caminos explícitos: se cita en un módulo / se aprueba
  * como entrada, o se tilda su casilla (y entonces pasa a descartados).
  */
-export function fusionarCola({ previa, nuevos, tildados, conocidos, hoy }) {
+export function fusionarCola({ previa, nuevos, tildados, conocidos, hoy, pubmed = null }) {
   const porPmid = new Map();
   for (const c of previa) porPmid.set(String(c.pmid), c);
   for (const n of nuevos) {
@@ -204,8 +211,16 @@ export function fusionarCola({ previa, nuevos, tildados, conocidos, hoy }) {
       continue;
     }
     if (conocidos.citados.has(c.pmid) || conocidos.entradas.has(c.pmid) || conocidos.descartados.has(c.pmid)) continue;
-    cola.push(c);
+    if (pubmed) {
+      // Si las reglas cambiaron, lo previo se vuelve a filtrar; lo que ya no entra sale sin ir a descartados.
+      if (patronExcluido(c.titulo, pubmed.excluir)) continue;
+      const modulos = asignarModulos(c.titulo, pubmed.reglas);
+      if (!modulos.length) continue;
+      cola.push({ ...c, modulos, tier: tierRevista(c.revista, pubmed.tiers) });
+    } else cola.push(c);
   }
+  const yaDescartados = new Set(descartados.map((d) => d.pmid));
+  for (const p of tildados) if (!yaDescartados.has(p)) descartados.push({ pmid: p, titulo: '', fecha: hoy });
   return { cola: ordenarCola(cola), descartados };
 }
 
