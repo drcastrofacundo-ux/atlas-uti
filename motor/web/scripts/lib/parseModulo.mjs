@@ -390,7 +390,7 @@ export function parseReferencias(md) {
       pmid,
       doi,
       estado: /\[verificada\]/i.test(texto) ? 'verificada' : 'pendiente',
-      texto: sanitizeText(texto.trim()),
+      texto: sanitizeText(texto.trim()).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1'),
     });
   }
   const verificadas = entradas.filter((e) => e.estado === 'verificada').length;

@@ -72,6 +72,13 @@ describe('ayudantes', () => {
     expect(entradas[1]).toMatchObject({ doi: '10.1000/abc', estado: 'verificada' });
   });
 
+  it('texto deja solo la etiqueta de cualquier enlace markdown', () => {
+    const md = '- Autor. [M05](file:///C:/v/M05-algo.md) y [Web](https://example.org/x) PMID: 9';
+    const { entradas } = parseReferencias(md);
+    expect(entradas[0].texto).toBe('Autor. M05 y Web PMID: 9');
+    expect(entradas[0].texto).not.toContain('](');
+  });
+
   it('parseModulo expone referencias con texto y estado', () => {
     const { modulo } = parseModulo(leer('X01-modulo-uno.md'), 'X01-modulo-uno.md', { entrenamientoId: 'X02' });
     expect(modulo.referencias).toHaveLength(3);

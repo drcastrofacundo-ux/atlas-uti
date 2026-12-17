@@ -51,4 +51,9 @@ describe('AuditView', () => {
     expect(html).toContain('Todavía no hay mitos registrados para este atlas');
     expect(html).toContain('Estado de las citas');
   });
+
+  it('si el filtro oculta todos los mitos avisa', () => {
+    const html = renderToStaticMarkup(<AuditView entries={[mito]} modules={[A01]} onNavigateModule={() => {}} initialQuery="zzzz" />);
+    expect(html).toContain('Sin resultados para ese filtro');
+  });
 });

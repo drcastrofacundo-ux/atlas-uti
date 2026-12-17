@@ -6,11 +6,12 @@ import { RichMarkdown } from './RichMarkdown';
 interface AuditViewProps {
   entries: AuditEntry[];
   modules: AtlasModule[];
+  initialQuery?: string;
   onNavigateModule: (moduleId: string) => void;
 }
 
-export const AuditView: React.FC<AuditViewProps> = ({ entries, modules, onNavigateModule }) => {
-  const [query, setQuery] = useState('');
+export const AuditView: React.FC<AuditViewProps> = ({ entries, modules, initialQuery = '', onNavigateModule }) => {
+  const [query, setQuery] = useState(initialQuery);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -125,6 +126,9 @@ export const AuditView: React.FC<AuditViewProps> = ({ entries, modules, onNaviga
           <div className="panel" style={{ color: 'var(--ink-2)' }}>
             Todavía no hay mitos registrados para este atlas
           </div>
+        )}
+        {entries.length > 0 && filtered.length === 0 && (
+          <div className="panel" style={{ color: 'var(--ink-2)' }}>Sin resultados para ese filtro</div>
         )}
         {filtered.map((item) => (
           <div key={item.numero} className="panel" style={{ padding: '14px 18px' }}>
