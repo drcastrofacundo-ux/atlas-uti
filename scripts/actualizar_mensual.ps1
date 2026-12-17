@@ -52,7 +52,7 @@ try {
     $node = Find-Node
     if (-not $node -or -not (Test-Path $node)) { throw 'No se encontro node.exe (ni en el PATH ni en Program Files).' }
     if (-not (Test-Path $indice)) {
-        Write-Log "Aviso: no existe el indice de papers de la boveda ($indice). El barrido sigue sin el."
+        Write-Log 'Aviso: no existe el indice de papers de la boveda. El barrido sigue sin el.'
         $indice = $null
     }
 
@@ -81,14 +81,19 @@ try {
 
         # Con 'Stop', una linea en stderr de un programa cortaria el script aunque termine bien.
         $ErrorActionPreference = 'Continue'
-        $salida = & $node @argumentos 2>&1 | Out-String
-        $codigo = $LASTEXITCODE
-        $ErrorActionPreference = 'Stop'
+        try {
+            $salida = & $node @argumentos 2>&1 | Out-String
+            $codigo = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = 'Stop'
+        }
 
         if ($codigo -ne 0) {
             $fallos++
             Write-Log ("{0}: FALLO barrido (codigo {1})" -f $id, $codigo)
-            Add-Content -Path $log -Value $salida.Trim() -Encoding UTF8
+            # Solo hasta 3 lineas de error (ERROR:/Error), nunca la salida completa: puede traer titulos o PMID de la cola.
+            $errores = @($salida -split "`r?`n" | Where-Object { $_ -match '^\s*(ERROR|Error)' } | Select-Object -First 3)
+            foreach ($e in $errores) { Add-Content -Path $log -Value ("    " + $e.Trim()) -Encoding UTF8 }
             continue
         }
 
