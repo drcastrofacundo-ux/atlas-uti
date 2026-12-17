@@ -284,15 +284,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Radar size={16} color="#9A87F5" />
+            <Radar size={16} color="var(--core)" />
             <span className="eyebrow" style={{ color: 'var(--ink)' }}>
               Evidencia Viva · artículos nuevos revisados{evidencia.rango_fechas.hasta ? ` (${evidencia.rango_fechas.hasta})` : ''}
             </span>
           </div>
-          <button type="button" className="btn-preset" onClick={onOpenEvidence}>
-            Ver los {evidencia.total_entradas} artículos →
-          </button>
+          {evidencia.total_entradas > 0 && (
+            <button type="button" className="btn-preset" onClick={onOpenEvidence}>
+              Ver los {evidencia.total_entradas} artículos →
+            </button>
+          )}
         </div>
+
+        {evidencia.total_entradas === 0 && (
+          <div style={{ fontSize: 13, color: 'var(--ink-2)' }}>
+            Todavía no hay artículos aprobados para este atlas.
+          </div>
+        )}
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: 12 }}>
           {latestEvidence.map((item) => (
