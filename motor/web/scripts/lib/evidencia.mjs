@@ -10,6 +10,14 @@ const SECCIONES = {
   'No sobreinterpretar': 'no_sobreinterpretar',
 };
 
+const CLAVES = ['pmid', 'doi', 'fecha', 'modulos', 'senal_practica', 'alerta_metodologica'];
+
+const fechaReal = (f) => {
+  const [a, m, d] = f.split('-').map(Number);
+  const t = new Date(Date.UTC(a, m - 1, d));
+  return t.getUTCFullYear() === a && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+};
+
 const leer = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 
 function valor(crudo) {
@@ -24,14 +32,20 @@ function valor(crudo) {
 
 /** Parser mínimo del frontmatter de una entrada: clave: texto | fecha | true/false | [A, B]. */
 function separarFrontmatter(texto) {
-  const m = texto.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const limpio = texto.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  const m = limpio.match(/^---[ \t]*\n(?:([\s\S]*?)\n)?---[ \t]*(?:\n|$)([\s\S]*)$/);
   if (!m) return null;
   const fm = {};
-  for (const linea of m[1].split('\n')) {
+  const crudas = [];
+  for (const linea of (m[1] ?? '').split('\n')) {
+    if (!linea.trim()) continue;
     const k = linea.match(/^([A-Za-z_]+):\s*(.*)$/);
-    if (k) fm[k[1]] = valor(k[2]);
+    if (k) {
+      fm[k[1]] = valor(k[2]);
+      crudas.push(k[1]);
+    } else crudas.push(`?${linea.trim()}`);
   }
-  return { fm, cuerpo: m[2] };
+  return { fm, cuerpo: m[2], claves: crudas };
 }
 
 export function parsearEntrada(texto, archivo, config) {
@@ -42,25 +56,35 @@ export function parsearEntrada(texto, archivo, config) {
     err('falta el frontmatter');
     return { entrada: null, errores };
   }
-  const { fm, cuerpo } = partes;
+  const { fm, cuerpo, claves } = partes;
+  for (const c of claves) {
+    if (c.startsWith('?')) err(`línea de frontmatter no reconocida: "${c.slice(1)}"`);
+    else if (!CLAVES.includes(c)) err(`clave desconocida en el frontmatter: ${c}`);
+  }
+  for (const c of ['senal_practica', 'alerta_metodologica']) {
+    if (c in fm && typeof fm[c] !== 'boolean') err(`${c} debe ser true o false`);
+  }
 
   const pmid = typeof fm.pmid === 'string' ? fm.pmid : '';
   if (!/^\d{1,8}$/.test(pmid)) err(`PMID inválido (1 a 8 dígitos): "${pmid}"`);
   const fecha = typeof fm.fecha === 'string' ? fm.fecha : '';
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) err(`fecha inválida (AAAA-MM-DD): "${fecha}"`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !fechaReal(fecha)) err(`fecha inválida (AAAA-MM-DD): "${fecha}"`);
+  const prefijo = archivo.match(/^(\d+)-/);
+  if (prefijo && prefijo[1] !== pmid) err(`el prefijo del nombre (${prefijo[1]}) no coincide con el PMID`);
   const modulos = Array.isArray(fm.modulos) ? fm.modulos : [];
   if (!modulos.length) err('faltan módulos');
   for (const id of modulos) if (!config.modulos?.[id]) err(`módulo ${id} no está en atlas.config.json`);
 
   const titulo = (cuerpo.match(/^# (.+)$/m) || [])[1]?.trim() || '';
   if (!titulo) err('falta el título (# ...)');
-  const cita = ((cuerpo.match(/^\*\*Cita:\*\*\s*(.+)$/m) || [])[1] || '').trim();
+  const cita = ((cuerpo.match(/^\*\*Cita:\*\*[ \t]*([^\n]+(?:\n(?!\s*\n|## |# )[^\n]+)*)/m) || [])[1] || '').trim();
   if (!cita) err('falta la cita (**Cita:** ...)');
 
   const secciones = {};
   for (const bloque of cuerpo.split(/^## /m).slice(1)) {
     const i = bloque.indexOf('\n');
     const nombre = (i < 0 ? bloque : bloque.slice(0, i)).trim();
+    if (nombre in secciones) err(`la sección "${nombre}" está repetida`);
     secciones[nombre] = (i < 0 ? '' : bloque.slice(i + 1)).trim();
   }
   const campos = {};
@@ -106,6 +130,7 @@ export function armarEvidencia(atlasDir, config) {
   const entradas = [];
   const vistos = new Set();
   for (const f of archivos) {
+    if (!/^\d+-/.test(f)) errores.push(`evidencia/${f}: el nombre debe empezar con <pmid>-`);
     const r = parsearEntrada(leer(path.join(dir, f)), f, config);
     errores.push(...r.errores);
     if (!r.entrada) continue;

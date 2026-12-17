@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { armarEvidencia, parsearEntrada } from './evidencia.mjs';
 import { armarDatosAtlas } from './datosAtlas.mjs';
+import { assertNoLocalPaths } from './parseModulo.mjs';
 
 const CONFIG = { modulos: { A03: {}, A04: {}, A05: {} } };
 
@@ -72,6 +73,42 @@ describe('parsearEntrada', () => {
   it('rechaza una sección vacía', () => {
     const t = entrada().replace('Adultos en UTI.', '');
     expect(parsearEntrada(t, 'x.md', CONFIG).errores.join(' ')).toMatch(/Población/);
+  });
+});
+
+describe('parsearEntrada: robustez', () => {
+  const p = (t, f = 'x.md') => parsearEntrada(t, f, CONFIG);
+  it('acepta CRLF', () => expect(p(entrada().replace(/\n/g, '\r\n')).errores).toEqual([]));
+  it('acepta BOM', () => expect(p('\uFEFF' + entrada()).errores).toEqual([]));
+  it('acepta --- de cierre con espacios', () =>
+    expect(p(entrada().replace('\n---\n#', '\n---  \n#')).errores).toEqual([]));
+  it('acepta PMID sin comillas', () =>
+    expect(p(entrada({ pmid: '12345678' })).entrada.pmid).toBe('12345678'));
+  it('rechaza fecha de calendario inexistente', () =>
+    expect(p(entrada({ fecha: '2026-13-45' })).errores.join(' ')).toMatch(/fecha/));
+  it('rechaza 30 de febrero', () =>
+    expect(p(entrada({ fecha: '2026-02-30' })).errores.join(' ')).toMatch(/fecha/));
+  it('rechaza módulos vacíos', () =>
+    expect(p(entrada({ modulos: '[]' })).errores.join(' ')).toMatch(/módulos/));
+  it('rechaza clave desconocida', () =>
+    expect(p(entrada().replace('alerta_metodologica', 'alerta_metodolgica')).errores.join(' ')).toMatch(/alerta_metodolgica/));
+  it('rechaza booleano no booleano', () =>
+    expect(p(entrada({ sp: 'si' })).errores.join(' ')).toMatch(/senal_practica/));
+  it('exige que el prefijo del archivo coincida con el PMID', () =>
+    expect(p(entrada(), '99999999-x.md').errores.join(' ')).toMatch(/prefijo/));
+  it('rechaza sección repetida', () =>
+    expect(p(entrada() + '## Población\nOtra.\n').errores.join(' ')).toMatch(/repetida/));
+  it('rechaza falta de título', () =>
+    expect(p(entrada().replace('# Un título corto', '')).errores.join(' ')).toMatch(/título/));
+  it('rechaza falta de cita', () =>
+    expect(p(entrada().replace(/\*\*Cita:\*\*.*\n/, '')).errores.join(' ')).toMatch(/cita/));
+  it('une una cita en varias líneas hasta la línea en blanco', () => {
+    const t = entrada().replace('*Título original.* Revista.', '*Título original.*\nRevista.');
+    expect(p(t).entrada.cita).toContain('*Título original.*\nRevista.');
+  });
+  it('una ruta local en el texto la corta assertNoLocalPaths', () => {
+    const t = entrada().replace('Sin diferencia.', 'Ver C:\\Users\\x\\a.');
+    expect(() => assertNoLocalPaths('ev', p(t).entrada)).toThrow(/ruta local/);
   });
 });
 
