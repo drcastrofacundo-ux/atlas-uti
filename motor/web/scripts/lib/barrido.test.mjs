@@ -150,6 +150,29 @@ describe('validarPubmed', () => {
     expect(mods('Ablation for electrical storm')).toEqual(['A07']);
   });
 
+  it('revisión 2: intervenciones del paro, radioablación de la tormenta y FA aguda en ICFEr se quedan', () => {
+    const config = JSON.parse(fs.readFileSync(path.join(REPO, 'atlas', 'arritmias', 'atlas.config.json'), 'utf8'));
+    const p = compilarPubmed(config.pubmed);
+    const mods = (t) => (patronExcluido(t, p.excluir) ? 'excluido' : asignarModulos(t, p.reglas));
+    const a09 = [
+      'Hypothermia versus Normothermia after Out-of-Hospital Cardiac Arrest',
+      'Intraosseous versus intravenous vascular access in adult out-of-hospital cardiac arrest: the PARAMEDIC-3 randomised trial',
+      'Mechanical CPR during transport to the hospital for extracorporeal resuscitation: a randomized trial',
+      'Head-up CPR in out-of-hospital cardiac arrest: a randomized trial',
+    ];
+    for (const t of a09) {
+      expect(mods(t), t).not.toBe('excluido');
+      expect(mods(t)[0], t).toBe('A09');
+    }
+    expect(mods('Stereotactic arrhythmia radiotherapy for ventricular tachycardia storm: a randomized trial')[0]).toBe('A07');
+    expect(mods('Landiolol for acute atrial fibrillation with rapid ventricular response in heart failure with reduced ejection fraction')).toContain('A03');
+    // Lo que ya salía sigue afuera.
+    expect(mods('Sports activity and implantable cardioverter-defibrillator: when is it still possible?')).toBe('excluido');
+    expect(mods('Out-of-Hospital Cardiac Arrests in Sporting Events: A Systematic Review')).toEqual([]);
+    expect(mods('Associations between reported atrial fibrillation burden and cardiac substructure dosimetric variables in patients receiving radiotherapy')).toBe('excluido');
+    expect(mods('Neuroprognostication After Cardiac Arrest Using Glial Fibrillary Acidic Protein')).toEqual([]);
+  });
+
   it('una regla con "excluye" no se aplica si el título coincide', () => {
     const p = compilarPubmed({
       consulta: 'x',

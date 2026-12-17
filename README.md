@@ -58,6 +58,7 @@ node scripts/barrido-pubmed.mjs --atlas arritmias --dias 35 [--indice "<ruta al 
 - Los PMID del índice de la bóveda pasan por el mismo filtro de tema y se marcan "visto en tu correo/índice" solo en la cola.
 - Se descarta lo ya citado en las referencias de un módulo, lo ya aprobado en `evidencia/entradas/` y lo ya descartado.
 - Escribe `atlas/<id>/evidencia/candidatos.md` (por módulo, primero tier 1–2) y `candidatos.json`. La cola se acumula entre corridas; una casilla tildada (`- [x]`) pasa a `descartados.json` en la corrida siguiente y no vuelve. Los tres archivos están en `.gitignore`.
+- Alcance de las reglas de arritmias (criterio clínico, a confirmar por Pitu): la ablación queda afuera salvo en tormenta o TV incesante (la ablación de TV contra drogas es manejo crónico), y en el paro quedan afuera la vía aérea y la intubación (no son arritmia). Una regla puede llevar `requiere` (además tiene que coincidir alguno) y `excluye` (si coincide alguno, la regla no aplica); un módulo puede tener varias reglas. Si cambian las reglas, la corrida siguiente vuelve a filtrar la cola previa.
 - Promover un candidato es manual: se escribe la entrada en `evidencia/entradas/<pmid>-<slug>.md` solo desde el abstract de PubMed.
 
 ## Qué se publica
