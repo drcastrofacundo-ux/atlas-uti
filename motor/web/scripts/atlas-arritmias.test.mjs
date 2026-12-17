@@ -100,6 +100,7 @@ describe('auditoría de arritmias: matriz de mitos y correcciones', () => {
       expect(a.modulos.length, `ítem ${a.numero}`).toBeGreaterThan(0);
       for (const id of a.modulos) {
         expect(datos.config.modulos[id], `ítem ${a.numero}: ${id}`).toBeDefined();
+        expect(datos.config.modulos[id].publicado, `ítem ${a.numero}: ${id} no publicado`).toBe(true);
         expect(refsDe(id).length, `ítem ${a.numero}: ${id} sin referencias publicadas`).toBeGreaterThan(0);
       }
     }
@@ -124,6 +125,24 @@ describe('auditoría de arritmias: matriz de mitos y correcciones', () => {
       if (pendientes.length) expect(a.correccionVerificada, `ítem ${a.numero}`).toContain('(cita pendiente de verificar)');
       expect(a.correccionVerificada).not.toContain('[pendiente]');
     }
+  });
+
+  it('"si da TSV es TSV" se corrige con la sensibilidad, no solo con la especificidad', () => {
+    const item = datos.auditoria.find((a) => a.afirmacionErronea.includes('si da TSV es TSV'));
+    const mito3 = CRUDO.match(/3\. \*\*Mito: "El algoritmo de Brugada[^\n]*\n[^\n]*/)[0];
+    for (const texto of [item.correccionVerificada, mito3]) {
+      expect(texto).toMatch(/sensibilidad[^.]*89%/);
+      expect(texto).toContain('90,3%');
+      expect(texto).toMatch(/error contrario/);
+    }
+    expect(item.correccionVerificada).toContain('no autoriza a tratar como TSV');
+  });
+
+  it('la alarma del monitor: artefacto primero, ECG de 12 derivaciones si hay dudas', () => {
+    const item = datos.auditoria.find((a) => a.afirmacionErronea.includes('alarma de TV'));
+    expect(item.correccionVerificada.indexOf('24786818')).toBeLessThan(item.correccionVerificada.indexOf('32102049'));
+    expect(item.correccionVerificada).toContain('ECG de 12 derivaciones');
+    expect(item.correccionVerificada).toMatch(/56/);
   });
 
   it('el error de origen no acusa a nadie', () => {
