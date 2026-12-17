@@ -60,7 +60,22 @@ describe('ayudantes', () => {
 
   it('parseReferencias ignora líneas sin PMID ni DOI', () => {
     expect(parseReferencias('- Texto suelto\n- Algo. PMID 1234 [verificada]').entradas).toEqual([
-      { pmid: '1234', doi: null, estado: 'verificada' },
+      { pmid: '1234', doi: null, estado: 'verificada', texto: 'Algo. PMID 1234 [verificada]' },
     ]);
+  });
+
+  it('cada referencia lleva su texto saneado, sin rutas locales', () => {
+    const md = '- Autor. [Nota](file:///C:/Users/x/vault/nota.md) Rev 2024. PMID: 777\n- Otra. DOI 10.1000/abc [verificada]';
+    const { entradas } = parseReferencias(md);
+    expect(entradas[0].texto).toBe('Autor. Nota Rev 2024. PMID: 777');
+    expect(entradas[0].texto).not.toMatch(/file:|C:\\|Users/);
+    expect(entradas[1]).toMatchObject({ doi: '10.1000/abc', estado: 'verificada' });
+  });
+
+  it('parseModulo expone referencias con texto y estado', () => {
+    const { modulo } = parseModulo(leer('X01-modulo-uno.md'), 'X01-modulo-uno.md', { entrenamientoId: 'X02' });
+    expect(modulo.referencias).toHaveLength(3);
+    expect(modulo.referencias.filter((r) => r.estado === 'pendiente')).toHaveLength(2);
+    expect(modulo.referencias.every((r) => r.texto.length > 0)).toBe(true);
   });
 });

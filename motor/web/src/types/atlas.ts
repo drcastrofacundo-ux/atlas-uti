@@ -33,6 +33,13 @@ export interface FlashcardItem {
   dorso: string;
 }
 
+export interface ReferenciaModulo {
+  pmid: string | null;
+  doi: string | null;
+  estado: 'verificada' | 'pendiente';
+  texto: string;
+}
+
 export interface AtlasModule {
   id: string;
   slug: string;
@@ -56,6 +63,7 @@ export interface AtlasModule {
   casosError: ErrorCaseItem[];
   flashcards: FlashcardItem[];
   citas: { verificadas: number; pendientes: number };
+  referencias: ReferenciaModulo[];
 }
 
 export interface LivingEvidenceEntry {

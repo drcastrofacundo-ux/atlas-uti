@@ -437,6 +437,7 @@ export const App: React.FC = () => {
           {route.kind === 'audit' && (
             <AuditView
               entries={auditoria}
+              modules={modules}
               onNavigateModule={(m) => openModule(m)}
             />
           )}

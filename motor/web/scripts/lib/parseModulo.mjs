@@ -386,7 +386,12 @@ export function parseReferencias(md) {
     const pmid = (texto.match(/PMID:?\s*(\d+)/i) || [])[1] ?? null;
     const doi = (texto.match(/\b(10\.\d{4,9}\/[^\s)\]]+)/) || [])[1] ?? null;
     if (!pmid && !doi) continue;
-    entradas.push({ pmid, doi, estado: /\[verificada\]/i.test(texto) ? 'verificada' : 'pendiente' });
+    entradas.push({
+      pmid,
+      doi,
+      estado: /\[verificada\]/i.test(texto) ? 'verificada' : 'pendiente',
+      texto: sanitizeText(texto.trim()),
+    });
   }
   const verificadas = entradas.filter((e) => e.estado === 'verificada').length;
   return { entradas, verificadas, pendientes: entradas.length - verificadas };
@@ -427,6 +432,7 @@ export function parseModulo(raw, fileName, { entrenamientoId }) {
       casosError: esEntrenamiento ? [] : extractErrorCases(id, actividadesMd),
       flashcards: esEntrenamiento ? [] : extractFlashcards(id, actividadesMd),
       citas: { verificadas: refs.verificadas, pendientes: refs.pendientes },
+      referencias: refs.entradas,
     },
     control: {
       preguntasEscritas: contarPreguntas(actividadesMd),
