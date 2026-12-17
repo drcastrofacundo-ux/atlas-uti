@@ -145,6 +145,16 @@ describe('auditoría de arritmias: matriz de mitos y correcciones', () => {
     expect(item.correccionVerificada).toMatch(/56/);
   });
 
+  it('A01 dice lo mismo que la matriz en el mito 4 y en la pregunta 5', () => {
+    const mito4 = CRUDO.match(/4\. \*\*Mito: "La alarma de TV[^\n]*\n[^\n]*/)[0];
+    expect(mito4.indexOf('24786818')).toBeLessThan(mito4.indexOf('32102049'));
+    expect(mito4).toContain('ECG de 12 derivaciones');
+    const p5 = CRUDO.match(/### Pregunta 5[\s\S]*?(?=### Pregunta 6)/)[0];
+    expect(p5).toMatch(/sensibilidad[^.]*89%/);
+    expect(p5).toContain('90,3%');
+    expect(p5).toMatch(/error contrario/);
+  });
+
   it('el error de origen no acusa a nadie', () => {
     for (const a of datos.auditoria) {
       expect(a.fuenteError).not.toMatch(/\b(residente|enfermer|colega|error de)\b/i);

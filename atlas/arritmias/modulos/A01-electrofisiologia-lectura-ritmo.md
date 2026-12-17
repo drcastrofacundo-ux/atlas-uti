@@ -218,7 +218,7 @@ Reconocer los artefactos evita intervenciones innecesarias en la terapia intensi
 3. **Mito: "El algoritmo de Brugada tiene 99% de sensibilidad y 96% de especificidad, así que si da TSV es TSV."**
    - **Realidad:** esos números son de la serie original. Para confiar en un resultado de TSV lo que cuenta es la sensibilidad: en la comparación independiente fue 89% (Jastrzebski 2012, PMID 22333239) y en el metaanálisis 90,3% (Sun 2023, PMID 37487685), o sea que alrededor de 1 de cada 10 TV queda clasificada como TSV. Un algoritmo negativo no autoriza a tratar como TSV. La especificidad baja (59,2% y 64% en esos mismos trabajos; 31% con preexcitación, Jastrzebski 2018, PMID 28901670) es el error contrario: TSV que el algoritmo llama TV.
 4. **Mito: "La alarma de TV del monitor es TV."**
-   - **Realidad:** en terapia intensiva la mayoría de las TV verdaderas registradas no requirieron ninguna acción, y los artefactos imitan arritmias (Pelter 2020, PMID 32102049; Barake 2014, PMID 24786818). Mirá al paciente y la curva de pulso antes de actuar.
+   - **Realidad:** los artefactos imitan arritmias, y reconocerlos evita intervenciones innecesarias (Barake 2014, PMID 24786818). Y aun cuando la TV es verdadera, en terapia intensiva la mayoría de las registradas no requirieron ninguna acción; las que sí la requirieron duraron mucho más (alrededor de 56 contra 4 segundos) y fueron más rápidas (Pelter 2020, PMID 32102049). Mirá al paciente y la curva de pulso antes de actuar y, si hay dudas, pedí un ECG de 12 derivaciones.
 
 ---
 
@@ -275,12 +275,12 @@ Un paciente joven llega con una taquicardia de QRS ancho, irregular, a 230 por m
 
 ### Pregunta 5 (Residente)
 Un compañero aplica el algoritmo de Brugada a una taquicardia de QRS ancho, no encuentra criterios de TV y concluye que es una TSV aberrada. ¿Qué le respondés?
-- A) Que tiene razón, porque el algoritmo tiene especificidad de 96%.
-- B) Que en la validación independiente la especificidad fue mucho menor y un algoritmo negativo no confirma TSV.
+- A) Que tiene razón, porque el algoritmo tiene sensibilidad de 99%.
+- B) Que en la validación independiente la sensibilidad fue menor y un algoritmo negativo no confirma TSV.
 - C) Que el algoritmo de aVR es infalible y hay que usar ese.
 - D) Que los algoritmos solo sirven en taquicardias irregulares.
 - E) Que hay que dar verapamilo para confirmar el diagnóstico.
-> **Respuesta correcta: B.** Los números de Brugada son de la serie original (Brugada 1991, PMID 2022022). En una comparación independiente, la especificidad de Brugada fue 59,2% (Jastrzebski 2012, PMID 22333239) y en un metaanálisis de 14 estudios fue 64% para Brugada y 60,9% para aVR (Sun 2023, PMID 37487685). Ningún algoritmo autoriza el verapamilo (Stewart 1986, PMID 3706928).
+> **Respuesta correcta: B.** Los números de Brugada son de la serie original (Brugada 1991, PMID 2022022). Para confiar en un resultado de TSV lo que cuenta es la sensibilidad: en una comparación independiente fue 89% para Brugada (Jastrzebski 2012, PMID 22333239) y en un metaanálisis de 14 estudios 90,3% para Brugada y 90,4% para aVR (Sun 2023, PMID 37487685), o sea que alrededor de 1 de cada 10 TV queda clasificada como TSV. La especificidad baja (59,2% y 64% para Brugada, 60,9% para aVR, en esos mismos trabajos) es el error contrario: TSV que el algoritmo llama TV. Ningún algoritmo autoriza el verapamilo (Stewart 1986, PMID 3706928).
 
 ### Pregunta 6 (Especialista)
 Paciente con insuficiencia cardíaca y resincronizador, con bloqueo de rama izquierda de base, que hace una taquicardia de QRS ancho. ¿Qué estrategia diagnóstica tiene mejor respaldo?
