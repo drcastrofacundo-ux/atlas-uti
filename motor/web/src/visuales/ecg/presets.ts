@@ -39,14 +39,16 @@ const ANGOSTO: Morfologia = {
   qrsMs: 90, qMv: 0.1, rMv: 1.2, sMv: 0.25, forma: 'angosto',
   stMv: 0, qtMs: 380, tMs: 150, tMv: 0.3,
 };
-const TV: Morfologia = { ...ANGOSTO, prMs: null, forma: 'ancho', qrsMs: 160, qMv: 0, rMv: 1.5, sMv: 0.3, qtMs: 320, tMs: 120, tMv: -0.4 };
+const TV: Morfologia = { ...ANGOSTO, prMs: null, forma: 'ancho', qrsMs: 160, qMv: 0, rMv: 1.5, sMv: 0.3, qtMs: 340, tMs: 160, tMv: -0.45 };
 
 const plana = () => () => 0;
 const seno = (f: number, t: number, fase = 0) => Math.sin(2 * Math.PI * f * (t / 1000) + fase);
 
+/** Ondas f: 6 componentes de 4 a 9 Hz que se suman y cambian de amplitud, sin ningún patrón que se repita. */
 function lineaFibrilatoria(rng: () => number) {
-  const comp = [0, 1, 2].map(() => ({ f: entre(rng, 5, 8), a: entre(rng, 0.04, 0.08), fase: entre(rng, 0, 2 * Math.PI) }));
-  return (t: number) => comp.reduce((s, c) => s + c.a * seno(c.f, t, c.fase), 0);
+  const comp = [0, 1, 2, 3, 4, 5].map(() => ({ f: entre(rng, 4, 9), a: entre(rng, 0.02, 0.05), fase: entre(rng, 0, 2 * Math.PI) }));
+  const mod = { f: entre(rng, 0.3, 0.7), fase: entre(rng, 0, 2 * Math.PI) };
+  return (t: number) => (0.75 + 0.25 * seno(mod.f, t, mod.fase)) * comp.reduce((s, c) => s + c.a * seno(c.f, t, c.fase), 0);
 }
 
 /** Serrucho de aleteo: ciclo auricular de 200 ms (300 por minuto), negativo en DII. */
@@ -149,12 +151,18 @@ export const PRESETS: Record<RitmoId, PresetRitmo> = {
     descripcion:
       'Tira dibujada: QRS ancho, muy rápido e irregular, cuya altura crece, decrece y cambia de sentido alrededor de la línea de base.',
     caracteristicas: { fc: 'taquicardia', qrs: 'ancho', regularidad: 'irregular', ondasP: 'no-visibles' },
-    latidos: (d, rng) =>
-      latidosIrregulares(d, 200, 320, rng, { ...TV, qrsMs: 140, qtMs: 230, tMs: 70, tMv: -0.3 }).map((l) => {
+    // Cada latido llena su ciclo: un lóbulo QRS y una T de signo opuesto, sin línea plana entre medio,
+    // con la amplitud que crece, decrece y cambia de sentido (el "giro" de las puntas).
+    latidos: (d, rng) => {
+      const base = latidosIrregulares(d, 200, 300, rng, { ...TV, qrsMs: 140, qtMs: 280, tMs: 120, tMv: -0.3 });
+      return base.map((l, i) => {
+        const rr = i + 1 < base.length ? base[i + 1].inicioQrs - l.inicioQrs : 250;
         const giro = Math.cos((2 * Math.PI * l.inicioQrs) / 2400);
-        const qrsMs = 130 + 20 * (1 - Math.abs(giro));
-        return { ...l, qrsMs, rMv: 1.5 * giro, sMv: 0.3 * giro, tMv: -0.3 * giro };
-      }),
+        const qrsMs = Math.max(120, Math.round(0.55 * rr));
+        const tMs = rr - qrsMs - 8;
+        return { ...l, qrsMs, qtMs: qrsMs + tMs + 4, tMs, rMv: 1.5 * giro, sMv: 0.15 * giro, tMv: -0.9 * giro };
+      });
+    },
     linea: plana,
   },
   fv: {

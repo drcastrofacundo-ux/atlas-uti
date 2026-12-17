@@ -23,34 +23,37 @@ export interface Latido {
 /** Morfología de un latido, sin ubicar en el tiempo. prMs null = sin onda P. */
 export type Morfologia = Omit<Latido, 'inicioP' | 'inicioQrs'> & { prMs: number | null };
 
-const medioSeno = (t: number, inicio: number, dur: number): number =>
-  t < inicio || t > inicio + dur ? 0 : Math.sin((Math.PI * (t - inicio)) / dur);
+/** Campana gaussiana de pico 1 centrada en c con ancho sigma (ms). */
+const campana = (t: number, c: number, sigma: number): number => Math.exp(-0.5 * ((t - c) / sigma) ** 2);
 
-function interpolar(puntos: ReadonlyArray<readonly [number, number]>, x: number): number {
-  for (let i = 1; i < puntos.length; i++) {
-    const [x0, y0] = puntos[i - 1];
-    const [x1, y1] = puntos[i];
-    if (x <= x1) return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
-  }
-  return puntos[puntos.length - 1][1];
-}
+/** Campana asimétrica: sube con sigmaIzq y baja con sigmaDer, como la onda T. */
+const campanaAsimetrica = (t: number, c: number, sigmaIzq: number, sigmaDer: number): number =>
+  campana(t, c, t < c ? sigmaIzq : sigmaDer);
 
-/** Voltaje (mV) que aporta un latido en el instante t (ms). */
+/**
+ * Voltaje (mV) que aporta un latido en el instante t (ms).
+ * Cada onda es una suma de campanas suaves (no rectas), para que el trazado se parezca a un ECG real:
+ * P redondeada, QRS angosto y agudo o ancho y empastado, T asimétrica (sube lento, baja más rápido).
+ */
 export function ondaLatido(l: Latido, t: number): number {
   let v = 0;
-  if (l.inicioP !== null) v += l.pMv * medioSeno(t, l.inicioP, l.pMs);
-  const x = (t - l.inicioQrs) / l.qrsMs;
-  if (x >= 0 && x <= 1) {
-    const puntos: ReadonlyArray<readonly [number, number]> =
-      l.forma === 'angosto'
-        ? [[0, 0], [0.15, -l.qMv], [0.45, l.rMv], [0.75, -l.sMv], [1, l.stMv]]
-        : [[0, 0], [0.35, 0.7 * l.rMv], [0.6, l.rMv], [0.9, -l.sMv], [1, l.stMv]];
-    v += interpolar(puntos, x);
+  if (l.inicioP !== null) v += l.pMv * campana(t, l.inicioP + 0.5 * l.pMs, 0.2 * l.pMs);
+  const q0 = l.inicioQrs;
+  const d = l.qrsMs;
+  if (l.forma === 'angosto') {
+    v -= l.qMv * campana(t, q0 + 0.14 * d, 0.05 * d);
+    v += l.rMv * campana(t, q0 + 0.42 * d, 0.085 * d);
+    v -= l.sMv * campana(t, q0 + 0.68 * d, 0.075 * d);
+  } else {
+    // Ancho: subida lenta y empastada, meseta con muesca y bajada a una S corta.
+    v += 0.8 * l.rMv * campana(t, q0 + 0.4 * d, 0.13 * d);
+    v += 0.5 * l.rMv * campana(t, q0 + 0.62 * d, 0.09 * d);
+    v -= l.sMv * campana(t, q0 + 0.88 * d, 0.06 * d);
   }
-  const finQrs = l.inicioQrs + l.qrsMs;
-  const inicioT = l.inicioQrs + l.qtMs - l.tMs;
+  const finQrs = q0 + d;
+  const inicioT = q0 + l.qtMs - l.tMs;
   if (t > finQrs && t < inicioT) v += l.stMv;
-  v += l.tMv * medioSeno(t, inicioT, l.tMs);
+  v += l.tMv * campanaAsimetrica(t, inicioT + 0.55 * l.tMs, 0.24 * l.tMs, 0.15 * l.tMs);
   return v;
 }
 
