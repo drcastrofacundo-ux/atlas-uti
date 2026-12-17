@@ -48,6 +48,18 @@ Un visual se inserta en el texto de un módulo con un bloque de código `visual`
 - `npm test`: tests del motor, el parser y la validación.
 - `npm run build:all`: compila cada atlas en `dist/<id>/` y la portada en `dist/index.html`.
 
+## Barrido de PubMed (cola privada de candidatos)
+
+```bash
+node scripts/barrido-pubmed.mjs --atlas arritmias --dias 35 [--indice "<ruta al _indice.md de papers de la bóveda>"]
+```
+
+- La búsqueda, los patrones de exclusión por título, las reglas de módulo y las revistas de tier 1–2 están en `"pubmed"` de `atlas.config.json` (no van a la web). El rango usa la fecha de ingreso a PubMed (`[edat]`).
+- Los PMID del índice de la bóveda pasan por el mismo filtro de tema y se marcan "visto en tu correo/índice" solo en la cola.
+- Se descarta lo ya citado en las referencias de un módulo, lo ya aprobado en `evidencia/entradas/` y lo ya descartado.
+- Escribe `atlas/<id>/evidencia/candidatos.md` (por módulo, primero tier 1–2) y `candidatos.json`. La cola se acumula entre corridas; una casilla tildada (`- [x]`) pasa a `descartados.json` en la corrida siguiente y no vuelve. Los tres archivos están en `.gitignore`.
+- Promover un candidato es manual: se escribe la entrada en `evidencia/entradas/<pmid>-<slug>.md` solo desde el abstract de PubMed.
+
 ## Qué se publica
 
 Se publican el motor, los módulos marcados como publicados, las preguntas y los casos propios, y las referencias con PMID/DOI. No se publican PDFs, figuras copiadas ni texto textual de terceros, ni rutas locales, ni datos de pacientes. Cada referencia lleva `[verificada]` o `[pendiente]`, y todas las páginas llevan `noindex, nofollow`.

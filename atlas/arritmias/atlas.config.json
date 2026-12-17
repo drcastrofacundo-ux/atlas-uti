@@ -29,7 +29,40 @@
     "A12": { "eje": "bases", "corto": "Farmacología antiarrítmica", "motivo": "dosis", "simulador": null, "publicado": false },
     "A13": { "eje": "escenarios", "corto": "Centro de entrenamiento", "motivo": "entrenamiento", "simulador": null, "publicado": false }
   },
-  "pubmed": { "consulta": "", "excluir": [] },
+  "pubmed": {
+    "consulta": "(\"Arrhythmias, Cardiac\"[mh] OR \"Heart Arrest\"[mh] OR \"Anti-Arrhythmia Agents\"[mh] OR \"Electric Countershock\"[mh] OR \"Cardiac Pacing, Artificial\"[mh] OR \"atrial fibrillation\"[tiab] OR \"atrial flutter\"[tiab] OR \"supraventricular tachycardia\"[tiab] OR \"ventricular tachycardia\"[tiab] OR \"ventricular fibrillation\"[tiab] OR \"wide complex tachycardia\"[tiab] OR torsade*[tiab] OR \"long QT\"[tiab] OR \"QT prolongation\"[tiab] OR \"electrical storm\"[tiab] OR bradycardia[tiab] OR \"atrioventricular block\"[tiab] OR \"heart block\"[tiab] OR \"cardiac arrest\"[tiab] OR cardioversion[tiab] OR defibrillation[tiab] OR antiarrhythmic*[tiab] OR amiodarone[tiab] OR landiolol[tiab]) AND (\"Critical Illness\"[mh] OR \"Critical Care\"[mh] OR \"Intensive Care Units\"[mh] OR \"Emergency Service, Hospital\"[mh] OR \"Emergency Medical Services\"[mh] OR \"Heart Arrest\"[mh] OR \"Cardiopulmonary Resuscitation\"[mh] OR \"critically ill\"[tiab] OR \"intensive care\"[tiab] OR ICU[tiab] OR emergency[tiab] OR \"cardiac arrest\"[tiab] OR resuscitation[tiab] OR unstable[tiab] OR \"hemodynamic instability\"[tiab] OR \"haemodynamic instability\"[tiab] OR \"new-onset\"[tiab] OR \"new onset\"[tiab] OR perioperative[tiab] OR postoperative[tiab] OR \"out-of-hospital\"[tiab] OR \"in-hospital\"[tiab] OR sepsis[tiab] OR septic[tiab] OR shock[tiab] OR cardioversion[tiab] OR \"electrical storm\"[tiab] OR acute[ti]) AND (randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt] OR practice guideline[pt] OR guideline[pt] OR consensus development conference[pt]) NOT (animals[mh] NOT humans[mh]) NOT ((infant[mh] OR child[mh] OR adolescent[mh]) NOT adult[mh])",
+    "excluir": [
+      "\\b(neonat\\w*|newborns?|infants?|child(ren|hood)?|p(a)?ediatric|preterm|fetal|foetal)\\b",
+      "\\b(mice|mouse|murine|rats?|porcine|swine|pigs?|piglets?|canine|dogs?|rabbits?|ovine|sheep|zebrafish|in vitro|animal model)\\b",
+      "pulmonary vein isolation|cryoballoon|pulsed[- ]field|\\bPFA\\b|left atrial appendage",
+      "catheter ablation.*atrial fibrillation|atrial fibrillation.*catheter ablation",
+      "screening for atrial fibrillation|atrial fibrillation screening|smartwatch|apple watch|wearable|weight loss|omega-3|fish oil|telemedicine|lifestyle",
+      "^(?!.*(cardiover|critical|sepsis|septic|new[- ]onset|post-?operative|intensive care|\\bICU\\b)).*\\b(apixaban|rivaroxaban|edoxaban|dabigatran|warfarin|abelacimab|asundexian|milvexian|factor XI|antithrombotic|anticoagula)",
+      "cardiac resynchronization|cardiac rehabilitation",
+      "^(?!.*(post-?operative|new[- ]onset|sepsis|septic|critical|intensive care|\\bICU\\b|surgery|myocardial infarction)).*\\b(risk of|incident|predict\\w*|association between \\w+ and) atrial fibrillation",
+      "^(?!.*(storm|emergenc|acute)).*(implantable (cardioverter[- ])?defibrillator|subcutaneous defibrillator|\\bS-ICD\\b|defibrillator implantation)",
+      "\\b(manikins?|mannequins?|simulation|training)\\b|statistical analysis plan|study protocol"
+    ],
+    "reglasModulos": [
+      { "modulo": "A07", "patrones": ["electrical storm", "arrhythmic storm", "\\bVT storm", "stellate ganglion", "incessant ventricular", "recurrent ventricular (tachycardia|fibrillation|arrhythmi)"] },
+      { "modulo": "A06", "patrones": ["torsade", "long[- ]QT", "QTc?[- ]?(interval )?prolong", "\\bQTc\\b", "polymorphic ventricular"] },
+      { "modulo": "A09", "patrones": ["cardiac arrest", "cardiopulmonary[- ]resuscitation", "\\bCPR\\b", "\\b(post|intra)[- ]?arrest", "post-?anoxic", "advanced life support", "(?<!cardioverter[- ])defibrillat", "ventricular fibrillation", "shockable", "spontaneous circulation", "\\bROSC\\b", "\\bOHCA\\b", "\\bIHCA\\b", "targeted temperature", "post-?resuscitation"] },
+      { "modulo": "A04", "patrones": ["atrial fibrillation", "atrial flutter", "\\bAF\\b", "atrial (tachy)?arrhythmi", "supraventricular arrhythmi", "\\b(tachy)?arrhythmi"], "requiere": ["critical(ly)? ill", "intensive care", "\\bICU\\b", "sepsis", "septic", "shock", "new[- ]onset", "post-?operative", "perioperative", "cardiac surgery", "noncardiac surgery", "non-cardiac surgery", "thoracic surgery", "\\bCABG\\b", "cardiopulmonary bypass", "\\bCPB\\b"] },
+      { "modulo": "A02", "patrones": ["supraventricular tachycardia", "\\bP?SVT\\b", "adenosine", "vagal", "valsalva", "re-?entr(y|ant) tachycardia", "\\bAVN?RT\\b", "narrow[- ]complex", "etripamil"] },
+      { "modulo": "A05", "patrones": ["(?<!supra)ventricular tachycardia", "wide[- ]complex", "broad[- ]complex", "wide QRS", "\\bVT\\b", "procainamide"] },
+      { "modulo": "A03", "patrones": ["atrial fibrillation", "atrial flutter", "\\bAF\\b", "cardioversion", "rate control", "rhythm control"] },
+      { "modulo": "A08", "patrones": ["bradycardi", "bradyarrhythmi", "atrioventricular block", "\\bAV block", "heart block", "conduction (disturbance|block)", "sinus node", "atropine", "isoproterenol|isoprenaline", "syncope"] },
+      { "modulo": "A08", "patrones": ["\\bpacing\\b", "pacemaker"], "requiere": ["temporary", "transcutaneous", "transvenous", "epicardial", "emergenc", "acute", "post-?operative", "cardiac surgery"] },
+      { "modulo": "A11", "patrones": ["hyperkal(a)?emi", "hypokal(a)?emi", "hypomagnes", "electrolyte", "poisoning", "overdose", "intoxicat", "toxicity", "digoxin-specific|anti-?digoxin", "digitalis", "tricyclic", "sodium channel block", "lipid emulsion", "hypothermi", "thyrotoxic", "thyroid storm"] },
+      { "modulo": "A10", "patrones": ["pregnan", "Wolff[- ]Parkinson[- ]White", "\\bWPW\\b", "pre-?excit", "Brugada", "congenital heart", "athlete", "myocarditis"] },
+      { "modulo": "A10", "patrones": ["cardiac surgery", "heart transplant", "ventricular assist", "\\bLVAD\\b", "\\bECMO\\b", "extracorporeal membrane"], "requiere": ["arrhythmi", "fibrillation", "flutter", "tachycardi", "bradycardi", "pacing", "cardioversion", "\\bQTc?\\b"] },
+      { "modulo": "A12", "patrones": ["amiodarone", "lidocaine", "lignocaine", "procainamide", "flecainide", "propafenone", "ibutilide", "vernakalant", "sotalol", "dofetilide", "dronedarone", "landiolol", "esmolol", "diltiazem", "verapamil", "digoxin", "antiarrhythmic"] }
+    ],
+    "revistasTier": {
+      "1": ["N Engl J Med", "JAMA", "Lancet", "BMJ", "Ann Intern Med", "NEJM Evid"],
+      "2": ["Intensive Care Med", "Am J Respir Crit Care Med", "Crit Care Med", "Crit Care", "Chest", "Lancet Respir Med", "Ann Intensive Care", "Circulation", "J Am Coll Cardiol", "Eur Heart J", "Eur Heart J Acute Cardiovasc Care", "JAMA Cardiol", "Heart Rhythm", "Europace", "Circ Arrhythm Electrophysiol", "JACC Clin Electrophysiol", "Resuscitation", "Ann Emerg Med", "Acad Emerg Med", "JAMA Intern Med", "JAMA Netw Open", "Cochrane Database Syst Rev", "Anesthesiology", "Br J Anaesth"]
+    }
+  },
   "gmail": { "remitentes": [], "palabras": [] },
   "utiTools": { "baseUrl": "https://uti-tools.netlify.app", "tools": {}, "modulos": {} }
 }
