@@ -35,7 +35,7 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
     data.entradas.length > 0 ? (data.rango_fechas.hasta ?? data.ultima_actualizacion) : null;
 
   const moduleKeys = Object.entries(atlas.modulos)
-    .filter(([, info]) => info.publicado)
+    .filter(([id, info]) => info.publicado || (data.conteo_por_modulo[id] ?? 0) > 0)
     .map(([id]) => id);
 
   return (
@@ -59,7 +59,7 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
               Evidencia Viva · {atlas.nombreCorto} ({data.total_entradas} {data.total_entradas === 1 ? 'artículo' : 'artículos'})
             </h1>
             <p style={{ margin: 0, color: 'var(--ink-2)', fontSize: 13.5, maxWidth: '72ch' }}>
-              Artículos recientes que encontró el barrido de PubMed y los avisos de revistas, leídos y resumidos antes de entrar. Cada uno dice qué cambia y qué no sobreinterpretar.
+              Artículos recientes que encontró el barrido de PubMed y los avisos de revistas, resumidos a partir del abstract y revisados antes de entrar. Cada uno dice qué cambia y qué no sobreinterpretar.
             </p>
             {ultimaIncorporacion && (
               <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 12.5 }}>
@@ -72,13 +72,13 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
         {/* Barra de filtros */}
         <div
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(220px, 1fr) 170px auto',
+            display: 'flex',
+            flexWrap: 'wrap',
             gap: 10,
             alignItems: 'center',
           }}
         >
-          <div style={{ position: 'relative' }}>
+          <div style={{ position: 'relative', flex: '1 1 220px', minWidth: 0 }}>
             <Search
               size={15}
               style={{ position: 'absolute', left: 10, top: 10, color: 'var(--muted)' }}
@@ -87,6 +87,7 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
               type="text"
               className="icu-input"
               style={{ paddingLeft: 32 }}
+              aria-label="Buscar en Evidencia Viva"
               placeholder="Buscar ensayo, PMID, fármaco, biomarcador..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -95,6 +96,8 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
 
           <select
             className="icu-select"
+            aria-label="Filtrar por módulo"
+            style={{ flex: '0 1 200px' }}
             value={modFilter}
             onChange={(e) => setModFilter(e.target.value)}
           >
@@ -106,7 +109,7 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
             ))}
           </select>
 
-          <div className="pill-switch">
+          <div className="pill-switch" style={{ flexWrap: 'wrap', maxWidth: '100%' }}>
             <button type="button" data-active={flagFilter === 'all'} onClick={() => setFlagFilter('all')}>
               Todas ({filtered.length})
             </button>
@@ -191,6 +194,21 @@ export const LivingEvidenceView: React.FC<LivingEvidenceViewProps> = ({
             <div style={{ fontSize: 12.5, color: 'var(--muted)', marginBottom: 8 }}>
               <RichMarkdown markdown={entry.cita} />
             </div>
+
+            {(entry.tipo_pregunta || entry.poblacion) && (
+              <div style={{ fontSize: 13, color: 'var(--ink-2)', marginBottom: 10, display: 'grid', gap: 4 }}>
+                {entry.tipo_pregunta && (
+                  <div>
+                    <strong style={{ color: 'var(--ink)' }}>Pregunta:</strong> {entry.tipo_pregunta}
+                  </div>
+                )}
+                {entry.poblacion && (
+                  <div>
+                    <strong style={{ color: 'var(--ink)' }}>Población:</strong> {entry.poblacion}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div
               style={{

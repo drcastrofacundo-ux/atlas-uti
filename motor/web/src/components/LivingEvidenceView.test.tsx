@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { LivingEvidenceData, LivingEvidenceEntry } from '../types/atlas';
 
 vi.mock('../data/atlas', () => ({
-  atlas: { nombreCorto: 'Atlas X', modulos: { A01: { publicado: true } } },
+  atlas: { nombreCorto: 'Atlas X', modulos: { A01: { publicado: true }, A02: { publicado: false }, A03: { publicado: false } } },
 }));
 
 import { LivingEvidenceView } from './LivingEvidenceView';
@@ -49,6 +49,15 @@ describe('LivingEvidenceView', () => {
     expect(html).toContain('Última incorporación: 2026-12-01');
     expect(html).toContain('Un ensayo nuevo');
     for (const p of PROHIBIDAS) expect(html).not.toContain(p);
+  });
+
+  it('muestra pregunta y población, y filtra también por módulos sin publicar que tienen artículos', () => {
+    const e = { ...entrada, tipo_pregunta: '¿Sirve la droga X?', poblacion: '200 adultos', modulos: ['A02'] } as LivingEvidenceEntry;
+    const html = render({ ...datos([e]), conteo_por_modulo: { A02: 1 } });
+    expect(html).toContain('¿Sirve la droga X?');
+    expect(html).toContain('200 adultos');
+    expect(html).toContain('<option value="A02">');
+    expect(html).not.toContain('<option value="A03">');
   });
 
   it('sin entradas: estado vacío y sin fecha', () => {
