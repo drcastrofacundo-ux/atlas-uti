@@ -67,7 +67,7 @@ node scripts/barrido-pubmed.mjs --atlas arritmias --dias 35 [--indice "<ruta al 
 
 A mano: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\actualizar_mensual.ps1`
 
-La tarea de Windows **no está registrada**. Si querés que corra sola el día 1 de cada mes a las 08:00 (ajustá la ruta al repo):
+La tarea de Windows `AtlasUTIActualizacionMensual` está registrada desde el 2026-12-22: corre el día 1 de cada mes a las 08:00 y, si la compu estaba apagada, cuando se prende. Para volver a crearla en otra máquina (ajustá la ruta al repo; este comando no incluye la recuperación si estaba apagada):
 
 ```
 schtasks /Create /TN "AtlasUTIActualizacionMensual" /SC MONTHLY /D 1 /ST 08:00 /TR "powershell -NoProfile -ExecutionPolicy Bypass -File \"<RUTA AL REPO>\scripts\actualizar_mensual.ps1\""
