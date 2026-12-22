@@ -19,6 +19,7 @@ import {
   normalizarResumen,
   clasificar,
   tildadosDelMd,
+  contarCola,
   fusionarCola,
   armarMarkdown,
 } from './lib/barrido.mjs';
@@ -162,13 +163,12 @@ async function main() {
 
   const yaDescartados = new Set(descartadosPrevios.map((d) => String(d.pmid)));
   const todosDescartados = [...descartadosPrevios, ...descartados.filter((d) => !yaDescartados.has(d.pmid))];
-  const nuevosPmid = new Set(candidatos.map((c) => c.pmid));
   const resumen = {
     desde,
     hasta,
     ...conteo,
     del_indice: indice.length,
-    arrastrados: cola.filter((c) => !nuevosPmid.has(c.pmid)).length,
+    ...contarCola({ previa, cola }),
     tildados_a_descartados: descartados.length,
   };
 
@@ -181,7 +181,7 @@ async function main() {
   console.log(
     `OK barrido ${op.atlas} (${desde} → ${hasta}): ${conteo.encontrados} encontrados (${ids.length} PubMed + ${indice.length} índice), ` +
       `${conteo.ya_citados} ya citados, ${conteo.ya_en_entradas} en entradas, ${conteo.ya_descartados} ya descartados, ` +
-      `${conteo.excluidos} excluidos, ${conteo.no_pertinentes} sin módulo; ${conteo.nuevos} nuevos + ${resumen.arrastrados} arrastrados = ` +
+      `${conteo.excluidos} excluidos, ${conteo.no_pertinentes} sin módulo; ${resumen.nuevos} nuevos + ${resumen.arrastrados} arrastrados = ` +
       `${cola.length} en la cola (${cola.filter((c) => c.tier <= 2).length} tier 1–2); ${descartados.length} tildados → descartados`
   );
   console.log(`por módulo: ${Object.entries(porModulo).sort().map(([m, n]) => `${m} ${n}`).join(' · ')}`);

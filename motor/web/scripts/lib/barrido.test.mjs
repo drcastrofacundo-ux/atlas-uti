@@ -15,6 +15,7 @@ import {
   normalizarResumen,
   clasificar,
   tildadosDelMd,
+  contarCola,
   fusionarCola,
   ordenarCola,
   armarMarkdown,
@@ -388,5 +389,13 @@ describe('cola', () => {
     );
     expect(md).toContain('### Tier 3');
     expect(tildadosDelMd(md.replace('- [ ] **Rate control**', '- [x] **Rate control**'))).toEqual(new Set(['11']));
+  });
+});
+
+describe('contarCola', () => {
+  it('no cuenta como nuevo lo que ya estaba en la cola aunque vuelva a aparecer', () => {
+    const previa = [{ pmid: '1' }, { pmid: 2 }];
+    expect(contarCola({ previa, cola: [{ pmid: '1' }, { pmid: '2' }] })).toEqual({ nuevos: 0, arrastrados: 2 });
+    expect(contarCola({ previa, cola: [{ pmid: '1' }, { pmid: '3' }] })).toEqual({ nuevos: 1, arrastrados: 1 });
   });
 });

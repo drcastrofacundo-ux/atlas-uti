@@ -224,6 +224,13 @@ export function fusionarCola({ previa, nuevos, tildados, conocidos, hoy, pubmed 
   return { cola: ordenarCola(cola), descartados };
 }
 
+/** Nuevo = no estaba en la cola anterior, aunque PubMed lo vuelva a devolver en esta ventana. */
+export function contarCola({ previa, cola }) {
+  const antes = new Set(previa.map((c) => String(c.pmid)));
+  const arrastrados = cola.filter((c) => antes.has(String(c.pmid))).length;
+  return { nuevos: cola.length - arrastrados, arrastrados };
+}
+
 const anio = (fecha) => Number((String(fecha).match(/\d{4}/) || [])[0] ?? 0);
 
 export function ordenarCola(cola) {
